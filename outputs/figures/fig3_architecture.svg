@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="230.616pt" viewBox="0 0 416.16 230.616" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T12:23:37.251414</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.616 
+L 416.16 230.616 
+L 416.16 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.02992 110.012914 
+L 100.81008 110.012914 
+Q 104.82768 110.012914 104.82768 105.600343 
+L 104.82768 14.701371 
+Q 104.82768 10.2888 100.81008 10.2888 
+L 14.02992 10.2888 
+Q 10.01232 10.2888 10.01232 14.701371 
+L 10.01232 105.600343 
+Q 10.01232 110.012914 14.02992 110.012914 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 118.48752 110.012914 
+L 205.26768 110.012914 
+Q 209.28528 110.012914 209.28528 105.600343 
+L 209.28528 14.701371 
+Q 209.28528 10.2888 205.26768 10.2888 
+L 118.48752 10.2888 
+Q 114.46992 10.2888 114.46992 14.701371 
+L 114.46992 105.600343 
+Q 114.46992 110.012914 118.48752 110.012914 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 222.94512 57.062057 
+L 305.70768 57.062057 
+Q 309.72528 57.062057 309.72528 52.649486 
+L 309.72528 14.701371 
+Q 309.72528 10.2888 305.70768 10.2888 
+L 222.94512 10.2888 
+Q 218.92752 10.2888 218.92752 14.701371 
+L 218.92752 52.649486 
+Q 218.92752 57.062057 222.94512 57.062057 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 222.94512 110.012914 
+L 305.70768 110.012914 
+Q 309.72528 110.012914 309.72528 105.600343 
+L 309.72528 67.652229 
+Q 309.72528 63.239657 305.70768 63.239657 
+L 222.94512 63.239657 
+Q 218.92752 63.239657 218.92752 67.652229 
+L 218.92752 105.600343 
+Q 218.92752 110.012914 222.94512 110.012914 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 323.38512 57.062057 
+L 402.13008 57.062057 
+Q 406.14768 57.062057 406.14768 52.649486 
+L 406.14768 14.701371 
+Q 406.14768 10.2888 402.13008 10.2888 
+L 323.38512 10.2888 
+Q 319.36752 10.2888 319.36752 14.701371 
+L 319.36752 52.649486 
+Q 319.36752 57.062057 323.38512 57.062057 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 323.38512 110.012914 
+L 402.13008 110.012914 
+Q 406.14768 110.012914 406.14768 105.600343 
+L 406.14768 67.652229 
+Q 406.14768 63.239657 402.13008 63.239657 
+L 323.38512 63.239657 
+Q 319.36752 63.239657 319.36752 67.652229 
+L 319.36752 105.600343 
+Q 319.36752 110.012914 323.38512 110.012914 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 118.48752 211.502057 
+L 402.13008 211.502057 
+Q 406.14768 211.502057 406.14768 207.089486 
+L 406.14768 147.078514 
+Q 406.14768 142.665943 402.13008 142.665943 
+L 118.48752 142.665943 
+Q 114.46992 142.665943 114.46992 147.078514 
+L 114.46992 207.089486 
+Q 114.46992 211.502057 118.48752 211.502057 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 107.227647 60.150857 
+Q 109.647545 60.150857 111.061213 60.150857 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 107.861213 58.550857 
+L 111.061213 60.150857 
+L 107.861213 61.750857 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 211.685247 33.675429 
+Q 214.105145 33.675429 215.518813 33.675429 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 212.318813 32.075429 
+L 215.518813 33.675429 
+L 212.318813 35.275429 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 211.685247 86.626286 
+Q 214.105145 86.626286 215.518813 86.626286 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 212.318813 85.026286 
+L 215.518813 86.626286 
+L 212.318813 88.226286 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 312.125247 33.675429 
+Q 314.545145 33.675429 315.958813 33.675429 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 312.758813 32.075429 
+L 315.958813 33.675429 
+L 312.758813 35.275429 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 312.125247 86.626286 
+Q 314.545145 86.626286 315.958813 86.626286 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 312.758813 85.026286 
+L 315.958813 86.626286 
+L 312.758813 88.226286 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 362.7576 112.451463 
+Q 362.7576 126.33679 362.7576 139.215886 
+" clip-path="url(#pf05099f61b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 364.3576 136.015886 
+L 362.7576 139.215886 
+L 361.1576 136.015886 
+z
+" clip-path="url(#pf05099f61b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="15.2352" y="22.606485" transform="rotate(-0 15.2352 22.606485)">1  Public data</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 36.733511)">HCAD parcels + accounts</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 44.746792)">FEMA NFHL (S_FLD_HAZ_AR)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 52.933511)">OpenFEMA NFIP claims v3</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 61.258511)">FEMA NRI v1.20 (tracts)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 69.426011)">Census TIGER 2020 / 2010</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 75.577886)"/>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 85.250073)">01_download.py:</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 94.014761)">checksums + dates</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="119.6928" y="22.606485" transform="rotate(-0 119.6928 22.606485)">2  Python pipeline</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 36.733511)">geopandas, shapely, pyogrio</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 44.830229)">02 prepare (EPSG:3081)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 52.933511)">03 classify FEMA zone</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 61.614761)">04 tract claims + NRI</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 69.714761)">05 hidden-risk rule</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 77.233511)">06 sensitivity</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 85.333511)">GeoParquet in data/</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="224.1504" y="22.605899" transform="rotate(-0 224.1504 22.605899)">3a  Paper outputs</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 36.733511)">07 figures (PNG, SVG)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 45.108667)">Tables 1-2, methods notes</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="224.1504" y="75.557342" transform="rotate(-0 224.1504 75.557342)">3b  Tile build</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 89.631399)">08 export to EPSG:4326</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 97.784368)">tippecanoe -&gt; PMTiles</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 106.112649)">GitHub Actions (Linux)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="324.5904" y="22.606485" transform="rotate(-0 324.5904 22.606485)">4a  Archive</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(324.5904 36.961792)">Zenodo release (DOI)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(324.5904 45.108667)">code, tables, tiles</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="324.5904" y="75.557342" transform="rotate(-0 324.5904 75.557342)">4b  Hosting</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(324.5904 90.265618)">Cloudflare R2: PMTiles</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(324.5904 97.781087)">(HTTP range requests)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(324.5904 105.884368)">GitHub Pages: web/</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="119.6928" y="154.983628" transform="rotate(-0 119.6928 154.983628)">5  Browser (home buyer)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 169.110654)">Static site: MapLibre GL JS + pmtiles.js; no server or database.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 177.210654)">Parcels coloured by FEMA class and hidden-risk flag; tract layer with claims density.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 185.310654)">Click popup: FEMA zone, tract claim history, NRI rating, plain-language meaning and limits.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 193.410654)">Open basemap (no API key); open geocoder for address search.</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="358.74" y="127.898257" transform="rotate(-0 358.74 127.898257)">tiles + site</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(11.2176 151.901625)">Reproducible: pinned</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(11.2176 160.001625)">requirements, Makefile /</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(11.2176 168.101625)">tasks.py, download</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(11.2176 176.782875)">manifest with SHA-256.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf05099f61b">
+   <rect x="7.2" y="7.2" width="401.76" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,22 @@
+Group,Variant,Hidden-risk parcels,% of residential,% of non-SFHA,Per SFHA parcel,Change vs main (%),Claims threshold,SFHA parcels,% claims in non-SFHA-dominated tracts
+main,main definition,254389,21.4,23.4,2.52,0.0,203.4,100983,77.7
+claims,claims: top tercile (P66.7),311599,26.2,28.7,3.09,22.5,158.6,100983,77.7
+claims,claims: top decile (P90),151360,12.7,13.9,1.5,-40.5,453.3,100983,77.7
+claims,claims: since 2000 only,247445,20.8,22.8,2.45,-2.7,159.6,100983,77.7
+claims,claims: residential occupancy only,262765,22.1,24.2,2.6,3.3,188.7,100983,77.7
+small tracts,min. parcels: none (option B),229176,19.3,21.1,2.27,-9.9,245.6,100983,77.7
+small tracts,min. parcels: 25,250540,21.1,23.1,2.48,-1.5,205.2,100983,77.7
+small tracts,min. parcels: 100,257310,21.7,23.7,2.55,1.1,199.4,100983,77.7
+small tracts,"density per 1,000 res. accounts (option C)",264266,22.3,24.3,2.62,3.9,190.4,100983,77.7
+NRI,NRI threshold >= Relatively Moderate,966143,81.4,88.9,9.57,279.8,203.4,100983,77.7
+NRI,NRI threshold >= Relatively High (original brief),653283,55.0,60.1,6.47,156.8,203.4,100983,77.7
+NRI,inland NRI rating only (no coastal),254389,21.4,23.4,2.52,0.0,203.4,100983,77.7
+triggers,claims trigger only (no NRI),164082,13.8,15.1,1.62,-35.5,203.4,100983,77.7
+triggers,NRI trigger only (no claims),109942,9.3,10.1,1.09,-56.8,,100983,77.7
+triggers,both triggers required (claims P75 AND NRI Very High),19635,1.7,1.8,0.19,-92.3,203.4,100983,77.7
+triggers,"both triggers, NRI >= Relatively High",102016,8.6,9.4,1.01,-59.9,203.4,100983,77.7
+SFHA,SFHA by area overlap >= 50%,254142,21.4,23.4,2.5,-0.1,203.4,101472,77.7
+SFHA,SFHA by area overlap >= 1% (any),240860,20.3,22.8,1.84,-5.3,203.4,130775,74.6
+SFHA,SFHA by area overlap >= 75%,256482,21.6,23.5,2.65,0.8,203.4,96883,77.8
+candidate,claims P90 only (no NRI),52116,4.4,4.8,0.52,-79.5,453.3,100983,77.7
+candidate,original brief + area overlap >= 1%,629128,53.0,59.5,4.81,147.3,203.4,130775,74.6

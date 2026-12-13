@@ -2,16 +2,16 @@ measure,value,note
 Residential parcels (Harris County),1187482.0,
 Inside SFHA_100YR (interior point),100983.0,8.50% of residential parcels
 Outside SFHA_100YR,1086499.0,91.50%
-HIDDEN_RISK parcels,653283.0,55.01% of all residential; 60.13% of parcels outside the SFHA
-HIDDEN_RISK residential accounts (units),684471.0,"of 1,251,964 accounts"
-HIDDEN_RISK parcels per SFHA parcel,6.47,ratio
-  of which in ZONE_500YR,119746.0,
-  of which MINIMAL,533537.0,
-  triggered by claims only,62066.0,
-  triggered by NRI only,489201.0,
-  triggered by both,102016.0,
+HIDDEN_RISK parcels,254389.0,21.42% of all residential; 23.41% of parcels outside the SFHA
+HIDDEN_RISK residential accounts (units),273088.0,"of 1,251,964 accounts"
+HIDDEN_RISK parcels per SFHA parcel,2.52,ratio
+  of which in ZONE_500YR,64689.0,
+  of which MINIMAL,189700.0,
+  triggered by claims only,144447.0,
+  triggered by NRI only,90307.0,
+  triggered by both,19635.0,
 "Claims-density threshold (claims per 1,000 res. parcels, P75)",203.4,over tracts with >= 50 residential parcels
 Tracts meeting the claims trigger,255.0,
-Tracts meeting the NRI trigger,476.0,
+Tracts meeting the NRI trigger,73.0,
 Share of all Harris NFIP claims in non-SFHA-dominated tracts (%),77.73,1014 tracts; > 50% of res. parcels outside SFHA
 Share of Harris NFIP claims on policies rated outside the SFHA (B/C/X) (%),53.7,"claim-level, independent of tracts"

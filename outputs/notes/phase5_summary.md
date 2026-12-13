@@ -4,11 +4,11 @@
 
 ## Definition (as implemented)
 
-`NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
+`NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
 
 - Claims density: `claims_all_per1k` = NFIP claims (all years, allocated to 2020 tracts) per 1,000 residential parcels.
 - Threshold: the 75% quantile among tracts with at least 50 residential parcels = **203.4**. Tracts with fewer parcels cannot meet the claims trigger (unstable denominators) but can meet the NRI trigger.
-- NRI: `nri_flood_rating` = the higher of the Inland (IFLD_RISKR) and Coastal (CFLD_RISKR) ratings, triggered at 'Relatively High' or 'Very High'.
+- NRI: `nri_flood_rating` = the higher of the Inland (IFLD_RISKR) and Coastal (CFLD_RISKR) ratings, triggered at 'Very High' or 'Very High'.
 - SFHA: interior point in FLD_ZONE A, AE, AH, AO, AR, A99, V or VE.
 
 ## Headline
@@ -18,17 +18,17 @@
 | Residential parcels (Harris County) | 1,187,482.00 |  |
 | Inside SFHA_100YR (interior point) | 100,983.00 | 8.50% of residential parcels |
 | Outside SFHA_100YR | 1,086,499.00 | 91.50% |
-| HIDDEN_RISK parcels | 653,283.00 | 55.01% of all residential; 60.13% of parcels outside the SFHA |
-| HIDDEN_RISK residential accounts (units) | 684,471.00 | of 1,251,964 accounts |
-| HIDDEN_RISK parcels per SFHA parcel | 6.47 | ratio |
-|   of which in ZONE_500YR | 119,746.00 |  |
-|   of which MINIMAL | 533,537.00 |  |
-|   triggered by claims only | 62,066.00 |  |
-|   triggered by NRI only | 489,201.00 |  |
-|   triggered by both | 102,016.00 |  |
+| HIDDEN_RISK parcels | 254,389.00 | 21.42% of all residential; 23.41% of parcels outside the SFHA |
+| HIDDEN_RISK residential accounts (units) | 273,088.00 | of 1,251,964 accounts |
+| HIDDEN_RISK parcels per SFHA parcel | 2.52 | ratio |
+|   of which in ZONE_500YR | 64,689.00 |  |
+|   of which MINIMAL | 189,700.00 |  |
+|   triggered by claims only | 144,447.00 |  |
+|   triggered by NRI only | 90,307.00 |  |
+|   triggered by both | 19,635.00 |  |
 | Claims-density threshold (claims per 1,000 res. parcels, P75) | 203.40 | over tracts with >= 50 residential parcels |
 | Tracts meeting the claims trigger | 255.00 |  |
-| Tracts meeting the NRI trigger | 476.00 |  |
+| Tracts meeting the NRI trigger | 73.00 |  |
 | Share of all Harris NFIP claims in non-SFHA-dominated tracts (%) | 77.73 | 1014 tracts; > 50% of res. parcels outside SFHA |
 | Share of Harris NFIP claims on policies rated outside the SFHA (B/C/X) (%) | 53.70 | claim-level, independent of tracts |
 
@@ -36,12 +36,12 @@
 
 | trigger | class_point | parcels | res_accounts | pct_of_hidden |
 |---|---|---|---|---|
-| NRI only | MINIMAL | 414,120 | 426,683 | 63.39 |
-| NRI only | ZONE_500YR | 75,081 | 77,587 | 11.49 |
-| claims + NRI | MINIMAL | 70,569 | 76,605 | 10.80 |
-| claims + NRI | ZONE_500YR | 31,447 | 33,516 | 4.81 |
-| claims only | MINIMAL | 48,848 | 56,051 | 7.48 |
-| claims only | ZONE_500YR | 13,218 | 14,029 | 2.02 |
+| NRI only | MINIMAL | 70,283 | 72,474 | 27.63 |
+| NRI only | ZONE_500YR | 20,024 | 20,413 | 7.87 |
+| claims + NRI | MINIMAL | 11,686 | 13,101 | 4.59 |
+| claims + NRI | ZONE_500YR | 7,949 | 8,578 | 3.12 |
+| claims only | MINIMAL | 107,731 | 119,555 | 42.35 |
+| claims only | ZONE_500YR | 36,716 | 38,967 | 14.43 |
 
 ## NFIP claims by tract type
 
@@ -66,7 +66,7 @@ Shares use all 170,862 Harris County claims (assigned: 169,941).
 
 ## Reading the results
 
-- 653,283 residential parcels (60.1% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history or a high NRI flood rating. That is 6.47 hidden-risk parcels for every parcel inside the SFHA.
+- 254,389 residential parcels (23.4% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history or a high NRI flood rating. That is 2.52 hidden-risk parcels for every parcel inside the SFHA.
 - 77.7% of all Harris County NFIP claims occurred in tracts where most residential parcels are outside the SFHA, and 53.7% of claims were on policies rated outside the SFHA.
 - Tract-level measures describe the neighbourhood, not the individual parcel: a hidden-risk flag means the surrounding tract has a significant flood history or modelled risk, not that the parcel itself has flooded.
 

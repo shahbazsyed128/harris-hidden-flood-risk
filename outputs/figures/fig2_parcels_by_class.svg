@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="541.125pt" height="232.104625pt" viewBox="0 0 541.125 232.104625" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T12:23:36.849414</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.104625 
+L 541.125 232.104625 
+L 541.125 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 132.165 180.832625 
+L 533.925 180.832625 
+L 533.925 25.600625 
+L 132.165 25.600625 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 132.165 180.832625 
+L 132.165 25.600625 
+" clip-path="url(#p2811155372)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m42c67891f7" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m42c67891f7" x="132.165" y="180.832625" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="132.165" y="194.670516" transform="rotate(-0 132.165 194.670516)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 213.698068 180.832625 
+L 213.698068 25.600625 
+" clip-path="url(#p2811155372)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m42c67891f7" x="213.698068" y="180.832625" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="213.698068" y="194.671219" transform="rotate(-0 213.698068 194.671219)">200k</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 295.231135 180.832625 
+L 295.231135 25.600625 
+" clip-path="url(#p2811155372)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m42c67891f7" x="295.231135" y="180.832625" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="295.231135" y="194.671219" transform="rotate(-0 295.231135 194.671219)">400k</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 376.764203 180.832625 
+L 376.764203 25.600625 
+" clip-path="url(#p2811155372)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m42c67891f7" x="376.764203" y="180.832625" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="376.764203" y="194.671219" transform="rotate(-0 376.764203 194.671219)">600k</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 458.297271 180.832625 
+L 458.297271 25.600625 
+" clip-path="url(#p2811155372)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m42c67891f7" x="458.297271" y="180.832625" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="458.297271" y="194.671219" transform="rotate(-0 458.297271 194.671219)">800k</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="333.045" y="207.671922" transform="rotate(-0 333.045 207.671922)">Residential parcels (n = 1,187,482)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(17.979063 47.90795)">Inside 100-year floodplain</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(37.373672 58.109611)">(SFHA: A, AE, AO, VE)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(67.577891 101.769882)">500-year zone</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(35.535547 111.972206)">(0.2% annual chance)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="128.665" y="160.308556" transform="rotate(-0 128.665 160.308556)">Minimal / no mapped hazard</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 132.165 66.051434 
+L 173.332269 66.051434 
+L 173.332269 32.656625 
+L 132.165 32.656625 
+z
+" clip-path="url(#p2811155372)" style="fill: #257de0; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 132.165 119.91403 
+L 158.536463 119.91403 
+L 158.536463 86.51922 
+L 132.165 86.51922 
+z
+" clip-path="url(#p2811155372)" style="fill: #f47230; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 158.536463 119.91403 
+L 192.464411 119.91403 
+L 192.464411 86.51922 
+L 158.536463 86.51922 
+z
+" clip-path="url(#p2811155372)" style="fill: #d6d6d6; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 132.165 173.776625 
+L 209.499115 173.776625 
+L 209.499115 140.381816 
+L 132.165 140.381816 
+z
+" clip-path="url(#p2811155372)" style="fill: #f47230; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 209.499115 173.776625 
+L 514.793571 173.776625 
+L 514.793571 140.381816 
+L 209.499115 140.381816 
+z
+" clip-path="url(#p2811155372)" style="fill: #d6d6d6; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 132.165 180.832625 
+L 533.925 180.832625 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="177.408922" y="51.302272" transform="rotate(-0 177.408922 51.302272)">100,983 (8.5%)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.541064 100.664135)">hidden-risk 64,689 (5.4%)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.541064 109.666186)">not flagged 83,225 (7.0%)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(155.324635 154.52673)">189,700</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(155.99319 163.528195)">(16.0%)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(346.638921 154.52673)">748,885</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(347.307476 163.528195)">(63.1%)</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_9">
+     <path d="M 139.365 16.47875 
+L 155.365 16.47875 
+L 155.365 10.87875 
+L 139.365 10.87875 
+z
+" style="fill: #257de0; stroke: #257de0; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="161.765" y="16.47875" transform="rotate(-0 161.765 16.47875)">Inside SFHA</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 225.2975 16.47875 
+L 241.2975 16.47875 
+L 241.2975 10.87875 
+L 225.2975 10.87875 
+z
+" style="fill: #f47230; stroke: #f47230; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="247.6975" y="16.47875" transform="rotate(-0 247.6975 16.47875)">Hidden-risk</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 309.28375 16.47875 
+L 325.28375 16.47875 
+L 325.28375 10.87875 
+L 309.28375 10.87875 
+z
+" style="fill: #d6d6d6; stroke: #c2c2c2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="331.68375" y="16.47875" transform="rotate(-0 331.68375 16.47875)">Outside SFHA, not flagged</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="72.549" y="221.936187" transform="rotate(-0 72.549 221.936187)">Provisional: FEMA flood zones from a development copy of the NFHL (Esri Living Atlas), not the official FEMA MSC product.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2811155372">
+   <rect x="132.165" y="25.600625" width="401.76" height="155.232"/>
+  </clipPath>
+ </defs>
+</svg>

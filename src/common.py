@@ -24,14 +24,16 @@ class HiddenRiskRule:
                     of density_col across tracts with >= min_parcels residential parcels.
     NRI trigger:    tract nri_col rating is at or above nri_min.
     """
-    name: str = "baseline"
+    name: str = "main definition"
     class_col: str = "class_point"            # or class_overlap50, or an overlap-share threshold (see below)
     sfha_share_min: float | None = None       # if set, SFHA = sfha_share >= this (overrides class_col)
     density_col: str = "claims_all_per1k"
     claims_quantile: float = 0.75             # top quartile
     min_parcels: int = 50
     nri_col: str = "nri_flood_rating"
-    nri_min: str = "Relatively High"
+    # Main definition chosen after Phase 6: NRI "Very High" (the brief's original ">= Relatively High" flagged
+    # 55% of residential parcels because most Harris tracts rate high nationally; kept as a Phase 6 variant).
+    nri_min: str = "Very High"
     use_claims: bool = True
     use_nri: bool = True
     combine: str = "or"                       # "or": either trigger; "and": both triggers required

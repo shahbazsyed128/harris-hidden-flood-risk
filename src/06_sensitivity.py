@@ -24,7 +24,7 @@ BASE = HiddenRiskRule()
 DOMINATED_MIN = 0.5
 
 VARIANTS: list[tuple[str, HiddenRiskRule]] = [
-    ("baseline", BASE),
+    ("main", BASE),
     # claims-density threshold
     ("claims", replace(BASE, name="claims: top tercile (P66.7)", claims_quantile=2 / 3)),
     ("claims", replace(BASE, name="claims: top decile (P90)", claims_quantile=0.90)),
@@ -38,19 +38,21 @@ VARIANTS: list[tuple[str, HiddenRiskRule]] = [
                              density_col="claims_all_per1k_acct")),
     # NRI threshold / triggers
     ("NRI", replace(BASE, name="NRI threshold >= Relatively Moderate", nri_min="Relatively Moderate")),
-    ("NRI", replace(BASE, name="NRI threshold = Very High (claims P75 OR NRI Very High)", nri_min="Very High")),
+    ("NRI", replace(BASE, name="NRI threshold >= Relatively High (original brief)", nri_min="Relatively High")),
     ("NRI", replace(BASE, name="inland NRI rating only (no coastal)", nri_col="IFLD_RISKR")),
     ("triggers", replace(BASE, name="claims trigger only (no NRI)", use_nri=False)),
     ("triggers", replace(BASE, name="NRI trigger only (no claims)", use_claims=False)),
-    ("triggers", replace(BASE, name="both triggers required (claims P75 AND NRI >= Rel. High)", combine="and")),
+    ("triggers", replace(BASE, name="both triggers required (claims P75 AND NRI Very High)", combine="and")),
+    ("triggers", replace(BASE, name="both triggers, NRI >= Relatively High", combine="and",
+                         nri_min="Relatively High")),
     # SFHA definition
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 50%", class_col="class_overlap50")),
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 1% (any)", sfha_share_min=0.01)),
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 75%", sfha_share_min=0.75)),
     # combined candidate definitions (more than one parameter changed)
-    ("candidate", replace(BASE, name="claims P90 OR NRI Very High", claims_quantile=0.90, nri_min="Very High")),
     ("candidate", replace(BASE, name="claims P90 only (no NRI)", claims_quantile=0.90, use_nri=False)),
-    ("candidate", replace(BASE, name="claims P75 AND NRI Very High", nri_min="Very High", combine="and")),
+    ("candidate", replace(BASE, name="original brief + area overlap >= 1%", nri_min="Relatively High",
+                          sfha_share_min=0.01)),
 ]
 
 
