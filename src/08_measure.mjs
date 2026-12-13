@@ -44,6 +44,7 @@ async function oneRun(browser) {
   await page.waitForFunction(() => window.__floodPerf && window.__floodPerf.readyMs != null, null, { timeout: 180_000 });
   const navStart = await page.evaluate(() => performance.timeOrigin);
   const readyMs = await page.evaluate(() => window.__floodPerf.readyMs);
+  const tileSource = await page.evaluate(() => window.__floodPerf.tileSource);
   await Promise.all(pending);
   const summarise = (from, rows) => {
     const r = {};
@@ -71,7 +72,7 @@ async function oneRun(browser) {
     return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : null;
   });
   await ctx.close();
-  return { initial, zoom15, failed, renderer };
+  return { initial, zoom15, failed, renderer, tileSource };
 }
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined,  // e.g. PW_CHANNEL=msedge locally
@@ -115,6 +116,8 @@ const md = [
   row("Zoom 15: PMTiles KB", (r) => r.zoom15.pmtiles.kb),
   row("Zoom 15: last PMTiles response (ms after the jump)", (r) => r.zoom15.pmtiles.networkMs),
   row("Zoom 15: basemap KB", (r) => r.zoom15.basemap.kb),
+  "",
+  `Tiles served from: ${runs.map((r) => r.tileSource).join(", ")} (primary = Cloudflare R2, backup = GitHub Pages)`,
   "",
   `Failed or cancelled requests: ${runs.flatMap((r) => r.failed).join("; ") || "none"} (cancelled basemap tiles are normal when the view jumps)`,
   "",

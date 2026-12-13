@@ -24,20 +24,21 @@ tippecanoe --version
 
 tippecanoe --force --quiet -o "$TMP/parcels.pmtiles" -l parcels \
   --minimum-zoom=12 --maximum-zoom=15 \
-  -j '{"parcels": ["any", [">=", "$zoom", 14], ["==", "c", 0], ["==", "h", 1]]}' \
+  -j '{"parcels": ["any", [">=", "$zoom", 14], ["in", "c", 0, "0"], ["in", "h", 1, "1"]]}' \
   --drop-densest-as-needed --extend-zooms-if-still-dropping \
   --detect-shared-borders --simplification=2 \
-  -y c -y h -y t -y z -y g \
+  -y c -y h -y t -y z -y g -T c:int -T h:int -T t:int \
   "$IN/parcels.fgb"
 
 tippecanoe --force --quiet -o "$TMP/tracts.pmtiles" -l tracts \
   --minimum-zoom=6 --maximum-zoom=13 \
   --detect-shared-borders --no-tile-size-limit \
-  -y g -y d -y n -y r -y tc -y tn \
+  -y g -y d -y n -y r -y tc -y tn -T d:float -T n:int -T tc:int -T tn:int \
   "$IN/tracts.fgb"
 
 tile-join --force --no-tile-size-limit -o "$OUT/flood.pmtiles" "$TMP/parcels.pmtiles" "$TMP/tracts.pmtiles"
 
 "$PYTHON" src/08_tile_stats.py "$OUT/flood.pmtiles" --out "$OUT/tiles_build.json" \
   --tippecanoe "$(tippecanoe --version 2>&1 | head -1)" \
-  --layer-strategies parcels="$TMP/parcels.pmtiles" tracts="$TMP/tracts.pmtiles"
+  --layer-strategies parcels="$TMP/parcels.pmtiles" tracts="$TMP/tracts.pmtiles" \
+  --require-number parcels:c,h,t tracts:d,n,tc,tn

@@ -74,13 +74,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--bind", default="127.0.0.1")
+    ap.add_argument("--dir", type=Path, default=ROOT, help="folder to serve (default: web/)")
     a = ap.parse_args()
-    if not (ROOT / "data" / "flood.pmtiles").exists():
+    root = a.dir.resolve()
+    if not (root / "data" / "flood.pmtiles").exists():
         print("note: web/data/flood.pmtiles is missing - the basemap will show, parcels will not.\n"
               "      Download the 'web-data' artifact from the 'Build data, tiles and site' workflow run\n"
               "      and unzip it into web/data/.")
-    handler = functools.partial(RangeHandler, directory=str(ROOT))
-    print(f"Serving {ROOT} at http://localhost:{a.port}  (Ctrl+C to stop)")
+    handler = functools.partial(RangeHandler, directory=str(root))
+    print(f"Serving {root} at http://localhost:{a.port}  (Ctrl+C to stop)")
     ThreadingHTTPServer((a.bind, a.port), handler).serve_forever()
 
 

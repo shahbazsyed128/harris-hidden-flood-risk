@@ -47,9 +47,9 @@ def main() -> None:
     assert (geom.LOWPARCELID.values == p.LOWPARCELID.values).all(), "parcel order mismatch"
     zone = p.zone_point.where(p.zone_point != "<no mapped hazard>", "").fillna("")
     out = gpd.GeoDataFrame({
-        "c": p.class_point.map(CLASS_CODE).astype("int8"),
-        "h": p.hidden_risk.astype("int8"),
-        "t": p.trigger.map(TRIGGER_CODE).astype("int8"),
+        "c": p.class_point.map(CLASS_CODE).astype("int32"),  # int32: tippecanoe reads FlatGeobuf int16 as text
+        "h": p.hidden_risk.astype("int32"),
+        "t": p.trigger.map(TRIGGER_CODE).astype("int32"),
         "z": zone.astype(str),
         "g": p.GEOID.astype(str),
     }, geometry=geom.geometry.values, crs=geom.crs).to_crs("EPSG:4326")
@@ -62,7 +62,7 @@ def main() -> None:
     t[["trig_claims", "trig_nri"]] = t[["trig_claims", "trig_nri"]].fillna(False)
     tl = gpd.GeoDataFrame({
         "g": t.GEOID, "d": t.claims_all_per1k.round(1), "n": t.res_parcels,
-        "r": t.nri_flood_rating.fillna(""), "tc": t.trig_claims.astype("int8"), "tn": t.trig_nri.astype("int8"),
+        "r": t.nri_flood_rating.fillna(""), "tc": t.trig_claims.astype("int32"), "tn": t.trig_nri.astype("int32"),
     }, geometry=t.geometry.values, crs=t.crs).to_crs("EPSG:4326")
     tl.to_file(OUT / "tracts.fgb", driver="FlatGeobuf", engine="pyogrio")
 

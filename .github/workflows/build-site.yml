@@ -123,21 +123,34 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      - name: Prepare site (config points to R2; tiles file not shipped to Pages)
+      - name: Prepare site (tiles from R2; backup copy on Pages while under the 100 MB file limit)
         if: steps.upload.outputs.r2 == 'true'
         env:
           PMTILES_URL: ${{ steps.upload.outputs.pmtiles_url }}
         run: |
-          python - <<'EOF'
+          BYTES=$(stat -c %s web/data/flood.pmtiles)
+          LIMIT=$((95 * 1000 * 1000))   # GitHub Pages refuses files over 100 MB; keep a margin
+          if [ "$BYTES" -le "$LIMIT" ]; then FALLBACK="data/flood.pmtiles"; else FALLBACK=""; fi
+          FALLBACK="$FALLBACK" python - <<'EOF'
           import os, re, pathlib
           p = pathlib.Path("web/config.js")
           s = p.read_text(encoding="utf-8")
           s = re.sub(r'pmtiles: "[^"]*"', f'pmtiles: "{os.environ["PMTILES_URL"]}"', s)
+          fb = os.environ["FALLBACK"]
+          s = re.sub(r'pmtilesFallback: [^,]*,', f'pmtilesFallback: "{fb}",' if fb else 'pmtilesFallback: null,', s)
           p.write_text(s, encoding="utf-8")
           EOF
-          mkdir -p _site && cp -r web/. _site/ && rm -f _site/data/flood.pmtiles
+          grep -n "pmtiles" web/config.js
+          mkdir -p _site && cp -r web/. _site/
+          if [ -z "$FALLBACK" ]; then
+            rm -f _site/data/flood.pmtiles
+            echo "::warning::flood.pmtiles is $((BYTES / 1000000)) MB, over the GitHub Pages limit: no backup copy on Pages"
+          fi
           du -sh _site; ls -la _site/data
-          echo "PMTiles: $PMTILES_URL" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "PMTiles: $PMTILES_URL"
+            echo "Backup copy on GitHub Pages: ${FALLBACK:-none (file too large)}"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.upload.outputs.r2 == 'true'

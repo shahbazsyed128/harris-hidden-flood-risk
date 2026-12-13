@@ -9,7 +9,7 @@ const HARRIS_BBOX = [-95.97, 29.49, -94.90, 30.18];
 const CLASS_TEXT = ["Inside FEMA 100-year floodplain", "500-year (0.2% annual chance) zone", "Minimal / unmapped hazard"];
 
 const t0 = performance.now();
-const perf = { firstIdleMs: null, readyMs: null, tileRequests: 0, pmtilesUrl: null };
+const perf = { firstIdleMs: null, readyMs: null, tileRequests: 0, pmtilesUrl: null, tileSource: null };
 window.__floodPerf = perf;
 
 const $ = (s) => document.querySelector(s);
@@ -43,8 +43,27 @@ $("#tract-ramp-labels").innerHTML = ["0", ...breaks.map((b) => fmt(b))].map((t) 
 // ---------------------------------------------------------------- map
 const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
-const pmUrl = new URL(CFG.pmtiles, location.href).href;
+// Tiles: the primary copy (Cloudflare R2) and, if configured, a backup copy on the same host as the site
+// (GitHub Pages), for networks that cannot reach the primary host. The first copy whose header loads is used.
+const tileUrls = [CFG.pmtiles, CFG.pmtilesFallback].filter(Boolean)
+  .map((u) => new URL(u, location.href).href).filter((u, i, a) => a.indexOf(u) === i);
+let pmUrl = tileUrls[0];
 perf.pmtilesUrl = pmUrl;
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timed out")), ms))]);
+const tilesReady = (async () => {
+  for (const [i, url] of tileUrls.entries()) {
+    const pm = new pmtiles.PMTiles(url);
+    try {
+      await withTimeout(pm.getHeader(), 8000);
+      protocol.add(pm); // reuse this instance (and its cached header) for the map source
+      if (i > 0) console.info("[tiles] primary host not reachable, using the backup copy:", url);
+      return { url, source: i === 0 ? "primary" : "backup" };
+    } catch (err) {
+      console.warn("[tiles] not reachable:", url, String(err?.message ?? err));
+    }
+  }
+  return { url: tileUrls[0], source: "none" };
+})();
 
 const map = new maplibregl.Map({
   container: "map",
@@ -68,7 +87,12 @@ map.on("error", (e) => {
   }
 });
 
-map.on("load", () => {
+map.on("load", async () => {
+  const tiles = await tilesReady;
+  pmUrl = tiles.url;
+  perf.pmtilesUrl = pmUrl;
+  perf.tileSource = tiles.source;
+  if (tiles.source === "none") banner("The parcel tiles could not be loaded. Please try again later.");
   map.addSource("flood", {
     type: "vector", url: "pmtiles://" + pmUrl,
     attribution: "Analysis: HCAD, FEMA NFHL, OpenFEMA NFIP, FEMA NRI",
@@ -78,7 +102,7 @@ map.on("load", () => {
   map.addLayer({
     id: "tracts-fill", type: "fill", source: "flood", "source-layer": "tracts",
     paint: {
-      "fill-color": ["step", ["coalesce", ["get", "d"], 0], TRACT_RAMP[0], breaks[0], TRACT_RAMP[1],
+      "fill-color": ["step", ["to-number", ["get", "d"], 0], TRACT_RAMP[0], breaks[0], TRACT_RAMP[1],
         breaks[1], TRACT_RAMP[2], breaks[2], TRACT_RAMP[3], breaks[3], TRACT_RAMP[4]],
       "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 11, 0.45, 12.5, 0.12],
     },
@@ -88,10 +112,12 @@ map.on("load", () => {
     paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2], "line-opacity": 0.9 },
   }, firstSymbol);
   map.addLayer({
-    id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 11,
+    id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 12,
     paint: {
-      "fill-color": ["case", ["==", ["get", "c"], 0], COLORS.sfha, ["==", ["get", "h"], 1], COLORS.hidden, COLORS.other],
-      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.75, 15, 0.85],
+      // to-number: robust to attributes stored as text in the tiles
+      "fill-color": ["case", ["==", ["to-number", ["get", "c"]], 0], COLORS.sfha,
+        ["==", ["to-number", ["get", "h"]], 1], COLORS.hidden, COLORS.other],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.85],
     },
   }, firstSymbol);
   map.addLayer({
@@ -174,7 +200,7 @@ const popup = new maplibregl.Popup({ maxWidth: "380px", focusAfterOpen: false })
 map.on("click", (e) => {
   const f = map.queryRenderedFeatures(e.point, { layers: ["parcels-fill"] })[0];
   if (f) {
-    const p = f.properties;
+    const p = { ...f.properties, c: Number(f.properties.c), h: Number(f.properties.h), t: Number(f.properties.t) };
     map.getSource("sel").setData({ type: "Feature", geometry: f.geometry, properties: {} });
     popup.setLngLat(e.lngLat).setHTML(popupHtml(p, tracts[p.g])).addTo(map);
     return;

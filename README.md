@@ -69,8 +69,9 @@ To preview locally (works before R2 and Pages are set up):
 
 Hosting:
 - **Website** (`web/`): GitHub Pages, deployed by the workflow.
-- **Vector tiles** (`flood.pmtiles`, too large for GitHub): Cloudflare R2, read with HTTP range requests. The tile URL is
-  one setting in `web/config.js`; the workflow rewrites it to the R2 URL.
+- **Vector tiles** (`flood.pmtiles`): Cloudflare R2, read with HTTP range requests. The workflow writes the R2 URL
+  into `web/config.js`. While the file is under GitHub Pages' 100 MB file limit, a backup copy is also published
+  with the site; the map switches to it when the R2 host cannot be reached (some networks block it).
 - **Archive**: a Zenodo release of the code, the result tables and the PMTiles file, giving a citable DOI.
 
 ### Deploying the web map
