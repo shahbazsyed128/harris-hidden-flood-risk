@@ -1,7 +1,7 @@
 """Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
 
     python tasks.py download [--nfhl-fallback esri]
-    python tasks.py prepare | classify | join | analyze | sensitivity | figures | tiles | web | ml | all
+    python tasks.py prepare | classify | join | analyze | sensitivity | figures | webdata | tiles | ml | all
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ TASKS: dict[str, list[list[str]]] = {
     "analyze": [[PY, "src/05_analysis.py"], [PY, "src/06_sensitivity.py"]],
     "sensitivity": [[PY, "src/06_sensitivity.py"]],
     "figures": [[PY, "src/07_figures.py"]],
-    "tiles": [["bash", "src/08_tiles.sh"]],
+    "webdata": [[PY, "src/08_export.py"]],
+    "tiles": [["bash", "src/08_tiles.sh"]],  # needs tippecanoe (Linux/macOS); built in CI
     "ml": [[PY, "src/09_ml_optional.py"]],
 }
 TASKS["all"] = (TASKS["download"] + TASKS["prepare"] + TASKS["classify"] + TASKS["join"]

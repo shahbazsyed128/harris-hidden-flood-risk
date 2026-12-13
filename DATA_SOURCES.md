@@ -80,4 +80,15 @@ development network.
 - Microsoft or Overture building footprints
 
 ## Web map runtime services (Phase 8)
-These will be recorded here when chosen: the basemap style and the geocoder, with their terms and attribution.
+These services are called by visitors' browsers at run time. They are not used in the analysis. Checked 2026-12-13.
+
+| Service | URL used | Terms | Attribution shown |
+|---|---|---|---|
+| Basemap: OpenFreeMap, "Positron" style | https://tiles.openfreemap.org/styles/positron | Free, no API key or registration (https://openfreemap.org). Map data © OpenStreetMap contributors (ODbL); OpenMapTiles schema. | "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" (map corner, from the style) |
+| Address search: Photon by komoot | https://photon.komoot.io/api/ | Public demo server, fair use: extensive usage is throttled (https://photon.komoot.io). The site queries only when the user presses Search, limited to the Harris County box. Data © OpenStreetMap contributors (ODbL). | "Search: Photon by komoot (OpenStreetMap data)" (About dialog) |
+
+Libraries vendored in `web/vendor/` (no CDN at run time; licenses in `web/vendor/NOTICE.md`):
+- MapLibre GL JS 6.22.0 (BSD-3-Clause), from https://unpkg.com/maplibre-gl@6.22.0/dist/
+- pmtiles 4.5.0 (BSD-3-Clause), from https://unpkg.com/pmtiles@4.5.0/dist/
+
+Build tool (CI only): tippecanoe 2.79.0 (BSD-2-Clause), built from https://github.com/felt/tippecanoe in `.github/workflows/build-site.yml`.

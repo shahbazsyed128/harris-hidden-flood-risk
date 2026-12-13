@@ -1,0 +1,104 @@
+"""Phase 8a - export web-map layers in EPSG:4326 for tippecanoe.
+
+  data/processed/web/parcels.fgb   residential parcel polygons with compact codes (no IDs, owners or addresses)
+      c  FEMA class (interior point): 0 SFHA_100YR, 1 ZONE_500YR, 2 MINIMAL
+      h  hidden-risk flag (main definition): 0/1
+      t  hidden-risk trigger: 0 none, 1 claims, 2 NRI, 3 claims + NRI
+      z  mapped FEMA zone at the interior point (e.g. AE, X, or "" when unmapped)
+      g  2020 census tract GEOID (key into tracts.json)
+  data/processed/web/tracts.fgb    2020 tracts with claims density and NRI rating (for the tract layer)
+  web/data/tracts.json             tract metrics for popups, keyed by GEOID
+  web/data/meta.json               build metadata (rule, thresholds, NFHL source, data versions)
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import datetime, timezone
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+
+from common import INTERIM, PROCESSED, ROOT, HiddenRiskRule, apply_rule
+
+WEB_DATA = ROOT / "web" / "data"
+OUT = PROCESSED / "web"
+CLASS_CODE = {"SFHA_100YR": 0, "ZONE_500YR": 1, "MINIMAL": 2}
+TRIGGER_CODE = {"": 0, "claims only": 1, "NRI only": 2, "claims + NRI": 3}
+
+
+def r(v, nd=1):
+    return None if v is None or (isinstance(v, float) and np.isnan(v)) else round(float(v), nd)
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    WEB_DATA.mkdir(parents=True, exist_ok=True)
+    src = json.loads((INTERIM / "nfhl_source.json").read_text(encoding="utf-8"))
+    rule = HiddenRiskRule()
+
+    parcels = pd.read_parquet(PROCESSED / "parcels_risk.parquet")
+    tracts = gpd.read_parquet(PROCESSED / "tracts_risk.parquet")
+    p = apply_rule(parcels, tracts.drop(columns="geometry"), rule)
+    thr = p.attrs["claims_threshold"]
+
+    geom = gpd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "geometry"])
+    assert (geom.LOWPARCELID.values == p.LOWPARCELID.values).all(), "parcel order mismatch"
+    zone = p.zone_point.where(p.zone_point != "<no mapped hazard>", "").fillna("")
+    out = gpd.GeoDataFrame({
+        "c": p.class_point.map(CLASS_CODE).astype("int8"),
+        "h": p.hidden_risk.astype("int8"),
+        "t": p.trigger.map(TRIGGER_CODE).astype("int8"),
+        "z": zone.astype(str),
+        "g": p.GEOID.astype(str),
+    }, geometry=geom.geometry.values, crs=geom.crs).to_crs("EPSG:4326")
+    out.to_file(OUT / "parcels.fgb", driver="FlatGeobuf", engine="pyogrio")
+    print(f"parcels.fgb: {len(out):,} features, {(OUT / 'parcels.fgb').stat().st_size / 1e6:.0f} MB")
+
+    # tract layer + popup JSON
+    trig = p.drop_duplicates("GEOID").set_index("GEOID")[["trig_claims", "trig_nri"]]
+    t = tracts.join(trig, on="GEOID")
+    t[["trig_claims", "trig_nri"]] = t[["trig_claims", "trig_nri"]].fillna(False)
+    tl = gpd.GeoDataFrame({
+        "g": t.GEOID, "d": t.claims_all_per1k.round(1), "n": t.res_parcels,
+        "r": t.nri_flood_rating.fillna(""), "tc": t.trig_claims.astype("int8"), "tn": t.trig_nri.astype("int8"),
+    }, geometry=t.geometry.values, crs=t.crs).to_crs("EPSG:4326")
+    tl.to_file(OUT / "tracts.fgb", driver="FlatGeobuf", engine="pyogrio")
+
+    tj = {}
+    for row in t.itertuples():
+        tj[row.GEOID] = {
+            "parcels": int(row.res_parcels), "sfha_parcels": int(row.sfha_parcels),
+            "claims": r(row.claims_all), "claims_2000": r(row.claims_2000p),
+            "per1k": r(row.claims_all_per1k), "per1k_2000": r(row.claims_2000p_per1k),
+            "paid_total": r(row.bldg_paid_total, 0), "paid_median": r(row.bldg_paid_median, 0),
+            "nri_inland": row.IFLD_RISKR, "nri_coastal": row.CFLD_RISKR, "nri_flood": row.nri_flood_rating,
+            "trig_claims": bool(row.trig_claims), "trig_nri": bool(row.trig_nri),
+            "small": bool(row.res_parcels < rule.min_parcels),
+        }
+    (WEB_DATA / "tracts.json").write_text(json.dumps(tj, separators=(",", ":")), encoding="utf-8")
+
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                                cwd=ROOT).stdout.strip()
+    except OSError:
+        commit = ""
+    dens = t.loc[t.res_parcels >= rule.min_parcels, "claims_all_per1k"]
+    meta = {
+        "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "commit": commit,
+        "rule": rule.describe(), "claims_threshold_per1k": round(thr, 1), "min_parcels": rule.min_parcels,
+        "nri_min": rule.nri_min, "nfhl_source": src["source"], "nfhl_official": src["official"],
+        "parcels": int(len(out)), "hidden": int(out.h.sum()), "sfha": int((out.c == 0).sum()),
+        "density_breaks": [round(float(dens.quantile(q)), 1) for q in (0.25, 0.5, 0.75, 0.9)],
+        "data": {"parcels": "HCAD Parcels October 2026, tax year 2026 accounts",
+                 "nfhl": "FEMA National Flood Hazard Layer, Harris County (48201C)",
+                 "claims": "OpenFEMA FIMA NFIP Redacted Claims v3",
+                 "nri": "FEMA National Risk Index v1.20 (December 2025), census tracts"},
+    }
+    (WEB_DATA / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    print(f"tracts.fgb + tracts.json ({len(tj)} tracts), meta.json; claims threshold {thr:.1f}")
+
+
+if __name__ == "__main__":
+    main()

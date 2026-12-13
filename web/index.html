@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden Flood Risk Outside the Floodplain · Harris County, TX</title>
+  <meta name="description" content="Open research map of residential parcels in Harris County, Texas that are outside the FEMA 100-year floodplain but in neighbourhoods with a significant flood-insurance claims history or a Very High FEMA flood risk rating.">
+  <link rel="stylesheet" href="vendor/maplibre-gl-6.22.0/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/pmtiles-4.5.0/pmtiles.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="title">
+      <h1>Hidden flood risk</h1>
+      <span class="sub">Harris County, TX · research map</span>
+    </div>
+    <form id="search" class="search" role="search" autocomplete="off">
+      <label for="q" class="visually-hidden">Search an address or place</label>
+      <input id="q" name="q" type="search" placeholder="Search an address or place" enterkeyhint="search">
+      <button type="submit">Search</button>
+      <ul id="results" class="results" hidden></ul>
+    </form>
+    <button id="about-btn" class="ghost" aria-haspopup="dialog" aria-controls="about">About the data</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <main id="map" aria-label="Map of residential parcels and flood risk"></main>
+
+  <section id="legend" class="legend" aria-label="Legend">
+    <button id="legend-toggle" class="legend-head" aria-expanded="true">Legend</button>
+    <div id="legend-body">
+      <p class="lg-title">Parcels (zoom in)</p>
+      <ul class="keys">
+        <li><span class="sw" style="--c:var(--sfha)"></span>Inside FEMA 100-year floodplain</li>
+        <li><span class="sw" style="--c:var(--hidden)"></span>Hidden risk: outside it, but high-risk tract</li>
+        <li><span class="sw" style="--c:var(--other)"></span>Outside, no tract-level signal</li>
+      </ul>
+      <p class="lg-title">Tracts: flood claims per 1,000 homes</p>
+      <div id="tract-ramp" class="ramp"></div>
+      <div id="tract-ramp-labels" class="ramp-labels"></div>
+      <fieldset class="layers">
+        <legend class="visually-hidden">Layers</legend>
+        <label><input type="checkbox" id="lyr-parcels" checked> Parcels</label>
+        <label><input type="checkbox" id="lyr-tracts" checked> Tract claims</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <dialog id="about" class="about" aria-labelledby="about-title">
+    <form method="dialog" class="about-close"><button aria-label="Close">×</button></form>
+    <h2 id="about-title">About this map</h2>
+    <p><strong>What it shows.</strong> Residential parcels in Harris County, Texas, coloured by whether they lie inside
+      FEMA's 100-year floodplain (Special Flood Hazard Area, SFHA), or outside it but in a census tract with a
+      significant flood history. A parcel is <em>hidden risk</em> when it is outside the SFHA and its tract either
+      has NFIP flood-insurance claims per 1,000 homes in the county's top quarter (among tracts with at least
+      <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>)
+      or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating.</p>
+    <p><strong>Limitations.</strong></p>
+    <ul>
+      <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighbourhood, not the
+        individual property. Claim locations are published only at census block-group level.</li>
+      <li>FEMA flood maps can be years old and do not show all flooding (for example street flooding or overwhelmed
+        drainage). The National Risk Index is a national, relative rating.</li>
+      <li>This is a research product. It is <strong>not</strong> an official flood zone determination. For a
+        property decision, check FEMA's Flood Map Service Center, ask for an elevation certificate and the
+        seller's flood disclosure, and get a flood-insurance quote.</li>
+      <li>Parcel outlines are approximate (Harris Central Appraisal District: not a survey).</li>
+    </ul>
+    <p><strong>Data</strong> (build <span data-meta="commit"></span>, <span data-meta="built_utc"></span>):</p>
+    <ul id="about-data">
+      <li>Parcels and residential classes: Harris Central Appraisal District (HCAD), October 2026 parcels, tax-year 2026 accounts.</li>
+      <li>Flood zones: FEMA National Flood Hazard Layer (NFHL), Harris County. Source used in this build: <span data-meta="nfhl_source"></span>.</li>
+      <li>Flood claims: OpenFEMA FIMA NFIP Redacted Claims v3. This product uses the Federal Emergency Management
+        Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data
+        or analyses derived from these data after the data have been retrieved from the Agency's website(s).</li>
+      <li>Flood risk ratings: FEMA National Risk Index v1.20 (December 2025), Inland and Coastal Flooding.</li>
+      <li>Census tracts: U.S. Census Bureau TIGER/Line 2020.</li>
+      <li>Basemap: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data).</li>
+    </ul>
+    <p>Code and full method: <a href="https://github.com/shahbazsyed128/harris-hidden-flood-risk" rel="noopener">github.com/shahbazsyed128/harris-hidden-flood-risk</a>.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,242 @@
+// Hidden flood risk map: MapLibre GL JS 6 + PMTiles, static site, no API keys.
+import * as maplibregl from "./vendor/maplibre-gl-6.22.0/maplibre-gl.mjs";
+
+const CFG = window.FLOOD_CONFIG;
+const COLORS = { sfha: "#257de0", hidden: "#f47230", other: "#d6d6d6" };
+// one-hue sequential ramp (violet) for tract claims density, light -> dark
+const TRACT_RAMP = ["#efeafd", "#cfc4f6", "#a897ee", "#7d65e3", "#4b33a8"];
+const HARRIS_BBOX = [-95.97, 29.49, -94.90, 30.18];
+const CLASS_TEXT = ["Inside FEMA 100-year floodplain", "500-year (0.2% annual chance) zone", "Minimal / unmapped hazard"];
+
+const t0 = performance.now();
+const perf = { firstIdleMs: null, tileRequests: 0, pmtilesUrl: null };
+window.__floodPerf = perf;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v, d = 0) => (v == null ? "n/a" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }));
+const money = (v) => (v == null ? "n/a" : "$" + fmt(v));
+
+function banner(html) { const b = $("#banner"); b.innerHTML = html; b.hidden = false; }
+
+// ---------------------------------------------------------------- data
+const [meta, tracts] = await Promise.all([
+  fetch(CFG.meta).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  fetch(CFG.tracts).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+]);
+if (meta) {
+  document.querySelectorAll("[data-meta]").forEach((el) => {
+    const v = meta[el.dataset.meta];
+    if (v != null) el.textContent = typeof v === "number" ? fmt(v, el.dataset.meta.includes("threshold") ? 0 : 0) : v;
+  });
+  if (!meta.nfhl_official) {
+    banner("Preview build: FEMA flood zones come from a development copy of the NFHL, not the official FEMA product. Numbers are provisional.");
+  }
+}
+const breaks = meta?.density_breaks ?? [33, 92, 203, 453];
+const threshold = meta?.claims_threshold_per1k ?? breaks[2];
+
+// legend ramp
+$("#tract-ramp").innerHTML = TRACT_RAMP.map((c) => `<span style="background:${c}"></span>`).join("");
+$("#tract-ramp-labels").innerHTML = ["0", ...breaks.map((b) => fmt(b))].map((t) => `<span>${t}</span>`).join("");
+
+// ---------------------------------------------------------------- map
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile);
+const pmUrl = new URL(CFG.pmtiles, location.href).href;
+perf.pmtilesUrl = pmUrl;
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: CFG.basemapStyle,
+  center: [-95.39, 29.84],
+  zoom: 9.2,
+  minZoom: 7,
+  maxZoom: 18,
+  maxBounds: [[-97.2, 28.8], [-93.8, 30.9]],
+  attributionControl: { compact: true },
+});
+window.__floodMap = map; // used by src/08_measure.mjs
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } }), "top-right");
+map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-right");
+
+map.on("error", (e) => {
+  const msg = String(e?.error?.message ?? "");
+  if (msg.includes("pmtiles") || msg.includes(pmUrl) || e?.sourceId === "flood") {
+    banner("The parcel tiles could not be loaded. Please try again later.");
+  }
+});
+
+map.on("load", () => {
+  map.addSource("flood", {
+    type: "vector", url: "pmtiles://" + pmUrl,
+    attribution: "Analysis: HCAD, FEMA NFHL, OpenFEMA NFIP, FEMA NRI",
+  });
+  const firstSymbol = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+
+  map.addLayer({
+    id: "tracts-fill", type: "fill", source: "flood", "source-layer": "tracts",
+    paint: {
+      "fill-color": ["step", ["coalesce", ["get", "d"], 0], TRACT_RAMP[0], breaks[0], TRACT_RAMP[1],
+        breaks[1], TRACT_RAMP[2], breaks[2], TRACT_RAMP[3], breaks[3], TRACT_RAMP[4]],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 11, 0.45, 12.5, 0.12],
+    },
+  }, firstSymbol);
+  map.addLayer({
+    id: "tracts-line", type: "line", source: "flood", "source-layer": "tracts",
+    paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2], "line-opacity": 0.9 },
+  }, firstSymbol);
+  map.addLayer({
+    id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 11,
+    paint: {
+      "fill-color": ["case", ["==", ["get", "c"], 0], COLORS.sfha, ["==", ["get", "h"], 1], COLORS.hidden, COLORS.other],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.75, 15, 0.85],
+    },
+  }, firstSymbol);
+  map.addLayer({
+    id: "parcels-line", type: "line", source: "flood", "source-layer": "parcels", minzoom: 14,
+    paint: { "line-color": "#ffffff", "line-width": 0.6 },
+  }, firstSymbol);
+  map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#191919", "line-width": 2.5 } });
+
+  map.once("idle", () => {
+    perf.firstIdleMs = Math.round(performance.now() - t0);
+    perf.tileRequests = performance.getEntriesByType("resource").filter((e) => e.name.startsWith(pmUrl)).length;
+    console.info("[perf] first idle", perf.firstIdleMs, "ms; PMTiles range requests:", perf.tileRequests);
+  });
+});
+
+// ---------------------------------------------------------------- layer toggles + legend
+function setVis(ids, on) { ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none")); }
+$("#lyr-parcels").addEventListener("change", (e) => setVis(["parcels-fill", "parcels-line"], e.target.checked));
+$("#lyr-tracts").addEventListener("change", (e) => setVis(["tracts-fill", "tracts-line"], e.target.checked));
+$("#legend-toggle").addEventListener("click", (e) => {
+  const open = e.currentTarget.getAttribute("aria-expanded") === "true";
+  e.currentTarget.setAttribute("aria-expanded", String(!open));
+  $("#legend-body").hidden = open;
+});
+if (window.matchMedia("(max-width: 640px)").matches) $("#legend-toggle").click();
+$("#about-btn").addEventListener("click", () => $("#about").showModal());
+
+// ---------------------------------------------------------------- popups
+function zoneText(p) {
+  const z = p.z || "";
+  if (p.c === 0) return `${esc(z)}: inside the 100-year floodplain (SFHA)`;
+  if (p.c === 1) return `${esc(z || "X")}: 0.2% annual chance (500-year) zone`;
+  return z ? `${esc(z)}: minimal flood hazard` : "No mapped flood hazard";
+}
+
+function explanation(p, t) {
+  if (p.c === 0) {
+    return "This parcel lies inside FEMA's 100-year floodplain (Special Flood Hazard Area). Flood insurance is required " +
+      "for mortgages from federally regulated or insured lenders, and FEMA expects at least a 1% chance of flooding each year.";
+  }
+  if (p.h === 1) {
+    const why = [];
+    if (t?.trig_claims) why.push(`its census tract has <strong>${fmt(t.per1k)}</strong> NFIP flood-insurance claims per 1,000 homes, in the top quarter of Harris County tracts (≥ ${fmt(threshold)})`);
+    if (t?.trig_nri) why.push(`FEMA's National Risk Index rates the tract's flood risk <strong>${esc(t.nri_flood)}</strong>`);
+    return "This parcel is <strong>outside</strong> FEMA's 100-year floodplain, so flood insurance is usually not required here. " +
+      `But ${why.join(", and ")}. Homes like this can flood: about half of Harris County's flood-insurance claims were on properties rated outside the floodplain.`;
+  }
+  return "This parcel is outside FEMA's 100-year floodplain and its tract shows no strong tract-level signal in this analysis. " +
+    "That does not mean no risk: floods regularly reach homes outside mapped floodplains.";
+}
+
+function popupHtml(p, t) {
+  const color = p.c === 0 ? COLORS.sfha : p.h === 1 ? COLORS.hidden : COLORS.other;
+  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Hidden flood risk" : "Outside the floodplain";
+  const tractRows = t ? `
+      <dt>Flood claims in tract</dt><dd>${fmt(t.claims)} since 1978 · ${fmt(t.claims_2000)} since 2000</dd>
+      <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
+      <dt>Median building payment</dt><dd>${money(t.paid_median)} per paid claim</dd>
+      <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")})</dd>
+      <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>`
+    : `<dt>Tract data</dt><dd>not available</dd>`;
+  const small = t?.small ? `<p class="limits">This tract has fewer than ${meta?.min_parcels ?? 50} homes, so its claims rate is not used for the hidden-risk flag (too few homes for a stable rate).</p>` : "";
+  return `<div class="pp">
+    <h3><span class="sw" style="--c:${color}"></span>${head}</h3>
+    <dl>
+      <dt>FEMA flood zone</dt><dd>${zoneText(p)}</dd>
+      ${tractRows}
+      <dt>Census tract</dt><dd>${esc(p.g)}</dd>
+    </dl>
+    <p class="why">${explanation(p, t)}</p>
+    ${small}
+    <p class="limits">Tract figures describe the surrounding neighbourhood, not this property. Research estimate, not an official
+      flood determination: check FEMA's Flood Map Service Center, an elevation certificate and an insurance quote.</p>
+  </div>`;
+}
+
+const popup = new maplibregl.Popup({ maxWidth: "380px", focusAfterOpen: false });
+map.on("click", (e) => {
+  const f = map.queryRenderedFeatures(e.point, { layers: ["parcels-fill"] })[0];
+  if (f) {
+    const p = f.properties;
+    map.getSource("sel").setData({ type: "Feature", geometry: f.geometry, properties: {} });
+    popup.setLngLat(e.lngLat).setHTML(popupHtml(p, tracts[p.g])).addTo(map);
+    return;
+  }
+  const tf = map.queryRenderedFeatures(e.point, { layers: ["tracts-fill"] })[0];
+  if (tf) {
+    const t = tracts[tf.properties.g];
+    map.getSource("sel").setData({ type: "FeatureCollection", features: [] });
+    popup.setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Census tract ${esc(tf.properties.g)}</h3><dl>
+      <dt>Claims per 1,000 homes</dt><dd>${fmt(t?.per1k)} (${fmt(t?.claims)} claims since 1978)</dd>
+      <dt>FEMA NRI flood rating</dt><dd>${esc(t?.nri_flood ?? "n/a")}</dd>
+      <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd></dl>
+      <p class="limits">Zoom in to see individual parcels.</p></div>`).addTo(map);
+  }
+});
+popup.on("close", () => map.getSource("sel")?.setData({ type: "FeatureCollection", features: [] }));
+for (const id of ["parcels-fill", "tracts-fill"]) {
+  map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
+}
+
+// ---------------------------------------------------------------- search (Photon, open geocoder)
+const form = $("#search"), list = $("#results");
+let marker = null;
+function showResults(items) { list.innerHTML = items; list.hidden = false; }
+function label(p) {
+  const line1 = [p.housenumber, p.street].filter(Boolean).join(" ") || p.name || "";
+  const line2 = [p.name && p.street ? p.name : null, p.city || p.district, p.postcode].filter(Boolean).join(", ");
+  return [line1, line2].filter(Boolean).join(" · ");
+}
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const q = $("#q").value.trim();
+  if (q.length < 3) { showResults('<li class="msg">Type at least 3 characters.</li>'); return; }
+  showResults('<li class="msg">Searching…</li>');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const url = new URL(CFG.geocoder);
+    url.search = new URLSearchParams({ q, limit: "6", lang: "en", bbox: HARRIS_BBOX.join(","), lat: "29.76", lon: "-95.37" });
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    const feats = (data.features || []).filter((f) => f.geometry?.type === "Point");
+    if (!feats.length) { showResults('<li class="msg">No matching place in Harris County. Try a street address with city.</li>'); return; }
+    showResults(feats.map((f, i) => `<li role="option" tabindex="0" data-i="${i}">${esc(label(f.properties))}</li>`).join(""));
+    list.querySelectorAll("li[data-i]").forEach((li) => {
+      const go = () => {
+        const f = feats[Number(li.dataset.i)];
+        const [lon, lat] = f.geometry.coordinates;
+        list.hidden = true;
+        marker?.remove();
+        marker = new maplibregl.Marker({ color: "#191919" }).setLngLat([lon, lat]).addTo(map);
+        map.flyTo({ center: [lon, lat], zoom: 16.5, essential: true });
+      };
+      li.addEventListener("click", go);
+      li.addEventListener("keydown", (e) => e.key === "Enter" && go());
+    });
+  } catch (err) {
+    showResults('<li class="msg">Search is unavailable right now (the open geocoder did not respond). You can still pan and zoom the map.</li>');
+    console.warn("geocoder error", err);
+  } finally {
+    clearTimeout(timer);
+  }
+});
+document.addEventListener("click", (e) => { if (!form.contains(e.target)) list.hidden = true; });

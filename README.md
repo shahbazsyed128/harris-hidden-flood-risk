@@ -11,7 +11,7 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
-> **Status:** Phases 1–7 are done (download, prepare, classification, risk join, analysis, sensitivity, figures). Results are
+> **Status:** Phases 1–8 are done (download, prepare, classification, risk join, analysis, sensitivity, figures, web map). Results are
 > **provisional** until they are re-run with the official FEMA NFHL (see below). Later phases are placeholders.
 
 ## Requirements
@@ -54,11 +54,44 @@ Re-running `download` skips files whose checksum already matches the manifest.
 - for development only, run `python src/01_download.py --nfhl-fallback esri`, which uses a redistribution of the NFHL
   by Esri (see DATA_SOURCES.md). Do not use this for published results.
 
-## Deployment plan (Phase 8)
-- **Website** (`web/`): GitHub Pages, deployed by GitHub Actions. The workflow also builds the tiles, because tippecanoe needs Linux.
-- **Vector tiles** (`.pmtiles`, too large for GitHub's 100 MB file limit): Cloudflare R2, read through HTTP range requests.
-  The tile URL is a single setting in `web/app.js`, so it can point to another host if needed.
+## Web map (Phase 8)
+`python tasks.py webdata` writes `web/data/tracts.json`, `web/data/meta.json` and the FlatGeobuf inputs for the tiles
+(`data/processed/web/`). The tiles themselves (`web/data/flood.pmtiles`) need tippecanoe, so they are built by the
+**Build data, tiles and site** workflow on Linux (or `make tiles` on Linux/macOS). To preview locally:
+`python -m http.server -d web 8000`, then open http://localhost:8000.
+
+Hosting:
+- **Website** (`web/`): GitHub Pages, deployed by the workflow.
+- **Vector tiles** (`flood.pmtiles`, too large for GitHub): Cloudflare R2, read with HTTP range requests. The tile URL is
+  one setting in `web/config.js`; the workflow rewrites it to the R2 URL.
 - **Archive**: a Zenodo release of the code, the result tables and the PMTiles file, giving a citable DOI.
+
+### Deploying the web map
+One-time setup (repository owner):
+1. **R2 bucket.** In the Cloudflare dashboard, open R2, create a bucket (for example `harris-flood-tiles`), and under
+   *Settings → Public access* enable the `r2.dev` subdomain (or connect a custom domain). Note the public URL,
+   for example `https://pub-xxxx.r2.dev`.
+2. **CORS.** In the bucket's *Settings → CORS policy*, add:
+   ```json
+   [{"AllowedOrigins": ["https://shahbazsyed128.github.io", "http://localhost:8000"],
+     "AllowedMethods": ["GET", "HEAD"],
+     "AllowedHeaders": ["range", "if-match"],
+     "ExposeHeaders": ["ETag"],
+     "MaxAgeSeconds": 3600}]
+   ```
+3. **API token.** R2 → *Manage API tokens* → create a token with *Object Read & Write* on this bucket only. Copy the
+   access key ID and secret (shown once) and your Cloudflare account ID.
+4. **GitHub settings** (repository → Settings → Secrets and variables → Actions):
+   - secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+   - variables: `R2_BUCKET` (bucket name), `R2_PUBLIC_URL` (public URL, no trailing slash)
+5. **Pages.** Settings → Pages → Source: *GitHub Actions*.
+
+Each deployment: Actions → **Build data, tiles and site** → *Run workflow* (tick *measure* to record load time and tile
+requests in the run summary). The tiles are uploaded under `v/<commit>/flood.pmtiles`, so old versions stay
+available and a new build never breaks a page that is already open.
+
+Zenodo: sign in to Zenodo with GitHub, switch this repository on under *GitHub* in Zenodo, then publish a GitHub
+release. Attach `flood.pmtiles` (from the workflow's `build-outputs` artifact) to the Zenodo record.
 
 ## Repository layout
 ```
@@ -66,7 +99,9 @@ data/raw/ interim/ processed/   data (git-ignored); data/download_manifest.csv i
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/02_prepare.py ... 09_*.py   Phases 2-9
+src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
+src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright)
 web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs
 ```

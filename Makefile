@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download inspect prepare classify join analyze sensitivity figures tiles web ml clean
+.PHONY: all setup download inspect prepare classify join analyze sensitivity figures webdata tiles web ml clean
 
 all: download prepare analyze figures
 
@@ -35,7 +35,10 @@ sensitivity:
 figures:
 	$(PYTHON) src/07_figures.py
 
-tiles:
+webdata:
+	$(PYTHON) src/08_export.py
+
+tiles: webdata
 	bash src/08_tiles.sh
 
 web: tiles
