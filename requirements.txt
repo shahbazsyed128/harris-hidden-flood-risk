@@ -1,0 +1,11 @@
+# Direct dependencies, pinned (Python 3.11). Full transitive lock: requirements.lock
+geopandas==1.2.1
+pandas==3.1.2
+shapely==2.2.0
+pyogrio==0.13.0
+pyproj==3.7.2
+pyarrow==26.0.1
+matplotlib==3.11.2
+requests==2.34.2
+numpy==2.4.6
+scikit-learn==1.9.1

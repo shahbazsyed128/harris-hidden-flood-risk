@@ -1,0 +1,48 @@
+"""Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
+
+    python tasks.py download [--nfhl-fallback esri]
+    python tasks.py prepare | classify | join | analyze | sensitivity | figures | tiles | web | ml | all
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PY = sys.executable
+
+TASKS: dict[str, list[list[str]]] = {
+    "download": [[PY, "src/01_download.py"], [PY, "src/01_inspect_raw.py"]],
+    "inspect": [[PY, "src/01_inspect_raw.py"]],
+    "prepare": [[PY, "src/02_prepare.py"]],
+    "classify": [[PY, "src/03_classify.py"]],
+    "join": [[PY, "src/04_join_risk.py"]],
+    "analyze": [[PY, "src/05_analysis.py"], [PY, "src/06_sensitivity.py"]],
+    "sensitivity": [[PY, "src/06_sensitivity.py"]],
+    "figures": [[PY, "src/07_figures.py"]],
+    "tiles": [["bash", "src/08_tiles.sh"]],
+    "ml": [[PY, "src/09_ml_optional.py"]],
+}
+TASKS["all"] = (TASKS["download"] + TASKS["prepare"] + TASKS["classify"] + TASKS["join"]
+                + TASKS["analyze"] + TASKS["figures"])
+
+
+def main() -> int:
+    if len(sys.argv) < 2 or sys.argv[1] not in TASKS:
+        print(__doc__)
+        print("tasks:", ", ".join(TASKS))
+        return 2
+    name, extra = sys.argv[1], sys.argv[2:]
+    for i, cmd in enumerate(TASKS[name]):
+        # extra CLI args go to the first command only (e.g. --nfhl-fallback esri for download)
+        full = cmd + (extra if i == 0 else [])
+        print("$", " ".join(full), flush=True)
+        rc = subprocess.call(full, cwd=ROOT)
+        if rc:
+            return rc
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,19 @@
+# Raw and intermediate data are never committed (re-create with: python tasks.py download prepare)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+# Large generated outputs
+*.pmtiles
+*.fgb
+*.geojson
+*.gpkg
+*.parquet
+web/data/
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

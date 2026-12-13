@@ -1,0 +1,48 @@
+# Reproducible pipeline. On Windows without GNU make use the equivalent: python tasks.py <target>
+PYTHON ?= python
+NFHL_FALLBACK ?= none
+
+.PHONY: all setup download inspect prepare classify join analyze sensitivity figures tiles web ml clean
+
+all: download prepare analyze figures
+
+setup:
+	$(PYTHON) -m pip install -r requirements.lock
+
+download:
+	$(PYTHON) src/01_download.py --nfhl-fallback $(NFHL_FALLBACK)
+	$(PYTHON) src/01_inspect_raw.py
+
+inspect:
+	$(PYTHON) src/01_inspect_raw.py
+
+prepare:
+	$(PYTHON) src/02_prepare.py
+
+classify: prepare
+	$(PYTHON) src/03_classify.py
+
+join:
+	$(PYTHON) src/04_join_risk.py
+
+analyze: classify join
+	$(PYTHON) src/05_analysis.py
+	$(PYTHON) src/06_sensitivity.py
+
+sensitivity:
+	$(PYTHON) src/06_sensitivity.py
+
+figures:
+	$(PYTHON) src/07_figures.py
+
+tiles:
+	bash src/08_tiles.sh
+
+web: tiles
+	@echo "Static site is in web/. Serve locally with: $(PYTHON) -m http.server -d web 8000"
+
+ml:
+	$(PYTHON) src/09_ml_optional.py
+
+clean:
+	rm -rf data/interim/* data/processed/* outputs/tables/* outputs/figures/*
