@@ -11,7 +11,8 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
-> **Status:** Phases 1 (setup and download) and 2 (prepare) are done. Later phases are placeholders.
+> **Status:** Phases 1–3 are done: download, prepare and FEMA-zone classification. Phase 3 numbers are
+> **provisional** until they are re-run with the official FEMA NFHL (see below). Later phases are placeholders.
 
 ## Requirements
 - Python 3.11. Exact versions are in `requirements.txt` (direct dependencies) and `requirements.lock` (all dependencies).
@@ -24,17 +25,32 @@ Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 # 1. environment (uv shown; plain venv + pip works too)
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.lock      # Windows: .venv\Scripts\python.exe
-# 2. pipeline
-make download           # or, without GNU make (Windows): python tasks.py download
+# 2. pipeline (Linux/macOS with GNU make)
+make download           # Phase 1: about 1.3 GB of raw data, plus the inventory
+make prepare            # Phase 2: layers in EPSG:3081, written to data/interim/ (about 4 min)
+make classify           # Phase 3: FEMA zone class per parcel (about 1.5 min)
 ```
 
-`download` fetches all raw data into `data/raw/` and writes `data/download_manifest.csv` (checksums and dates).
-It then writes `outputs/notes/phase1_inventory.md`, a summary of the files, sizes and key fields.
+On Windows, where `make` isn't installed, use `tasks.py`, which runs the same steps:
+```powershell
+.venv\Scripts\python.exe tasks.py download --nfhl-fallback esri
+.venv\Scripts\python.exe tasks.py prepare
+.venv\Scripts\python.exe tasks.py classify
+```
+
+| Step | Writes | Report |
+|---|---|---|
+| download | `data/raw/`, `data/download_manifest.csv` (checksums and dates) | `outputs/notes/phase1_inventory.md` |
+| prepare | `data/interim/*.parquet` | `outputs/notes/phase2_prepare.md` |
+| classify | `data/processed/parcel_fema.parquet` | `outputs/notes/phase3_classify.md`, `outputs/tables/phase3_*.csv` |
+
+Re-running `download` skips files whose checksum already matches the manifest.
 
 ### If the FEMA flood map host is unreachable
 `msc.fema.gov` may refuse connections from some networks outside the US. You can either:
 - run the **Fetch official FEMA NFHL** workflow (Actions tab) and copy the artifact's `NFHL_48201C.zip` into
-  `data/raw/nfhl/`, then run `python src/01_download.py --only nfhl` to record it in the manifest, or
+  `data/raw/nfhl/`, then run `python src/01_download.py --only nfhl` to record it in the manifest. Then rebuild
+  the flood layer and the classes with `python src/02_prepare.py --only nfhl` followed by `python tasks.py classify`, or
 - for development only, run `python src/01_download.py --nfhl-fallback esri`, which uses a redistribution of the NFHL
   by Esri (see DATA_SOURCES.md). Do not use this for published results.
 

@@ -1,0 +1,10 @@
+class_point,zone_point,ZONE_SUBTY,parcels
+MINIMAL,<no mapped hazard>,,938426
+ZONE_500YR,X,0.2 Percent Annual Chance Flood Hazard,147914
+SFHA_100YR,AE,,92257
+SFHA_100YR,AE,Floodway,4224
+SFHA_100YR,A,,1990
+SFHA_100YR,AO,,1752
+SFHA_100YR,VE,,747
+MINIMAL,X,Area With Reduced Flood Risk Due To Levee,159
+SFHA_100YR,VE,Riverine Floodway Shown in Coastal Zone,13

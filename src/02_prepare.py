@@ -24,7 +24,9 @@ Parcel rules (see outputs/notes/phase2_prepare.md for counts):
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import json
 import time
 import zipfile
 from pathlib import Path
@@ -157,8 +159,10 @@ def prepare_nfhl(county: gpd.GeoDataFrame) -> None:
         gdf[c] = gdf[c].astype("string").str.strip()
     outside = ~gdf.intersects(county.geometry.iloc[0])
     log("nfhl", "polygons not intersecting Harris County", int(outside.sum()))
-    gdf.attrs["source"] = source
     save(gdf.reset_index(drop=True), "nfhl_fld_haz_ar.parquet")
+    # sidecar read by later phases to label results PROVISIONAL when the dev fallback is in use
+    (INTERIM / "nfhl_source.json").write_text(json.dumps(
+        {"source": source, "official": official.exists(), "polygons": len(gdf)}, indent=2), encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------- NRI and NFIP
@@ -323,8 +327,15 @@ def write_report(by_class: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", choices=["nfhl"],
+                    help="rebuild only this layer (e.g. after adding the official NFHL); no report rewrite")
+    args = ap.parse_args()
     for d in (INTERIM, NOTES, TABLES):
         d.mkdir(parents=True, exist_ok=True)
+    if args.only == "nfhl":
+        prepare_nfhl(gpd.read_parquet(INTERIM / "harris_county.parquet"))
+        return
     county = prepare_tracts()
     prepare_nfhl(county)
     prepare_nri()
