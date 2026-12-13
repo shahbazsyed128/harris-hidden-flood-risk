@@ -57,8 +57,15 @@ Re-running `download` skips files whose checksum already matches the manifest.
 ## Web map (Phase 8)
 `python tasks.py webdata` writes `web/data/tracts.json`, `web/data/meta.json` and the FlatGeobuf inputs for the tiles
 (`data/processed/web/`). The tiles themselves (`web/data/flood.pmtiles`) need tippecanoe, so they are built by the
-**Build data, tiles and site** workflow on Linux (or `make tiles` on Linux/macOS). To preview locally:
-`python -m http.server -d web 8000`, then open http://localhost:8000.
+**Build data, tiles and site** workflow on Linux (or `make tiles` on Linux/macOS).
+
+To preview locally (works before R2 and Pages are set up):
+1. Actions → **Build data, tiles and site** → *Run workflow* (about 30–60 min). Without the R2 settings it skips the
+   upload and deploy steps but still builds the tiles.
+2. On the finished run's page, download the **web-data** artifact and unzip it into `web/data/` (it holds
+   `flood.pmtiles`, `tracts.json` and `meta.json`).
+3. Run `python tasks.py serve` and open http://localhost:8000. This server supports the HTTP range requests that
+   PMTiles needs; Python's built-in `http.server` does not.
 
 Hosting:
 - **Website** (`web/`): GitHub Pages, deployed by the workflow.
@@ -102,6 +109,7 @@ src/02_prepare.py ... 09_*.py   Phases 2-9
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
 src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright)
+src/serve.py                    local preview server with HTTP range support
 web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs
 ```

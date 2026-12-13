@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download inspect prepare classify join analyze sensitivity figures webdata tiles web ml clean
+.PHONY: all setup download inspect prepare classify join analyze sensitivity figures webdata tiles web serve ml clean
 
 all: download prepare analyze figures
 
@@ -42,7 +42,10 @@ tiles: webdata
 	bash src/08_tiles.sh
 
 web: tiles
-	@echo "Static site is in web/. Serve locally with: $(PYTHON) -m http.server -d web 8000"
+	@echo "Static site is in web/. Preview locally with: make serve"
+
+serve:
+	$(PYTHON) src/serve.py
 
 ml:
 	$(PYTHON) src/09_ml_optional.py

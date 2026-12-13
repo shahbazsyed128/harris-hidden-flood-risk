@@ -6,6 +6,8 @@
 #   Repository secrets:   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
 #   Repository variables: R2_BUCKET (bucket name), R2_PUBLIC_URL (public bucket URL, no trailing slash)
 #   Settings -> Pages -> Source: "GitHub Actions"
+# Without the R2 settings the run still builds everything and publishes flood.pmtiles as the
+# "web-data" artifact (flood.pmtiles, tracts.json, meta.json) for a local preview (python src/serve.py); upload and deploy are skipped.
 name: Build data, tiles and site
 on:
   workflow_dispatch:
@@ -33,6 +35,7 @@ jobs:
     timeout-minutes: 180
     outputs:
       pmtiles_url: ${{ steps.upload.outputs.pmtiles_url }}
+      r2: ${{ steps.upload.outputs.r2 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,15 +97,26 @@ jobs:
           R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_BUCKET" ] || [ -z "$R2_PUBLIC_URL" ]; then
-            echo "::error::R2 secrets/variables are not set (see README: Deploying the web map)"; exit 1
+            echo "::notice::R2 is not configured - skipping upload and deploy. Download the web-data artifact for a local preview."
+            echo "r2=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           KEY="v/${GITHUB_SHA::7}/flood.pmtiles"
           aws s3 cp web/data/flood.pmtiles "s3://$R2_BUCKET/$KEY" \
             --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
             --content-type application/vnd.pmtiles --cache-control "public, max-age=31536000, immutable"
           echo "pmtiles_url=$R2_PUBLIC_URL/$KEY" >> "$GITHUB_OUTPUT"
+          echo "r2=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload PMTiles as an artifact (for local preview and the Zenodo archive)
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-data
+          path: web/data/
+          compression-level: 0
+          retention-days: 30
 
       - name: Prepare site (config points to R2; tiles file not shipped to Pages)
+        if: steps.upload.outputs.r2 == 'true'
         env:
           PMTILES_URL: ${{ steps.upload.outputs.pmtiles_url }}
         run: |
@@ -122,6 +136,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.upload.outputs.r2 == 'true'
         with:
           path: _site
       - uses: actions/upload-artifact@v4
@@ -137,6 +152,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.r2 == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
