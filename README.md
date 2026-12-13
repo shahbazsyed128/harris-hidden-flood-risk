@@ -11,7 +11,7 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
-> **Status:** Phases 1–3 are done: download, prepare and FEMA-zone classification. Phase 3 numbers are
+> **Status:** Phases 1–5 are done (download, prepare, FEMA-zone classification, tract risk join, core analysis). Results are
 > **provisional** until they are re-run with the official FEMA NFHL (see below). Later phases are placeholders.
 
 ## Requirements

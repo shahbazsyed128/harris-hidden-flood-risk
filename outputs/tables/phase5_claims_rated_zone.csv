@@ -1,0 +1,5 @@
+rated_group,claims,bldg_paid,claims_2000p,pct_claims,pct_claims_2000p,pct_paid
+"SFHA (A*, V*)",75559,3654299667.38,57341.00,44.22,45.31,53.70
+missing/other,3497,24214044.03,1019.00,2.05,0.81,0.36
+"outside SFHA (B, C, X)",91761,3125755399.66,68184.00,53.70,53.88,45.94
+undetermined (D),45,261593.34,0.00,0.03,0.00,0.00

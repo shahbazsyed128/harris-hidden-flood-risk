@@ -1,0 +1,7 @@
+trigger,class_point,parcels,res_accounts,pct_of_hidden
+NRI only,MINIMAL,414120,426683,63.39
+NRI only,ZONE_500YR,75081,77587,11.49
+claims + NRI,MINIMAL,70569,76605,10.80
+claims + NRI,ZONE_500YR,31447,33516,4.81
+claims only,MINIMAL,48848,56051,7.48
+claims only,ZONE_500YR,13218,14029,2.02

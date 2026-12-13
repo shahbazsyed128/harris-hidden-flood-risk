@@ -1,0 +1,4 @@
+tract_type,tracts,res_parcels,claims_all,claims_2000p,bldg_paid_total,pct_of_assigned_claims,pct_of_all_harris_claims,pct_of_claims_2000p
+non-SFHA-dominated (> 50% of res. parcels outside SFHA),1014,1123475,132804.06,97854.90,5109277187.97,78.15,77.73,77.39
+SFHA-dominated (>= 50% inside SFHA),95,64007,37068.13,28573.14,1681720184.72,21.81,21.69,22.60
+no residential parcels,6,0,68.81,20.96,5076175.92,0.04,0.04,0.02

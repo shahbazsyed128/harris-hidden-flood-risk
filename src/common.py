@@ -1,0 +1,101 @@
+"""Shared definitions for Phases 5-6 (hidden-risk rule and its parameters)."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+INTERIM = ROOT / "data" / "interim"
+PROCESSED = ROOT / "data" / "processed"
+TABLES = ROOT / "outputs" / "tables"
+NOTES = ROOT / "outputs" / "notes"
+
+NRI_ORDER = ["Very Low", "Relatively Low", "Relatively Moderate", "Relatively High", "Very High"]
+
+
+@dataclass(frozen=True)
+class HiddenRiskRule:
+    """HIDDEN_RISK = parcel outside SFHA_100YR AND (claims trigger OR NRI trigger).
+
+    claims trigger: tract has >= min_parcels residential parcels AND density_col >= the claims_quantile
+                    of density_col across tracts with >= min_parcels residential parcels.
+    NRI trigger:    tract nri_col rating is at or above nri_min.
+    """
+    name: str = "baseline"
+    class_col: str = "class_point"            # or class_overlap50, or an overlap-share threshold (see below)
+    sfha_share_min: float | None = None       # if set, SFHA = sfha_share >= this (overrides class_col)
+    density_col: str = "claims_all_per1k"
+    claims_quantile: float = 0.75             # top quartile
+    min_parcels: int = 50
+    nri_col: str = "nri_flood_rating"
+    nri_min: str = "Relatively High"
+    use_claims: bool = True
+    use_nri: bool = True
+    notes: str = field(default="", compare=False)
+
+    def describe(self) -> str:
+        sfha = (f"sfha_share >= {self.sfha_share_min:.0%}" if self.sfha_share_min is not None
+                else f"{self.class_col} == SFHA_100YR")
+        parts = []
+        if self.use_claims:
+            parts.append(f"{self.density_col} >= P{self.claims_quantile * 100:g} of tracts with >= "
+                         f"{self.min_parcels} res. parcels")
+        if self.use_nri:
+            parts.append(f"{self.nri_col} >= '{self.nri_min}'")
+        return f"NOT ({sfha}) AND (" + " OR ".join(parts) + ")"
+
+
+def claims_threshold(tracts: pd.DataFrame, rule: HiddenRiskRule) -> float:
+    eligible = tracts[tracts.res_parcels >= rule.min_parcels]
+    return float(eligible[rule.density_col].quantile(rule.claims_quantile))
+
+
+def tract_triggers(tracts: pd.DataFrame, rule: HiddenRiskRule) -> pd.DataFrame:
+    t = tracts.set_index("GEOID")
+    thr = claims_threshold(tracts, rule)
+    claims = (t.res_parcels >= rule.min_parcels) & (t[rule.density_col] >= thr) if rule.use_claims \
+        else pd.Series(False, index=t.index)
+    nri_rank = t[rule.nri_col].map({r: i for i, r in enumerate(NRI_ORDER)})
+    nri = (nri_rank >= NRI_ORDER.index(rule.nri_min)).fillna(False) if rule.use_nri \
+        else pd.Series(False, index=t.index)
+    return pd.DataFrame({"trig_claims": claims.astype(bool), "trig_nri": nri.astype(bool)}).assign(
+        claims_threshold=thr)
+
+
+def is_sfha(parcels: pd.DataFrame, rule: HiddenRiskRule) -> pd.Series:
+    if rule.sfha_share_min is not None:
+        return parcels.sfha_share >= rule.sfha_share_min
+    return parcels[rule.class_col] == "SFHA_100YR"
+
+
+def apply_rule(parcels: pd.DataFrame, tracts: pd.DataFrame, rule: HiddenRiskRule) -> pd.DataFrame:
+    """Return parcels with columns sfha, trig_claims, trig_nri, hidden_risk, trigger."""
+    trig = tract_triggers(tracts, rule)
+    p = parcels.join(trig[["trig_claims", "trig_nri"]], on="GEOID")
+    p[["trig_claims", "trig_nri"]] = p[["trig_claims", "trig_nri"]].fillna(False).astype(bool)
+    p["sfha"] = is_sfha(p, rule)
+    p["hidden_risk"] = ~p.sfha & (p.trig_claims | p.trig_nri)
+    p["trigger"] = np.select([p.hidden_risk & p.trig_claims & p.trig_nri, p.hidden_risk & p.trig_claims,
+                              p.hidden_risk & p.trig_nri], ["claims + NRI", "claims only", "NRI only"], "")
+    p.attrs["claims_threshold"] = float(trig.claims_threshold.iloc[0])
+    return p
+
+
+def md_table(df: pd.DataFrame) -> list[str]:
+    out = ["| " + " | ".join(map(str, df.columns)) + " |", "|" + "---|" * len(df.columns)]
+    for r in df.itertuples(index=False):
+        cells = []
+        for v in r:
+            if isinstance(v, (bool, np.bool_)):
+                cells.append(str(v))
+            elif isinstance(v, (int, np.integer)):
+                cells.append(f"{v:,}")
+            elif isinstance(v, (float, np.floating)):
+                cells.append("" if np.isnan(v) else f"{v:,.2f}")
+            else:
+                cells.append(str(v))
+        out.append("| " + " | ".join(cells) + " |")
+    return out + [""]
