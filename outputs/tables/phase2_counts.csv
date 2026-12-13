@@ -1,0 +1,48 @@
+section,metric,value
+tracts2020,invalid geometries before repair,0
+tracts2020,non-polygon geometries converted to polygonal parts,0
+tracts2020,invalid geometries after repair,0
+tracts2020,Harris 2020 tracts,1115
+output,tracts2020.parquet,"1,115 rows, 2.2 MB"
+county,area incl. water (km2),4586.3
+output,harris_county.parquet,"1 rows, 0.2 MB"
+tracts2010,invalid geometries before repair,0
+tracts2010,non-polygon geometries converted to polygonal parts,0
+tracts2010,invalid geometries after repair,0
+tracts2010,Harris 2010 tracts,786
+output,tracts2010.parquet,"786 rows, 1.6 MB"
+tract_rel,relationship rows touching Harris,1381
+output,tract_rel_2010_2020.parquet,"1,381 rows, 0.0 MB"
+nfhl,source,Esri Living Atlas redistribution (DEV FALLBACK - not for publication)
+nfhl,polygons read,9545
+nfhl,invalid geometries before repair,1
+nfhl,non-polygon geometries converted to polygonal parts,0
+nfhl,invalid geometries after repair,0
+nfhl,polygons not intersecting Harris County,38
+output,nfhl_fld_haz_ar.parquet,"9,545 rows, 54.8 MB"
+nri,Harris tracts,1115
+output,nri_harris.parquet,"1,115 rows, 0.1 MB"
+nfip,Harris claims,170862
+nfip,claims without censusGeoid,909
+output,nfip_harris.parquet,"170,862 rows, 3.3 MB"
+hcad_accounts,accounts,1628431
+hcad_accounts,residential accounts,1253638
+parcels,polygons read,1546850
+parcels,null/empty geometries (dropped),0
+parcels,polygons without LOWPARCELID (dropped),0
+parcels,HCAD_NUM_1 not found in real_acct,57
+parcels,LOWPARCELID not found in real_acct,122
+parcels,unique LOWPARCELID groups,1470272
+parcels,groups with >1 polygon,5608
+parcels,residential polygons (before merge),1254087
+parcels,invalid geometries before repair,9
+parcels,non-polygon geometries converted to polygonal parts,0
+parcels,invalid geometries after repair,0
+parcels,multi-polygon groups merged,2569
+parcels,residential parcels with area <= 1 m2 (dropped),0
+parcels,residential parcels whose interior point is outside Harris County (dropped),183
+parcels,RESIDENTIAL PARCELS (final),1187482
+parcels,residential accounts represented,1251964
+output,parcels_res.parquet,"1,187,482 rows, 165.8 MB"
+parcels,parcels whose geometric centroid falls outside the parcel,311
+output,parcel_points.parquet,"1,187,482 rows, 66.4 MB"

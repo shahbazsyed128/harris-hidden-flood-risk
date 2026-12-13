@@ -11,7 +11,7 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
-> **Status:** Phase 1 (setup and download) is done. Later phases are placeholders.
+> **Status:** Phases 1 (setup and download) and 2 (prepare) are done. Later phases are placeholders.
 
 ## Requirements
 - Python 3.11. Exact versions are in `requirements.txt` (direct dependencies) and `requirements.lock` (all dependencies).
