@@ -34,6 +34,7 @@ class HiddenRiskRule:
     nri_min: str = "Relatively High"
     use_claims: bool = True
     use_nri: bool = True
+    combine: str = "or"                       # "or": either trigger; "and": both triggers required
     notes: str = field(default="", compare=False)
 
     def describe(self) -> str:
@@ -45,7 +46,7 @@ class HiddenRiskRule:
                          f"{self.min_parcels} res. parcels")
         if self.use_nri:
             parts.append(f"{self.nri_col} >= '{self.nri_min}'")
-        return f"NOT ({sfha}) AND (" + " OR ".join(parts) + ")"
+        return f"NOT ({sfha}) AND (" + f" {self.combine.upper()} ".join(parts) + ")"
 
 
 def claims_threshold(tracts: pd.DataFrame, rule: HiddenRiskRule) -> float:
@@ -77,7 +78,10 @@ def apply_rule(parcels: pd.DataFrame, tracts: pd.DataFrame, rule: HiddenRiskRule
     p = parcels.join(trig[["trig_claims", "trig_nri"]], on="GEOID")
     p[["trig_claims", "trig_nri"]] = p[["trig_claims", "trig_nri"]].fillna(False).astype(bool)
     p["sfha"] = is_sfha(p, rule)
-    p["hidden_risk"] = ~p.sfha & (p.trig_claims | p.trig_nri)
+    if rule.combine == "and" and rule.use_claims and rule.use_nri:
+        p["hidden_risk"] = ~p.sfha & p.trig_claims & p.trig_nri
+    else:
+        p["hidden_risk"] = ~p.sfha & (p.trig_claims | p.trig_nri)
     p["trigger"] = np.select([p.hidden_risk & p.trig_claims & p.trig_nri, p.hidden_risk & p.trig_claims,
                               p.hidden_risk & p.trig_nri], ["claims + NRI", "claims only", "NRI only"], "")
     p.attrs["claims_threshold"] = float(trig.claims_threshold.iloc[0])
