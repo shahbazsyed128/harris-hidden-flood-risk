@@ -37,9 +37,9 @@ jobs:
       pmtiles_url: ${{ steps.upload.outputs.pmtiles_url }}
       r2: ${{ steps.upload.outputs.r2 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -47,7 +47,7 @@ jobs:
       - run: pip install -r requirements.lock
 
       - name: Cache raw data
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             data/raw
@@ -56,7 +56,7 @@ jobs:
 
       - name: Cache tippecanoe
         id: tippe-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/tippecanoe-bin
           key: tippecanoe-${{ env.TIPPECANOE_VERSION }}-ubuntu-24.04
@@ -83,6 +83,14 @@ jobs:
         run: python src/08_export.py
       - name: Phase 8b - tiles
         run: bash src/08_tiles.sh
+      - name: Build summary (results and tile sizes)
+        run: |
+          {
+            echo "### Build summary"
+            echo '```json'; cat web/data/meta.json; echo; echo '```'
+            echo "#### Vector tiles (compressed sizes, as sent over the network)"
+            echo '```'; python src/08_tile_stats.py web/data/flood.pmtiles; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload PMTiles to Cloudflare R2
         id: upload
@@ -108,7 +116,7 @@ jobs:
           echo "r2=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload PMTiles as an artifact (for local preview and the Zenodo archive)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-data
           path: web/data/
@@ -129,17 +137,13 @@ jobs:
           EOF
           mkdir -p _site && cp -r web/. _site/ && rm -f _site/data/flood.pmtiles
           du -sh _site; ls -la _site/data
-          {
-            echo "### Build summary"
-            echo '```'; cat web/data/meta.json; echo; cat web/data/tiles_build.json; echo '```'
-            echo "PMTiles: ${{ steps.upload.outputs.pmtiles_url }}"
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "PMTiles: $PMTILES_URL" >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.upload.outputs.r2 == 'true'
         with:
           path: _site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: build-outputs
           path: |
@@ -161,22 +165,24 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   measure:
     needs: deploy
     if: ${{ inputs.measure }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
       - run: npm install --no-save playwright@1.66.0 && npx playwright install --with-deps chromium
-      - run: node src/08_measure.mjs "${{ needs.deploy.outputs.page_url }}" web_metrics.json
-      - run: |
-          { echo "### Web map measurements"; echo '```json'; cat web_metrics.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - name: Measure (5 cold-cache runs, medians)
+        run: node src/08_measure.mjs "${{ needs.deploy.outputs.page_url }}" web_metrics.json 5
+      - run: cat web_metrics.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
         with:
           name: web-metrics
-          path: web_metrics.json
+          path: |
+            web_metrics.json
+            web_metrics.md

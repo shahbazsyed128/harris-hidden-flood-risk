@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidden Flood Risk Outside the Floodplain · Harris County, TX</title>
   <meta name="description" content="Open research map of residential parcels in Harris County, Texas that are outside the FEMA 100-year floodplain but in neighbourhoods with a significant flood-insurance claims history or a Very High FEMA flood risk rating.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/maplibre-gl-6.22.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/pmtiles-4.5.0/pmtiles.js"></script>
@@ -32,7 +33,7 @@
   <section id="legend" class="legend" aria-label="Legend">
     <button id="legend-toggle" class="legend-head" aria-expanded="true">Legend</button>
     <div id="legend-body">
-      <p class="lg-title">Parcels (zoom in)</p>
+      <p class="lg-title">Parcels (zoom in; grey ones from street level)</p>
       <ul class="keys">
         <li><span class="sw" style="--c:var(--sfha)"></span>Inside FEMA 100-year floodplain</li>
         <li><span class="sw" style="--c:var(--hidden)"></span>Hidden risk: outside it, but high-risk tract</li>

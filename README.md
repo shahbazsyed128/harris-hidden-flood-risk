@@ -108,7 +108,8 @@ src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/02_prepare.py ... 09_*.py   Phases 2-9
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
-src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright)
+src/08_tile_stats.py            Phase 8: tile sizes per zoom and features dropped (PMTiles reader)
+src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright, 5 runs)
 src/serve.py                    local preview server with HTTP range support
 web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs

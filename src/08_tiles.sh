@@ -3,14 +3,19 @@
 # Needs tippecanoe >= 2.17 (FlatGeobuf input, PMTiles output). Tested with tippecanoe 2.79.0.
 # Runs on Linux/macOS/GitHub Actions (no Windows build of tippecanoe exists).
 #
-#   parcels layer: zoom 11-15. At low zooms the densest features are dropped so tiles stay under the
-#                  size limit (--drop-densest-as-needed). Attributes c,h,t,z,g only.
+#   parcels layer: zoom 12-15. Below zoom 14 only the coloured parcels are kept (inside the SFHA, c == 0,
+#                  or hidden risk, h == 1); the grey "no signal" parcels (about 70%) appear from zoom 14.
+#                  If a tile is still over tippecanoe's 500 KB limit the densest features are dropped
+#                  (--drop-densest-as-needed); the number dropped per zoom is recorded in tiles_build.json.
+#                  Attributes c,h,t,z,g only.
 #   tracts layer:  zoom 6-13, attributes g,d,n,r,tc,tn.
-# Output: web/data/flood.pmtiles (override with OUT=...), plus web/data/tiles_build.json with size and settings.
+# Output: web/data/flood.pmtiles (override with OUT=...), plus web/data/tiles_build.json with the size per
+# zoom level, the largest tiles and the build settings (src/08_tile_stats.py).
 set -euo pipefail
 
 IN="${IN:-data/processed/web}"
 OUT="${OUT:-web/data}"
+PYTHON="${PYTHON:-python}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT"
@@ -18,7 +23,8 @@ mkdir -p "$OUT"
 tippecanoe --version
 
 tippecanoe --force --quiet -o "$TMP/parcels.pmtiles" -l parcels \
-  --minimum-zoom=11 --maximum-zoom=15 \
+  --minimum-zoom=12 --maximum-zoom=15 \
+  -j '{"parcels": ["any", [">=", "$zoom", 14], ["==", "c", 0], ["==", "h", 1]]}' \
   --drop-densest-as-needed --extend-zooms-if-still-dropping \
   --detect-shared-borders --simplification=2 \
   -y c -y h -y t -y z -y g \
@@ -32,9 +38,6 @@ tippecanoe --force --quiet -o "$TMP/tracts.pmtiles" -l tracts \
 
 tile-join --force --no-tile-size-limit -o "$OUT/flood.pmtiles" "$TMP/parcels.pmtiles" "$TMP/tracts.pmtiles"
 
-BYTES=$(stat -c %s "$OUT/flood.pmtiles" 2>/dev/null || stat -f %z "$OUT/flood.pmtiles")
-cat > "$OUT/tiles_build.json" <<EOF
-{"file": "flood.pmtiles", "bytes": $BYTES, "tippecanoe": "$(tippecanoe --version 2>&1 | head -1)",
- "parcels_zoom": [11, 15], "tracts_zoom": [6, 13], "built_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
-EOF
-echo "flood.pmtiles: $(( BYTES / 1000000 )) MB"
+"$PYTHON" src/08_tile_stats.py "$OUT/flood.pmtiles" --out "$OUT/tiles_build.json" \
+  --tippecanoe "$(tippecanoe --version 2>&1 | head -1)" \
+  --layer-strategies parcels="$TMP/parcels.pmtiles" tracts="$TMP/tracts.pmtiles"

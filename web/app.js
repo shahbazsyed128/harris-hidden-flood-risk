@@ -9,7 +9,7 @@ const HARRIS_BBOX = [-95.97, 29.49, -94.90, 30.18];
 const CLASS_TEXT = ["Inside FEMA 100-year floodplain", "500-year (0.2% annual chance) zone", "Minimal / unmapped hazard"];
 
 const t0 = performance.now();
-const perf = { firstIdleMs: null, tileRequests: 0, pmtilesUrl: null };
+const perf = { firstIdleMs: null, readyMs: null, tileRequests: 0, pmtilesUrl: null };
 window.__floodPerf = perf;
 
 const $ = (s) => document.querySelector(s);
@@ -103,6 +103,7 @@ map.on("load", () => {
 
   map.once("idle", () => {
     perf.firstIdleMs = Math.round(performance.now() - t0);
+    perf.readyMs = Math.round(performance.now()); // since navigation start
     perf.tileRequests = performance.getEntriesByType("resource").filter((e) => e.name.startsWith(pmUrl)).length;
     console.info("[perf] first idle", perf.firstIdleMs, "ms; PMTiles range requests:", perf.tileRequests);
   });
