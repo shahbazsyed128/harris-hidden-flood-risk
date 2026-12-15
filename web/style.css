@@ -16,17 +16,25 @@
 html, body { margin: 0; height: 100%; }
 body { display: flex; flex-direction: column; background: var(--plane); }
 
+/* Header: one row (title | search | About) from 761px up; two rows below (title + About, then search).
+   Every item can shrink, so nothing is pushed off-screen even with enlarged text or wide fonts:
+   the search box gives way first, then the title is cut with an ellipsis. */
 .bar {
-  display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  display: flex; align-items: center; gap: 8px 12px; padding: 8px 12px;
   background: var(--surface); border-bottom: 1px solid var(--line); z-index: 3;
 }
+.title { flex: 0 1 auto; min-width: 6em; }
+.title h1, .title .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .title h1 { font-size: 16px; margin: 0; line-height: 1.2; }
-.title .sub { font-size: 12px; color: var(--ink2); }
-.search { position: relative; display: flex; flex: 1; max-width: 460px; margin-left: auto; }
+.title .sub { display: block; font-size: 12px; color: var(--ink2); }
+.search { position: relative; display: flex; flex: 1 1 18em; min-width: 9em; max-width: 460px; margin-left: auto; }
 .search input {
-  flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 7px 10px;
+  /* basis 0 + width 0: the input's built-in width (which grows with the font) no longer sets a minimum */
+  flex: 1 1 0; width: 0; min-width: 0; font: inherit; font-size: 14px; padding: 7px 10px;
   border: 1px solid var(--axis); border-radius: 6px 0 0 6px;
 }
+.search button { flex: none; white-space: nowrap; }
+#about-btn { flex: none; }
 .search button, .ghost {
   font: inherit; font-size: 14px; padding: 7px 12px; cursor: pointer;
   border: 1px solid var(--axis); background: var(--surface); color: var(--ink);
@@ -116,10 +124,17 @@ body { display: flex; flex-direction: column; background: var(--plane); }
 .about .cite-note { color: var(--ink2); font-size: 12px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; }
+  .title { flex: 1 1 0; min-width: 0; }
+  .search { order: 3; max-width: none; flex-basis: 100%; min-width: 0; margin-left: 0; }
+}
+@media (max-width: 420px) {
+  /* "About" only; the rest stays in the accessible name ("About the data") */
+  #about-btn .lbl-extra { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bar { padding: 8px 10px; }
+}
 @media (max-width: 640px) {
-  .bar { flex-wrap: wrap; gap: 8px; }
-  .title { flex: 1; }
-  .search { order: 3; max-width: none; flex-basis: 100%; }
   .legend { left: 8px; right: 8px; width: auto; bottom: 24px; }
   .findings { left: 8px; right: auto; width: calc(100% - 64px); max-height: calc(100% - 140px); }
   .maplibregl-popup { max-width: calc(100vw - 24px) !important; }

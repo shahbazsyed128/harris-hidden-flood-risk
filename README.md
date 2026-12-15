@@ -91,6 +91,14 @@ computation, and the file records the rule, version and build ID. `src/08_export
 `web/data/key_findings.json`, and the map's *Key findings* panel renders it. No numbers are typed into the page,
 so the panel always matches the build. If the file is missing, the panel stays hidden.
 
+### Layout check
+With the preview server running, `node src/08_check_layout.mjs http://localhost:8765/` checks Chromium, Firefox and
+WebKit. It sweeps widths from 320 to 2560 px with header text at 100%, 130% and 150%, using a wide font to stand
+in for enlarged text. It also tests the reference widths 360, 768, 1366, 1920 and 2560 px with tab order and
+keyboard opening of the About dialog. The report goes to `outputs/notes/layout_check.md`, and the script exits
+non-zero on any failure. Install Playwright first:
+`npm install --no-save playwright@1 && npx playwright install chromium firefox webkit`.
+
 ### Deploying the web map
 One-time setup (repository owner):
 1. **R2 bucket.** In the Cloudflare dashboard, open R2, create a bucket (for example `harris-flood-tiles`), and under
@@ -128,6 +136,7 @@ src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
 src/08_tile_stats.py            Phase 8: tile sizes per zoom and features dropped (PMTiles reader)
 src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright, 5 runs)
+src/08_check_layout.mjs         header layout check: 3 engines, 320-2560 px, text at 100/130/150% (Playwright)
 src/serve.py                    local preview server with HTTP range support
 web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs

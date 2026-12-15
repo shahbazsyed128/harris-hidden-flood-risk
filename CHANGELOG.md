@@ -14,13 +14,21 @@ shows it next to the build ID (git commit).
   "How these numbers are computed" and a link to the method. It is open by default on screens at least
   1024×700 px and closed on smaller screens.
 - The CI run summary and the `build-outputs` artifact include `key_findings.json`.
+- `src/08_check_layout.mjs` and its report `outputs/notes/layout_check.md`: header layout check in three engines.
+
+### Fixed
+- Header: the "About the data" button could be pushed off the right edge, and on phones the search row could run
+  past the screen edge. Both happened with enlarged text or wide system fonts. Cause: the search box's built-in
+  width, which grows with the font size, set a minimum that the header couldn't shrink past. Now the search box
+  shrinks first, then the title is cut with an ellipsis. Below 761 px the header uses two rows (title and About,
+  then search), and below 421 px the button reads "About" (accessible name still "About the data").
 
 ### Changed
 - The map now sits inside a positioned `.stage` wrapper, so panels can overlay it without being placed in
   MapLibre's container. `git_commit()` moved into `src/common.py`.
 
 ### Still planned
-Before the v1.0.0 release and Zenodo archive: header layout, legend and layer
+Before the v1.0.0 release and Zenodo archive: legend and layer
 defaults, popup checks, extended sensitivity analysis, Hurricane Harvey validation, paper figures and tables,
 performance and accessibility notes, and updated methods and limitations.
 
