@@ -65,6 +65,17 @@ development network.
 | Required notice | "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)." |
 | Suggested citation | Federal Emergency Management Agency (2026). *OpenFEMA Dataset: FIMA NFIP Redacted Claims - v3.* Retrieved [download date/time] from https://www.fema.gov/api/open/v3/NfipClaims |
 
+### 4b. OpenFEMA NFIP Redacted Policies, v3 (`NfipPolicies`), optional
+
+| Item | Value |
+|---|---|
+| Data page | https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3 (catalogue: dataset `NfipPolicies`, version 3) |
+| File used | https://www.fema.gov/about/reports-and-data/openfema/v3/NfipPoliciesV3.parquet (all US, 2.5 GB, 74.8 million records; filtered locally to `censusGeoid` starting 48201 and `propertyState` TX: 4,952,201 records, effective 2009-01-01 onward) |
+| Fields used | `censusGeoid` (block group), `policyEffectiveDate`, `policyTerminationDate`, `policyCount` ("Insured units in an active status"), `floodZoneCurrent`, `occupancyType`; definitions from the OpenFEMA field list (`OpenFemaDataSetFields`, dataset `NfipPolicies`, version 3) |
+| Use | `src/06_policies.py` only: insurance take-up and Harvey claims per policy in force |
+| Required notice | Same OpenFEMA notice as item 4. |
+| Suggested citation | Federal Emergency Management Agency (2026). *OpenFEMA Dataset: FIMA NFIP Redacted Policies - v3.* Retrieved [download date/time] from https://www.fema.gov/about/reports-and-data/openfema/v3/NfipPoliciesV3.parquet |
+
 ## 5. U.S. Census Bureau TIGER/Line and tract relationship files
 
 | Item | Value |

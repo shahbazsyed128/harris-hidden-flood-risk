@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download acs inspect prepare classify join analyze sensitivity validation renters figures facts webdata tiles web serve mldata ml clean
+.PHONY: all setup download acs inspect prepare classify join analyze sensitivity validation renters figures facts webdata tiles web serve mldata ml policies clean
 
 all: download prepare analyze figures facts
 
@@ -70,6 +70,10 @@ mldata:
 
 ml: mldata
 	$(PYTHON) src/09_ml_optional.py
+
+policies:
+	$(PYTHON) src/01_download.py --only nfip_policies
+	$(PYTHON) src/06_policies.py
 
 clean:
 	rm -rf data/interim/* data/processed/* outputs/tables/* outputs/figures/*

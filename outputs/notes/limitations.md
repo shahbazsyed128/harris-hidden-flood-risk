@@ -49,7 +49,10 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   claims, can be placed only in a tract. It shows that Harvey claims outside the SFHA were concentrated in tracts the
   pre-2017 flag would have marked (rate ratio 3.72), not that flagged homes flooded.
 - **Insurance take-up affects both sides.** Tracts with many NFIP policies produce many claims before and during
-  Harvey, which can inflate the association.
+  Harvey, which inflates the association. Measured with the NFIP policies file (`outputs/notes/policies.md`):
+  outside the SFHA, flagged tracts had about twice the take-up (270 vs 137 residential policies per 1,000 parcels at
+  landfall), and the Harvey ratio falls from 3.72 per parcel to 1.95 per insured home (95% CI 1.56-2.41). About half
+  of the signal is insurance; the rest is more flooding per insured home.
 - **Today's maps and parcels.** Parcel classes and `floodZoneCurrent` use the current FIRMs (28.0% of residential
   parcels are on panels that took effect on or after 25 August 2017), and the parcel inventory is from 2026, so homes
   built after Harvey are in the denominators. Restricting to tracts on pre-Harvey panels gives a ratio of 3.02.

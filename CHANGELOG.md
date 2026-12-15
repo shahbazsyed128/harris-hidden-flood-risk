@@ -7,6 +7,11 @@ shows it next to the build ID (git commit).
 
 ## [Unreleased]
 ### Added
+- Claims per insured home: `src/06_policies.py` with the OpenFEMA NFIP Redacted Policies v3 file (new optional download
+  `nfip_policies`; Make/tasks target `policies`). Outputs `outputs/tables/policies.csv`, `outputs/notes/policies.md`,
+  `outputs/policies_summary.json`. Flagged tracts outside the SFHA are about twice as insured (270 vs 137 residential
+  policies per 1,000 parcels), and per insured home they still filed 1.95 times as many Harvey claims (1.56-2.41).
+  `assign_claims` in `src/04_join_risk.py` gains an optional `summary_path` (default unchanged) so policies can reuse it.
 - Zenodo DOI (all versions: 10.5281/zenodo.25237213; v1.0.1: 10.5281/zenodo.25237919) in the README badge and citation, `CITATION.cff` and the
   web map's About dialog.
 

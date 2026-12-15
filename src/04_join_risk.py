@@ -92,7 +92,10 @@ def build_crosswalk(points: gpd.GeoDataFrame, t10: gpd.GeoDataFrame, t20: gpd.Ge
     return w, p20.GEOID.reindex(points.index)
 
 
-def assign_claims(claims: pd.DataFrame, w: pd.DataFrame, ids10: set, ids20: set) -> tuple[pd.DataFrame, dict]:
+def assign_claims(claims: pd.DataFrame, w: pd.DataFrame, ids10: set, ids20: set,
+                  summary_path=TABLES / "phase4_claims_assignment.csv") -> tuple[pd.DataFrame, dict]:
+    """Place records with a block-group censusGeoid in 2020 tracts (weight w). Also used for NFIP policies
+    (src/06_policies.py), which pass summary_path=None so the Phase 4 table is not overwritten."""
     c = claims.copy()
     c["tract_raw"] = c.censusGeoid.astype("string").str[:11]
     in10, in20 = c.tract_raw.isin(ids10), c.tract_raw.isin(ids20)
@@ -110,11 +113,12 @@ def assign_claims(claims: pd.DataFrame, w: pd.DataFrame, ids10: set, ids20: set)
     out = pd.concat([direct, alloc], ignore_index=True)
 
     summary = c.route.value_counts().rename_axis("route").reset_index(name="claims")
-    summary.to_csv(TABLES / "phase4_claims_assignment.csv", index=False)
+    if summary_path is not None:
+        summary.to_csv(summary_path, index=False)
     stats = {"claims": len(c), "assigned_weight": float(out.w.sum()),
              "unassigned": int(c.route.isin(["no censusGeoid", "ID not a Harris tract"]).sum()),
              "both_vintages_changed_tract": both_changed, "routes": summary}
-    say(f"claims assigned (sum of weights): {out.w.sum():,.1f} of {len(c):,}")
+    say(f"records assigned (sum of weights): {out.w.sum():,.1f} of {len(c):,}")
     return out, stats
 
 

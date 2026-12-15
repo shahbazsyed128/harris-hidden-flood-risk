@@ -1,0 +1,79 @@
+{
+ "version": "1.0.1",
+ "commit": "c21cc2f",
+ "policy_records_harris": 4952201,
+ "first_effective": "2009-01-01",
+ "policies_in_force_2017_08_25": 252511,
+ "policies_placed_2017_08_25": 252511.0,
+ "takeup_per1000_sfha": 685.9,
+ "takeup_per1000_outside": 157.2,
+ "takeup_outside_by_trigger": {
+  "t1": {
+   "hidden": 270.5,
+   "neither": 137.3
+  },
+  "t2": {
+   "hidden": 263.4,
+   "neither": 138.1
+  },
+  "t3": {
+   "hidden": 159.5,
+   "neither": 156.6
+  }
+ },
+ "thresholds": {
+  "t1": 135.9,
+  "t2": 16.9,
+  "t3": 9.7
+ },
+ "tracts_triggered": {
+  "t1": 255,
+  "t2": 255,
+  "t3": 255
+ },
+ "jaccard_t1_t3": 0.318,
+ "jaccard_t1_t2": 0.457,
+ "spearman_t1_t3_rates": 0.416,
+ "harvey": {
+  "t1_res": {
+   "rate_sfha": 353.97460688642053,
+   "rate_hidden": 198.48077635658504,
+   "rate_neither": 102.0078668168542,
+   "ratio": 1.9457398978153235,
+   "ratio_ci95": [
+    1.563685091529054,
+    2.4074564608102524
+   ]
+  },
+  "t1_all": {
+   "rate_sfha": 354.5402371253797,
+   "rate_hidden": 198.7768742712592,
+   "rate_neither": 106.07349539223729,
+   "ratio": 1.8739542195364118,
+   "ratio_ci95": [
+    1.4916632441200337,
+    2.3167977503082398
+   ]
+  },
+  "t2_res": {
+   "rate_sfha": 353.97460688642053,
+   "rate_hidden": 201.95975105360614,
+   "rate_neither": 100.9414854754035,
+   "ratio": 2.0007606397155495,
+   "ratio_ci95": [
+    1.5877591697260536,
+    2.4728216098264992
+   ]
+  },
+  "t3_res": {
+   "rate_sfha": 353.97460688642053,
+   "rate_hidden": 195.26777404328607,
+   "rate_neither": 108.8282951469117,
+   "ratio": 1.7942739411628772,
+   "ratio_ci95": [
+    1.4362671144376964,
+    2.24057605978825
+   ]
+  }
+ }
+}

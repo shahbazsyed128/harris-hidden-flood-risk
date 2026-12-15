@@ -143,6 +143,16 @@ mostly built on after Harvey. Among parcels improved by 2017 the comparison is i
 weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
 [Table 3](outputs/tables/table3_validation.md) show them.
 
+### Claims per insured home (NFIP policies, optional)
+
+`make policies` (or `python tasks.py policies`) downloads the OpenFEMA NFIP Redacted Policies v3 file (2.5 GB) and
+runs `src/06_policies.py`. Only insured homes can file claims, so a tract can score high because it floods often or
+because many of its homes are insured. Outside the SFHA, flagged tracts had 270 residential policies in force per
+1,000 parcels at Harvey's landfall, other tracts 137: about twice the take-up. Per insured home, flagged areas still
+filed 1.95 times as many Harvey claims (95% interval 1.56-2.41), against 3.72 per parcel. So about half of the
+per-parcel signal is insurance, and flagged areas also flooded more per insured home. An insurance-adjusted trigger
+(claims per policy-year, 2010-2016) gives 1.79. Details: [outputs/notes/policies.md](outputs/notes/policies.md).
+
 ### Renter exposure (extension)
 Who lives in hidden-risk tracts: renter vs owner households, from ACS 2020-2024 5-year table B25003 (Tenure).
 The hidden-risk definition and every earlier output are unchanged.
@@ -240,6 +250,7 @@ data/derived/                   small derived results that are tracked (renter e
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
+src/06_policies.py              claims per insured home: NFIP policies, take-up, Harvey claims per policy (optional)
 src/06_validation_harvey.py     Hurricane Harvey validation: pre-2017 trigger vs Harvey claims (Figure 4, Table 3)
 src/06_renter_exposure.py       renter extension: renter vs owner households in hidden-risk tracts
 src/07_figures_renters.py       renter extension: Figure 5

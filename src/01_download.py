@@ -6,6 +6,7 @@ Usage:
     python src/01_download.py --force         # re-download even if present
     python src/01_download.py --nfhl-fallback esri   # see NFHL note below
     python src/01_download.py --only dem nhd nlcd    # Phase 9 (optional model) predictors
+    python src/01_download.py --only nfip_policies   # NFIP policies (2.5 GB) for src/06_policies.py
 
 Every file is written to data/raw/<dataset>/ and logged to data/download_manifest.csv
 (tracked in git) with URL, UTC download time, byte size, SHA-256 and server Last-Modified.
@@ -63,6 +64,11 @@ SOURCES: dict[str, list[dict]] = {
         {"url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_natl.txt",
          "file": "tab20_tract20_tract10_natl.txt"},
     ],
+    # OpenFEMA NFIP Redacted Policies v3 (all US, 2.5 GB parquet; filtered locally to Harris County by censusGeoid).
+    # Optional: used only by src/06_policies.py (claims per policy, insurance take-up). URL checked 2026-12-15.
+    "nfip_policies": [
+        {"url": "https://www.fema.gov/about/reports-and-data/openfema/v3/NfipPoliciesV3.parquet", "file": "NfipPoliciesV3.parquet"},
+    ],
     # Copernicus EMS Rapid Mapping activation EMSR229 (Hurricane Harvey), AOI01 Houston, delineation v2:
     # observed flood extent from COSMO-SkyMed imagery of 2017-08-28. Used by src/06_validation_harvey.py for the
     # parcel-level check. URL checked 2026-12-15.
@@ -94,7 +100,7 @@ SOURCES: dict[str, list[dict]] = {
     ],
 }
 # Optional datasets are only downloaded when named with --only (the core pipeline does not need them).
-OPTIONAL = {"dem", "nhd", "nlcd"}
+OPTIONAL = {"dem", "nhd", "nlcd", "nfip_policies"}
 
 ESRI_NFHL_LAYER = ("https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/"
                    "USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0")

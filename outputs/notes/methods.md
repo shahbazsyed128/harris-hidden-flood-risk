@@ -115,6 +115,13 @@ claims only, thresholds P66.7 and P90, adding the NRI trigger, and only tracts w
 on FIRM panels effective before Harvey. A tract-level version that uses no claim flood zone gives 4.78. The
 all-years trigger shown on the map gives 4.97, but it includes Harvey and is reported only to size that circularity.
 
+**Claims per insured home.** `src/06_policies.py` (optional, OpenFEMA NFIP Redacted Policies v3, 4,952,201 Harris
+records from 2009) counts residential policies in force (`policyCount`, effective date ≤ day < termination date)
+on 25 August 2017, placed in 2020 tracts with the same functions as the claims. Outside the SFHA, flagged tracts had
+270 residential policies per 1,000 parcels and other tracts 137. Harvey claims per 1,000 policies in force were 198
+in the flagged group and 102 in the rest, a ratio of 1.95 (95% CI 1.56-2.41), against 3.72 per parcel; an
+insurance-adjusted trigger (2010-2016 claims per 1,000 policy-years, P75) gives 1.79 (1.44-2.24).
+
 As a claims-independent check, the same groups were compared on the observed flood extent of Copernicus EMS
 activation EMSR229 (COSMO-SkyMed radar, 28 August 2017, 100 m source resolution). Only 1.5% of residential parcels
 fall inside it, 90.6% of those have an HCAD year improved (`yr_impr`) after 2017, and 5 tracts in far west Harris
