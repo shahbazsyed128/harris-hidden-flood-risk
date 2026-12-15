@@ -75,6 +75,21 @@ development network.
 | License | U.S. Government work, public domain. |
 | Suggested citation | U.S. Census Bureau (2020/2010). *TIGER/Line Shapefiles: Census Tracts* and *2020 Census Tract Relationship Files.* Retrieved [download date] from https://www.census.gov/ |
 
+## Required attribution
+Use these credit lines wherever the map, figures or derived tables are shown. They follow the terms recorded above.
+
+| Source | Credit line |
+|---|---|
+| HCAD parcels and accounts | Parcels: Harris Central Appraisal District (HCAD), October 2026 parcels, tax-year 2026 accounts. Parcel outlines are approximate and not a survey. |
+| FEMA NFHL | Flood zones: FEMA National Flood Hazard Layer, Harris County (DFIRM 48201C). |
+| FEMA National Risk Index | Flood risk ratings: FEMA National Risk Index v1.20 (December 2025). |
+| OpenFEMA NFIP claims | Flood claims: OpenFEMA FIMA NFIP Redacted Claims v3. "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)." |
+| Census TIGER/Line | Census tracts: U.S. Census Bureau, TIGER/Line Shapefiles 2020. |
+| Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |
+| Libraries (web map only) | MapLibre GL JS and PMTiles, both BSD-3-Clause (notices in `web/vendor/`). |
+
+The project's own code is MIT-licensed (see `LICENSE`). That license does not cover the data above.
+
 ## Optional (not yet used)
 - USFS Wildfire Risk to Communities
 - Microsoft or Overture building footprints

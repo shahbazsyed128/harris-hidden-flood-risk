@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or the web map, please cite it as below. Please also credit the data publishers listed in DATA_SOURCES.md."
+title: "Hidden Flood Risk Outside the Floodplain: Harris County, Texas"
+abstract: >-
+  Research code and open web map that identify residential parcels in Harris County, Texas that lie outside
+  the FEMA 100-year floodplain (Special Flood Hazard Area) but in census tracts with a significant NFIP
+  flood-insurance claims history or a Very High FEMA National Risk Index flood rating. Uses public data only.
+type: software
+authors:
+  - family-names: Syed
+    given-names: Shahbaz Ali
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0003-4559-691X"
+    website: "https://github.com/shahbazsyed128"
+version: 1.0.0
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/shahbazsyed128/harris-hidden-flood-risk"
+url: "https://shahbazsyed128.github.io/harris-hidden-flood-risk/"
+keywords:
+  - flood risk
+  - GIS
+  - web mapping
+  - FEMA flood maps
+  - National Flood Insurance Program
+  - National Risk Index
+  - Harris County
+  - open data

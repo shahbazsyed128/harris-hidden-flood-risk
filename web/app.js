@@ -25,6 +25,7 @@ const [meta, tracts] = await Promise.all([
   fetch(CFG.tracts).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
 ]);
 if (meta) {
+  if (meta.built_utc) meta.year = meta.built_utc.slice(0, 4); // citation year = build year
   document.querySelectorAll("[data-meta]").forEach((el) => {
     const v = meta[el.dataset.meta];
     if (v != null) el.textContent = typeof v === "number" ? fmt(v, el.dataset.meta.includes("threshold") ? 0 : 0) : v;
@@ -146,6 +147,13 @@ $("#legend-toggle").addEventListener("click", (e) => {
 });
 if (window.matchMedia("(max-width: 640px)").matches) $("#legend-toggle").click();
 $("#about-btn").addEventListener("click", () => $("#about").showModal());
+// "Copy" buttons next to the citations (text taken from the page, so version and build are the live values)
+document.querySelectorAll("button[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+  const text = document.getElementById(btn.dataset.copy).textContent.replace(/\s+/g, " ").trim();
+  const status = $("#copy-status");
+  try { await navigator.clipboard.writeText(text); status.textContent = "Citation copied."; }
+  catch { status.textContent = "Copy failed: select the text and copy it by hand."; }
+}));
 
 // ---------------------------------------------------------------- popups
 function zoneText(p) {

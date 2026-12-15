@@ -53,6 +53,10 @@
   <dialog id="about" class="about" aria-labelledby="about-title">
     <form method="dialog" class="about-close"><button aria-label="Close">×</button></form>
     <h2 id="about-title">About this map</h2>
+    <p class="byline">By <strong>Shahbaz Ali Syed</strong> (Independent Researcher) ·
+      ORCID <a href="https://orcid.org/0009-0003-4559-691X" rel="noopener">0009-0003-4559-691X</a> ·
+      Contact: <a href="https://github.com/shahbazsyed128" rel="noopener">GitHub</a> ·
+      Version <span data-meta="version">n/a</span>, build <span data-meta="commit">n/a</span></p>
     <p><strong>What it shows.</strong> Residential parcels in Harris County, Texas, coloured by whether they lie inside
       FEMA's 100-year floodplain (Special Flood Hazard Area, SFHA), or outside it but in a census tract with a
       significant flood history. A parcel is <em>hidden risk</em> when it is outside the SFHA and its tract either
@@ -80,8 +84,27 @@
       <li>Flood risk ratings: FEMA National Risk Index v1.20 (December 2025), Inland and Coastal Flooding.</li>
       <li>Census tracts: U.S. Census Bureau TIGER/Line 2020.</li>
       <li>Basemap: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data).</li>
+      <li>Map software: MapLibre GL JS and PMTiles (both BSD-3-Clause).</li>
     </ul>
-    <p>Code and full method: <a href="https://github.com/shahbazsyed128/harris-hidden-flood-risk" rel="noopener">github.com/shahbazsyed128/harris-hidden-flood-risk</a>.</p>
+    <p>Code and full method: <a href="https://github.com/shahbazsyed128/harris-hidden-flood-risk" rel="noopener">github.com/shahbazsyed128/harris-hidden-flood-risk</a>
+      (code: MIT license; data: each publisher's terms).</p>
+    <h3 class="cite-h">How to cite</h3>
+    <p class="cite-label">The map:</p>
+    <div class="cite-row">
+      <p class="cite" id="cite-map">Syed, S. A. (<span data-meta="year">2026</span>). <em>Hidden flood risk outside the
+        floodplain: Harris County, Texas</em> [Web map]. Version <span data-meta="version">n/a</span>, build
+        <span data-meta="commit">n/a</span>. https://shahbazsyed128.github.io/harris-hidden-flood-risk/</p>
+      <button type="button" class="ghost copy" data-copy="cite-map" aria-label="Copy map citation">Copy</button>
+    </div>
+    <p class="cite-label">The code:</p>
+    <div class="cite-row">
+      <p class="cite" id="cite-code">Syed, S. A. (<span data-meta="year">2026</span>). <em>harris-hidden-flood-risk</em>
+        (Version <span data-meta="version">n/a</span>) [Computer software].
+        https://github.com/shahbazsyed128/harris-hidden-flood-risk</p>
+      <button type="button" class="ghost copy" data-copy="cite-code" aria-label="Copy code citation">Copy</button>
+    </div>
+    <p class="cite-note">A DOI will be added when the release is archived on Zenodo. Please also credit the data
+      publishers listed above. <span id="copy-status" role="status" aria-live="polite"></span></p>
   </dialog>
 </body>
 </html>

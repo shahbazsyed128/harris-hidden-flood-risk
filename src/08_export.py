@@ -8,7 +8,8 @@
       g  2020 census tract GEOID (key into tracts.json)
   data/processed/web/tracts.fgb    2020 tracts with claims density and NRI rating (for the tract layer)
   web/data/tracts.json             tract metrics for popups, keyed by GEOID
-  web/data/meta.json               build metadata (rule, thresholds, NFHL source, data versions)
+  web/data/meta.json               build metadata (version from VERSION, commit, rule, thresholds, NFHL source,
+                                   data versions)
 """
 from __future__ import annotations
 
@@ -84,8 +85,10 @@ def main() -> None:
                                 cwd=ROOT).stdout.strip()
     except OSError:
         commit = ""
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     dens = t.loc[t.res_parcels >= rule.min_parcels, "claims_all_per1k"]
     meta = {
+        "version": version,
         "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "commit": commit,
         "rule": rule.describe(), "claims_threshold_per1k": round(thr, 1), "min_parcels": rule.min_parcels,
         "nri_min": rule.nri_min, "nfhl_source": src["source"], "nfhl_official": src["official"],

@@ -11,6 +11,13 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
+**Author:** Shahbaz Ali Syed (Independent Researcher) ·
+ORCID [0009-0003-4559-691X](https://orcid.org/0009-0003-4559-691X) ·
+contact via [GitHub](https://github.com/shahbazsyed128)
+
+**Version:** 1.0.0 (see [CHANGELOG.md](CHANGELOG.md)). The web map shows its version and build ID (git commit) in
+*About the data*.
+
 > **Status:** Phases 1–8 are done (download, prepare, classification, risk join, analysis, sensitivity, figures, web map),
 > using the official FEMA NFHL for Harris County (NFHL_48201C). Live map:
 > https://shahbazsyed128.github.io/harris-hidden-flood-risk/ . Phases 9 (optional ML) and 10 (write-up) are next.
@@ -117,8 +124,33 @@ web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs
 ```
 
-## License
-The code is released under the MIT license (see [LICENSE](LICENSE)). The data remains under its publishers' terms (see DATA_SOURCES.md).
-This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal
-Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved
-from the Agency's website(s).
+## How to cite
+Cite the version and build you used. The web map's *About the data* dialog shows both, with copy buttons.
+GitHub's *Cite this repository* button reads [CITATION.cff](CITATION.cff).
+
+**Web map**
+> Syed, S. A. (2026). *Hidden flood risk outside the floodplain: Harris County, Texas* [Web map]. Version 1.0.0,
+> build `<commit>`. https://shahbazsyed128.github.io/harris-hidden-flood-risk/
+
+**Code**
+> Syed, S. A. (2026). *harris-hidden-flood-risk* (Version 1.0.0) [Computer software].
+> https://github.com/shahbazsyed128/harris-hidden-flood-risk
+
+A Zenodo DOI will be added here when v1.0.0 is released. `.zenodo.json` holds the archive metadata.
+
+## Versioning
+- The version number is in [`VERSION`](VERSION) (Semantic Versioning). `src/08_export.py` copies it into
+  `web/data/meta.json` together with the short git commit (the *build ID*) and the build time.
+- Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+- A release means a git tag `vX.Y.Z` followed by a GitHub release, which Zenodo archives with a DOI. Before
+  tagging, update `VERSION`, `CITATION.cff` (`version`, `date-released`), `.zenodo.json` (`version`) and the changelog.
+
+## License and data attribution
+- **Code:** MIT license (see [LICENSE](LICENSE)), © 2026 Shahbaz Ali Syed.
+- **Data:** not covered by the MIT license. Each dataset stays under its publisher's terms. Required credit lines
+  are in [DATA_SOURCES.md](DATA_SOURCES.md#required-attribution). In short: parcels from the Harris Central Appraisal
+  District (HCAD); flood zones, National Risk Index and NFIP claims from FEMA; census tracts from the U.S. Census
+  Bureau; basemap © OpenMapTiles and © OpenStreetMap contributors.
+- This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal
+  Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved
+  from the Agency's website(s).

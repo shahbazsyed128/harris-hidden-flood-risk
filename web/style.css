@@ -84,6 +84,13 @@ body { display: flex; flex-direction: column; background: var(--plane); }
 .about h2 { margin-top: 0; font-size: 18px; }
 .about-close { position: absolute; right: 10px; top: 8px; }
 .about-close button { font-size: 22px; background: none; border: 0; cursor: pointer; color: var(--ink2); }
+.about .byline { margin: -6px 0 12px; color: var(--ink2); font-size: 13px; }
+.about .cite-h { font-size: 15px; margin: 18px 0 6px; }
+.about .cite-label { margin: 8px 0 2px; font-weight: 600; font-size: 13px; }
+.about .cite-row { display: flex; gap: 8px; align-items: flex-start; }
+.about .cite { flex: 1; margin: 0; padding: 6px 8px; background: #f5f5f5; border-radius: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.about .copy { flex: none; font-size: 12px; padding: 4px 10px; }
+.about .cite-note { color: var(--ink2); font-size: 12px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 640px) {
