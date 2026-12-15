@@ -21,7 +21,9 @@ Inputs (python src/01_download.py --only dem nhd nlcd):
   data/raw/nlcd/NLCD_2021_Impervious_Harris.tif   NLCD 2021 percent impervious (MRLC WCS cut)
   data/processed/tracts_risk.parquet     Phase 4 tract table
 Outputs:
-  data/processed/ml_tracts.parquet       tract features, target and model estimates (used by 08_export.py)
+  data/processed/ml_tracts.parquet       tract features, target and model estimates
+  data/derived/ml_estimate.csv           GEOID, ml_estimate, ml_in_cv: committed, read by 08_export.py for the
+                                         web map's "Model estimate" layer (CI does not re-run this script)
   outputs/tables/phase9_features.csv     tract features (GEOID + predictors + target)
   outputs/tables/phase9_auc_folds.csv    AUC for every model x feature set x CV scheme x repeat x fold
   outputs/tables/phase9_auc.csv          AUC summary (mean, SD, min, max over folds)
@@ -409,6 +411,9 @@ def main() -> int:
 
     out = feats.merge(ml, on="GEOID")
     out.to_parquet(PROCESSED / "ml_tracts.parquet", index=False)
+    derived = ROOT / "data" / "derived"
+    derived.mkdir(parents=True, exist_ok=True)
+    ml[["GEOID", "ml_estimate", "ml_in_cv"]].to_csv(derived / "ml_estimate.csv", index=False, float_format="%.4f")
     feats[["GEOID", "res_parcels", "eligible", "claims_all_per1k", "target"] + all_cols].to_csv(
         TABLES / "phase9_features.csv", index=False, float_format="%.6g")
     folds.to_csv(TABLES / "phase9_auc_folds.csv", index=False, float_format="%.6g")

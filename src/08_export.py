@@ -19,6 +19,13 @@ each tracts.json entry also gets
       rs, rs_moe  renter share of occupied units (0-1) and 90% MOE    rl  low reliability (CV > 30%)
       ht          hidden-risk tract (contains >= 1 hidden-risk parcel, main definition)
 The map draws the renter layer from these values (matched on the tract GEOID), so the tiles do not change.
+
+Model estimate (optional; written by src/09_ml_optional.py): when data/derived/ml_estimate.csv exists, each
+tracts.json entry also gets
+      me  model estimate (0-1) that the tract has a high flood-claims history (random forest, Phase 9)
+      mc  true if the value is out-of-fold under spatial cross-validation; false for tracts with < 50 homes
+          (predicted by the model fitted on all modelled tracts)
+and meta.json gets "ml" (held-out AUC of the mapped model, from outputs/tables/phase9_auc.csv).
 """
 from __future__ import annotations
 
@@ -30,7 +37,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from common import INTERIM, PROCESSED, ROOT, HiddenRiskRule, apply_rule, git_commit
+from common import INTERIM, PROCESSED, ROOT, TABLES, HiddenRiskRule, apply_rule, git_commit
 
 WEB_DATA = ROOT / "web" / "data"
 OUT = PROCESSED / "web"
@@ -99,6 +106,22 @@ def main() -> None:
                       "rl": bool(x.low_reliability), "ht": bool(x.hidden_tract)})
     else:
         print("NOTE: data/derived/renter_tracts.csv not found (run src/06_renter_exposure.py); no renter layer data")
+    ml_csv = ROOT / "data" / "derived" / "ml_estimate.csv"
+    ml_meta = None
+    if ml_csv.exists():
+        me = pd.read_csv(ml_csv, dtype={"GEOID": str}).dropna(subset=["ml_estimate"]).set_index("GEOID")
+        for g, d in tj.items():
+            if g in me.index:
+                d.update({"me": r(me.at[g, "ml_estimate"], 3), "mc": bool(me.at[g, "ml_in_cv"])})
+        auc_csv = TABLES / "phase9_auc.csv"
+        if auc_csv.exists():
+            a = pd.read_csv(auc_csv)
+            a = a[(a.cv == "spatial") & (a.model == "Random forest") & (a.features == "A")].iloc[0]
+            ml_meta = {"model": "random forest, feature set A (terrain, streams, impervious, FEMA map shares)",
+                       "validation": "spatial cross-validation (10 clusters, 5 folds, 5 repeats)",
+                       "auc_mean": round(float(a["mean"]), 3), "auc_sd": round(float(a["std"]), 3)}
+    else:
+        print("NOTE: data/derived/ml_estimate.csv not found (run src/09_ml_optional.py); no model-estimate layer data")
     (WEB_DATA / "tracts.json").write_text(json.dumps(tj, separators=(",", ":")), encoding="utf-8")
 
     commit = git_commit()
@@ -130,6 +153,7 @@ def main() -> None:
                  **({"acs": f"U.S. Census Bureau {acs['dataset']}, table {acs['table']} (Tenure), 2020 tracts"}
                     if acs else {})},
         "acs": acs,
+        "ml": ml_meta,
     }
     (WEB_DATA / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(f"tracts.fgb + tracts.json ({len(tj)} tracts), meta.json; claims threshold {thr:.1f}")

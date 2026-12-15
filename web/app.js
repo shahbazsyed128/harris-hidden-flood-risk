@@ -11,6 +11,9 @@ const TRACT_LINE = "#432c8b";
 // one-hue ramp (aqua) for renter share in hidden-risk tracts; breaks 20/40/60/80%
 const RENTER_RAMP = ["#5ec9ab", "#2fb091", "#009679", "#007a62", "#00574a"];
 const RENTER_BREAKS = [0.2, 0.4, 0.6, 0.8];
+// one-hue ramp (magenta) for the Phase 9 model estimate; same classes as outputs/figures/phase9_ml_estimate_map
+const MODEL_RAMP = ["#fbe0eb", "#f5b9d1", "#ee8bb4", "#db5c93", "#b23a72", "#7e2251"];
+const MODEL_BREAKS = [0.1, 0.2, 0.35, 0.5, 0.7];
 const HARRIS_BBOX = [-95.97, 29.49, -94.90, 30.18];
 const CLASS_TEXT = ["Inside FEMA 100-year floodplain", "500-year (0.2% annual chance) zone", "Minimal / unmapped hazard"];
 
@@ -50,6 +53,15 @@ $("#tract-ramp-labels").innerHTML = ["0", ...breaks.map((b) => fmt(b))].map((t) 
 $("#renter-ramp").innerHTML = RENTER_RAMP.map((c) => `<span style="background:${c}"></span>`).join("");
 $("#renter-ramp-labels").innerHTML = ["0%", ...RENTER_BREAKS.map((b) => b * 100 + "%"), "100%"].map((t) => `<span>${t}</span>`).join("");
 if (meta?.acs?.dataset) $("#renter-acs").textContent = meta.acs.dataset;
+$("#model-ramp").innerHTML = MODEL_RAMP.map((c) => `<span style="background:${c}"></span>`).join("");
+$("#model-ramp-labels").innerHTML = ["0%", ...MODEL_BREAKS.map((b) => b * 100 + "%"), "100%"].map((t) => `<span>${t}</span>`).join("");
+if (meta?.ml) $("#model-auc").textContent = `${fmt(meta.ml.auc_mean, 2)} ± ${fmt(meta.ml.auc_sd, 2)}`;
+
+// model-estimate layer (Phase 9): drawn from tracts.json (me = estimate 0-1, mc = out-of-fold), like the renter layer
+const modelIds = Object.keys(tracts).filter((g) => tracts[g].me != null);
+const modelColor = (v) => MODEL_RAMP[MODEL_BREAKS.filter((b) => v >= b).length];
+const modelHtml = (t) => (t?.me == null ? "" : `
+      <dt>Model estimate</dt><dd>${fmt(100 * t.me, 0)}% likelihood of a high flood-claims history${t.mc ? "" : " (tract with few homes: extrapolated)"} · <em>estimate, not official</em></dd>`);
 
 // renter layer: drawn from tracts.json (ht = hidden-risk tract, rs = renter share, rl = low reliability),
 // matched on the tract GEOID in the tiles, so the tiles themselves carry no renter data
@@ -180,6 +192,21 @@ map.on("load", async () => {
     layout: { visibility: "none" }, paint: { "line-color": "#00574a", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2] },
   }, "parcels-fill");
   if ($("#lyr-renters").checked) setRenters(true);
+  // Phase 9 model estimate (off by default); dashed outline marks it as an estimate layer
+  map.addLayer({
+    id: "model-fill", type: "fill", source: "flood", "source-layer": "tracts", filter: inIds(modelIds),
+    layout: { visibility: "none" },
+    paint: {
+      "fill-color": ["match", ["to-string", ["get", "g"]], ...modelIds.flatMap((g) => [g, modelColor(tracts[g].me)]), "#cccccc"],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 12, 0.6, 14, 0.3],
+    },
+  }, "parcels-fill");
+  map.addLayer({
+    id: "model-line", type: "line", source: "flood", "source-layer": "tracts", filter: inIds(modelIds),
+    layout: { visibility: "none" },
+    paint: { "line-color": "#7e2251", "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2] },
+  }, "parcels-fill");
+  if ($("#lyr-model").checked) setModel(true);
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#191919", "line-width": 2.5 } });
 
@@ -198,6 +225,8 @@ function setTracts(on) { setVis(["tracts-fill", "tracts-line"], on); $("#tract-l
 $("#lyr-tracts").addEventListener("change", (e) => setTracts(e.target.checked));
 function setRenters(on) { setVis(["renters-fill", "renters-hatch", "renters-line"], on); $("#renter-legend").hidden = !on; }
 $("#lyr-renters").addEventListener("change", (e) => setRenters(e.target.checked));
+function setModel(on) { setVis(["model-fill", "model-line"], on); $("#model-legend").hidden = !on; }
+$("#lyr-model").addEventListener("change", (e) => setModel(e.target.checked));
 $("#legend-toggle").addEventListener("click", (e) => {
   const open = e.currentTarget.getAttribute("aria-expanded") === "true";
   e.currentTarget.setAttribute("aria-expanded", String(!open));
@@ -271,7 +300,7 @@ function popupHtml(p, t) {
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
       <dt>Median building payment</dt><dd>${money(t.paid_median)} per paid claim</dd>
       <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")})</dd>
-      <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>${renterHtml(t)}`
+      <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>${renterHtml(t)}${modelHtml(t)}`
     : `<dt>Tract data</dt><dd>not available</dd>`;
   // which criterion made the parcel orange: tiles attribute t (0 none, 1 claims, 2 NRI, 3 both), written per parcel
   // by src/08_export.py from the same rule as the analysis
@@ -307,7 +336,7 @@ function openAt(point, lngLat, opts = {}) {
     map.getSource("sel").setData({ type: "Feature", geometry: f.geometry, properties: {} });
     html = popupHtml(p, tracts[p.g]);
   } else {
-    const tf = map.queryRenderedFeatures(point, { layers: ["renters-fill", "tracts-fill"].filter((id) => map.getLayer(id)) })[0];
+    const tf = map.queryRenderedFeatures(point, { layers: ["model-fill", "renters-fill", "tracts-fill"].filter((id) => map.getLayer(id)) })[0];
     if (tf) {
       map.getSource("sel").setData({ type: "FeatureCollection", features: [] });
       html = tractPopupHtml(tf.properties.g);
@@ -328,7 +357,7 @@ function tractPopupHtml(g) {
   return `<div class="pp"><h3>Census tract ${esc(g)}</h3><dl>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t?.per1k)} (${fmt(t?.claims)} claims since 1978)</dd>
       <dt>FEMA NRI flood rating</dt><dd>${esc(t?.nri_flood ?? "n/a")}</dd>
-      <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd>${renterHtml(t)}</dl>${renterNote(t)}
+      <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd>${renterHtml(t)}${modelHtml(t)}</dl>${renterNote(t)}
       <p class="limits">Zoom in to see individual parcels.</p></div>`;
 }
 map.on("click", (e) => openAt(e.point, e.lngLat));

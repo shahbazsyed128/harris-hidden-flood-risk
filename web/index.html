@@ -73,11 +73,21 @@
           information, and standard renters insurance does not cover flood. Census estimates for the whole tract
           (<span id="renter-acs">ACS 5-year</span>), not for any one home or household.</p>
       </div>
+      <div id="model-legend" hidden>
+        <p class="lg-title">Model estimate: likelihood of a high flood-claims history</p>
+        <div id="model-ramp" class="ramp"></div>
+        <div id="model-ramp-labels" class="ramp-labels"></div>
+        <p class="lg-note"><strong>An estimate, not an official flood determination.</strong> A machine-learning model
+          (random forest) trained on public terrain, stream, land-cover and FEMA-map data predicts whether a tract's
+          flood-claims rate is in the county's top quarter. Tested on areas it did not see: AUC
+          <span id="model-auc">n/a</span> (0.5 = chance, 1 = perfect).</p>
+      </div>
       <fieldset class="layers">
         <legend class="visually-hidden">Layers</legend>
         <label><input type="checkbox" id="lyr-parcels" checked> Parcels</label>
         <label><input type="checkbox" id="lyr-tracts"> Tract claims</label>
         <label><input type="checkbox" id="lyr-renters"> Renters in hidden-risk tracts</label>
+        <label><input type="checkbox" id="lyr-model"> Model estimate (experimental)</label>
       </fieldset>
     </div>
   </section>
@@ -109,6 +119,10 @@
       <li>The renter layer uses American Community Survey <strong>estimates for whole census tracts</strong>, which
         have margins of error (shown in the popups; unreliable estimates are hatched). It shows where renter
         households live, not the flood risk of any one renter, home or building.</li>
+      <li>The <em>Model estimate</em> layer is an experimental machine-learning <strong>estimate</strong> for whole
+        census tracts. It predicts past flood-claims history from public data (USGS elevation and streams, NLCD
+        impervious surface, FEMA map shares). It is right more often than not, but far from always, and it is
+        not an official flood determination or a prediction for any one home.</li>
     </ul>
     <p><strong>Why renters.</strong> Renters usually get little or no information about a home's flood risk. Since
       2022, Texas landlords must tell tenants whether the home is in the 100-year floodplain and whether it has flooded
@@ -128,6 +142,8 @@
       <li>Renter and owner households: U.S. Census Bureau, American Community Survey <span data-meta="acs_dataset">5-year</span>
         estimates, table B25003 (Tenure), 2020 census tracts; retrieved <span data-meta="acs_retrieved">n/a</span>.
         This product uses Census Bureau data but is not endorsed or certified by the Census Bureau.</li>
+      <li>Model estimate predictors: USGS 3DEP 1 arc-second elevation; USGS National Hydrography Dataset; NLCD 2021
+        percent impervious (MRLC).</li>
       <li>Basemap: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data).</li>
       <li>Map software: MapLibre GL JS and PMTiles (both BSD-3-Clause).</li>
     </ul>
