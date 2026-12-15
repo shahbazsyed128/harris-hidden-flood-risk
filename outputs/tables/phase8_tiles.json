@@ -1,0 +1,201 @@
+{
+ "file": "flood.pmtiles",
+ "bytes": 58382876,
+ "tile_compression": "gzip",
+ "zoom": [
+  6,
+  15
+ ],
+ "addressed_tiles": 5150,
+ "tile_contents": 5150,
+ "layers": [
+  [
+   "parcels",
+   12,
+   15
+  ],
+  [
+   "tracts",
+   6,
+   13
+  ]
+ ],
+ "attribute_types": {
+  "parcels": {
+   "c": "number",
+   "g": "string",
+   "h": "number",
+   "t": "number",
+   "z": "string"
+  },
+  "tracts": {
+   "d": "number",
+   "g": "string",
+   "n": "number",
+   "r": "string",
+   "tc": "number",
+   "tn": "number"
+  }
+ },
+ "per_zoom": {
+  "6": {
+   "tiles": 2,
+   "unique": 2,
+   "total_kb": 56,
+   "median_kb": 28.2,
+   "p95_kb": 42.1,
+   "max_kb": 42.1,
+   "features": {
+    "parcels": 0,
+    "tracts": 1462
+   }
+  },
+  "7": {
+   "tiles": 3,
+   "unique": 3,
+   "total_kb": 60,
+   "median_kb": 10.8,
+   "p95_kb": 46.9,
+   "max_kb": 46.9,
+   "features": {
+    "parcels": 0,
+    "tracts": 1333
+   }
+  },
+  "8": {
+   "tiles": 3,
+   "unique": 3,
+   "total_kb": 66,
+   "median_kb": 10.1,
+   "p95_kb": 54.1,
+   "max_kb": 54.1,
+   "features": {
+    "parcels": 0,
+    "tracts": 1249
+   }
+  },
+  "9": {
+   "tiles": 6,
+   "unique": 6,
+   "total_kb": 78,
+   "median_kb": 1.0,
+   "p95_kb": 63.8,
+   "max_kb": 63.8,
+   "features": {
+    "parcels": 0,
+    "tracts": 1214
+   }
+  },
+  "10": {
+   "tiles": 11,
+   "unique": 11,
+   "total_kb": 103,
+   "median_kb": 5.7,
+   "p95_kb": 25.0,
+   "max_kb": 33.8,
+   "features": {
+    "parcels": 0,
+    "tracts": 1313
+   }
+  },
+  "11": {
+   "tiles": 31,
+   "unique": 31,
+   "total_kb": 145,
+   "median_kb": 3.8,
+   "p95_kb": 11.7,
+   "max_kb": 17.4,
+   "features": {
+    "parcels": 0,
+    "tracts": 1535
+   }
+  },
+  "12": {
+   "tiles": 94,
+   "unique": 94,
+   "total_kb": 4972,
+   "median_kb": 32.2,
+   "p95_kb": 157.9,
+   "max_kb": 255.5,
+   "features": {
+    "parcels": 387023,
+    "tracts": 1892
+   }
+  },
+  "13": {
+   "tiles": 311,
+   "unique": 311,
+   "total_kb": 5791,
+   "median_kb": 9.2,
+   "p95_kb": 67.6,
+   "max_kb": 138.1,
+   "features": {
+    "parcels": 388706,
+    "tracts": 2737
+   }
+  },
+  "14": {
+   "tiles": 1039,
+   "unique": 1039,
+   "total_kb": 20949,
+   "median_kb": 17.0,
+   "p95_kb": 51.3,
+   "max_kb": 92.3,
+   "features": {
+    "parcels": 1317979,
+    "tracts": 0
+   }
+  },
+  "15": {
+   "tiles": 3650,
+   "unique": 3650,
+   "total_kb": 24781,
+   "median_kb": 5.4,
+   "p95_kb": 18.1,
+   "max_kb": 34.2,
+   "features": {
+    "parcels": 1361255,
+    "tracts": 0
+   }
+  }
+ },
+ "largest_tiles": [
+  {
+   "z": 12,
+   "x": 960,
+   "y": 1693,
+   "kb": 255.5
+  },
+  {
+   "z": 12,
+   "x": 961,
+   "y": 1694,
+   "kb": 207.8
+  },
+  {
+   "z": 12,
+   "x": 961,
+   "y": 1693,
+   "kb": 193.6
+  },
+  {
+   "z": 12,
+   "x": 958,
+   "y": 1690,
+   "kb": 172.6
+  },
+  {
+   "z": 12,
+   "x": 959,
+   "y": 1690,
+   "kb": 170.9
+  }
+ ],
+ "tippecanoe": "tippecanoe v2.79.0",
+ "checks": {
+  "passed": true,
+  "problems": []
+ },
+ "build": "7db113a",
+ "url": "https://tiles.shahbazkazmi.com/v/7db113a/flood.pmtiles"
+}
