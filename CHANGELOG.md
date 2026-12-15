@@ -6,7 +6,9 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
-Nothing yet.
+### Added
+- Zenodo DOI (all versions: 10.5281/zenodo.25237213; v1.0.1: 10.5281/zenodo.25237919) in the README badge and citation, `CITATION.cff` and the
+  web map's About dialog.
 
 ## [1.0.1] - 2026-12-15
 ### Changed

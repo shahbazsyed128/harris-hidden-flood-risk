@@ -13,6 +13,14 @@ authors:
     orcid: "https://orcid.org/0009-0003-4559-691X"
     website: "https://github.com/shahbazsyed128"
 version: 1.0.1
+doi: 10.5281/zenodo.25237213
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25237213
+    description: Zenodo DOI for all versions (resolves to the latest release)
+  - type: doi
+    value: 10.5281/zenodo.25237919
+    description: Zenodo DOI for version 1.0.1
 date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/shahbazsyed128/harris-hidden-flood-risk"

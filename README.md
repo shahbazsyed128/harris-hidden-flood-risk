@@ -1,5 +1,7 @@
 # Hidden Flood Risk Outside the Floodplain
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237213.svg)](https://doi.org/10.5281/zenodo.25237213)
+
 **A parcel-level, open web map for home buyers in Harris County, Texas**
 
 This repository holds the research code for a peer-reviewed GIS paper. The paper asks:
@@ -264,10 +266,12 @@ GitHub's *Cite this repository* button reads [CITATION.cff](CITATION.cff).
 > build `<commit>`. https://shahbazsyed128.github.io/harris-hidden-flood-risk/
 
 **Code**
-> Syed, S. A. (2026). *harris-hidden-flood-risk* (Version 1.0.1) [Computer software].
-> https://github.com/shahbazsyed128/harris-hidden-flood-risk
+> Syed, S. A. (2026). *harris-hidden-flood-risk* (Version 1.0.1) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25237213
 
-Archived on Zenodo from v1.0.0 (the DOI will be added here). `.zenodo.json` holds the archive metadata.
+Archived on Zenodo. **DOI for all versions: [10.5281/zenodo.25237213](https://doi.org/10.5281/zenodo.25237213)** (always resolves to the latest release).
+Version-specific DOI for v1.0.1: [10.5281/zenodo.25237919](https://doi.org/10.5281/zenodo.25237919). Each GitHub release creates a new version DOI
+under the same all-versions DOI. `.zenodo.json` holds the archive metadata.
 
 ## Versioning
 - The version number is in [`VERSION`](VERSION) (Semantic Versioning). `src/08_export.py` copies it into
