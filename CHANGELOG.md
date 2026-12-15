@@ -37,6 +37,14 @@ shows it next to the build ID (git commit).
   (FEMA map panel effective dates, claims years; Make/tasks target `facts`, also part of `all`), and a
   reproduce-from-scratch section in the README.
 
+- Sensitivity grid (Task 7): `src/06_sensitivity_grid.py` crosses claims threshold (P66.7 / P75 / P90) x NRI threshold
+  ('Very High' / 'Relatively High' and above) x SFHA assignment (interior point / >= 50% area overlap) = 12 runs. It
+  writes `outputs/tables/sensitivity.csv` and `.md`, plus `outputs/sensitivity_summary.json`. For each run: counts, the
+  change vs the main definition, the Jaccard agreement with it, and tracts meeting each trigger. The rows that change
+  at most one choice are checked against `phase6_sensitivity.csv`, and the script stops if they differ. A
+  sensitivity note in the About dialog reads its numbers from the JSON. It runs in `make analyze`, `tasks.py analyze`
+  and the build workflow, which now also runs `06_sensitivity.py`.
+
 ### Fixed
 - Header: the "About the data" button could be pushed off the right edge, and on phones the search row could run
   past the screen edge. Both happened with enlarged text or wide system fonts. Cause: the search box's built-in

@@ -32,10 +32,12 @@ join:
 analyze: classify join
 	$(PYTHON) src/05_analysis.py
 	$(PYTHON) src/06_sensitivity.py
+	$(PYTHON) src/06_sensitivity_grid.py
 	$(PYTHON) src/06_renter_exposure.py
 
 sensitivity:
 	$(PYTHON) src/06_sensitivity.py
+	$(PYTHON) src/06_sensitivity_grid.py
 
 renters:
 	$(PYTHON) src/06_renter_exposure.py

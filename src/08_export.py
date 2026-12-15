@@ -9,6 +9,7 @@
   data/processed/web/tracts.fgb    2020 tracts with claims density and NRI rating (for the tract layer)
   web/data/tracts.json             tract metrics for popups, keyed by GEOID
   web/data/key_findings.json       copy of outputs/key_findings.json (Phase 5) for the Key findings panel
+  web/data/sensitivity_summary.json  copy of outputs/sensitivity_summary.json (sensitivity grid) for the About dialog
   web/data/meta.json               build metadata (version from VERSION, commit, rule, thresholds, NFHL source,
                                    data versions, ACS vintage/table/retrieval date)
   web/data/renter_exposure.json    copy of data/derived/renter_exposure.json (renter extension), if present
@@ -131,6 +132,12 @@ def main() -> None:
         shutil.copyfile(kf, WEB_DATA / "key_findings.json")
     else:
         print("WARNING: outputs/key_findings.json not found (run src/05_analysis.py); the panel will be empty")
+    # sensitivity grid summary (src/06_sensitivity_grid.py) for the About dialog's sensitivity note
+    sg = ROOT / "outputs" / "sensitivity_summary.json"
+    if sg.exists():
+        shutil.copyfile(sg, WEB_DATA / "sensitivity_summary.json")
+    else:
+        print("WARNING: outputs/sensitivity_summary.json not found (run src/06_sensitivity_grid.py)")
     rx = ROOT / "data" / "derived" / "renter_exposure.json"
     acs = None
     if rx.exists():

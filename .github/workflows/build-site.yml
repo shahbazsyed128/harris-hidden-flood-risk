@@ -83,6 +83,10 @@ jobs:
         run: python src/04_join_risk.py
       - name: Phase 5 - analysis
         run: python src/05_analysis.py
+      - name: Phase 6 - sensitivity (one parameter at a time, then the 12-run grid)
+        run: |
+          python src/06_sensitivity.py
+          python src/06_sensitivity_grid.py
       - name: Renter exposure (ACS tenure x hidden-risk tracts)
         run: python src/06_renter_exposure.py
       - name: Phase 8a - export web layers

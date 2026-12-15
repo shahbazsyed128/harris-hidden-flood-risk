@@ -260,6 +260,17 @@ Promise.all([getJson(CFG.keyFindings), getJson(CFG.renterExposure)]).then(([kf, 
   panel.open = window.matchMedia("(min-width: 1024px) and (min-height: 700px)").matches;
   panel.hidden = false;
 });
+// sensitivity note in the About dialog: numbers from data/sensitivity_summary.json (src/06_sensitivity_grid.py)
+fetch(CFG.sensitivity).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((s) => {
+  if (!s) return; // no file: the note stays hidden
+  s.main_pct = (100 * s.main_hidden) / s.residential;
+  document.querySelectorAll("[data-sens]").forEach((el) => {
+    const v = s[el.dataset.sens];
+    el.textContent = el.dataset.sens === "sfha_overlap_change" ? (v > 0 ? "+" : "") + fmt(v)
+      : el.dataset.sens.endsWith("_pct") ? fmt(v, 1) : fmt(v);
+  });
+  $("#sens-note").hidden = false;
+});
 // "Copy" buttons next to the citations (text taken from the page, so version and build are the live values)
 document.querySelectorAll("button[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
   const text = document.getElementById(btn.dataset.copy).textContent.replace(/\s+/g, " ").trim();

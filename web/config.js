@@ -8,6 +8,7 @@ window.FLOOD_CONFIG = {
   tracts: "data/tracts.json",
   meta: "data/meta.json",
   keyFindings: "data/key_findings.json",
+  sensitivity: "data/sensitivity_summary.json",
   renterExposure: "data/renter_exposure.json",
   basemapStyle: "https://tiles.openfreemap.org/styles/positron",
   geocoder: "https://photon.komoot.io/api/",

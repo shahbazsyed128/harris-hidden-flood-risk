@@ -46,7 +46,7 @@ make download           # Phase 1: about 1.3 GB of raw data, plus the inventory
 make prepare            # Phase 2: layers in EPSG:3081, written to data/interim/ (about 4 min)
 make classify           # Phase 3: FEMA zone class per parcel (about 1.5 min)
 make join               # Phase 4: claims and NRI per 2020 tract, joined to parcels
-make analyze            # Phases 5-6: headline results, 21 sensitivity variants, renter exposure
+make analyze            # Phases 5-6: headline results, 21 sensitivity variants, 12-run sensitivity grid, renter exposure
 make figures            # Phase 7: figures and Tables 1-3
 make facts              # Phase 10: FEMA map panel dates and other facts for the write-up
 # 3. optional model estimate (Phase 9): about 260 MB more data, about 16 min
@@ -70,7 +70,7 @@ On Windows, where `make` isn't installed, use `tasks.py`, which runs the same st
 | prepare | `data/interim/*.parquet` | `outputs/notes/phase2_prepare.md` |
 | classify | `data/processed/parcel_fema.parquet` | `outputs/notes/phase3_classify.md`, `outputs/tables/phase3_*.csv` |
 | join | `data/processed/parcels_risk.parquet`, `tracts_risk.parquet` | `outputs/notes/phase4_join_risk.md` |
-| analyze | `data/processed/parcels_hidden.parquet`, `outputs/key_findings.json`, `data/derived/renter_*` | `outputs/notes/phase5_summary.md`, `phase6_sensitivity.md`, `renter_exposure.md` |
+| analyze | `data/processed/parcels_hidden.parquet`, `outputs/key_findings.json`, `data/derived/renter_*` | `outputs/notes/phase5_summary.md`, `phase6_sensitivity.md`, `outputs/tables/sensitivity.md` (grid), `renter_exposure.md` |
 | figures | `outputs/figures/fig*.png/.svg`, `outputs/tables/table*.csv/.md` | `outputs/figures/captions.md` |
 | ml (optional) | `data/processed/ml_tracts.parquet`, `data/derived/ml_estimate.csv`, `outputs/tables/phase9_*`, `outputs/figures/phase9_*` | `outputs/notes/phase9_ml.md` |
 | facts | `outputs/tables/phase10_*` | used by `outputs/notes/limitations.md` |

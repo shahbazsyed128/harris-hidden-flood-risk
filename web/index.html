@@ -106,6 +106,16 @@
       <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>)
       or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating. On the map these parcels
       are orange, labelled "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)".</p>
+    <p id="sens-note" hidden><strong>Sensitivity.</strong> The count depends on the thresholds chosen. Across
+      <span data-sens="runs"></span> combinations of the claims threshold (top third, quarter or tenth of tracts), the
+      NRI threshold ('Very High', or 'Relatively High' and above) and the SFHA test (parcel's interior point, or at
+      least half its area), hidden-risk parcels range from <span data-sens="min_pct"></span>% to
+      <span data-sens="max_pct"></span>% of residential parcels; this map uses the main definition
+      (<span data-sens="main_pct"></span>%). With the NRI
+      threshold kept at 'Very High' the range is <span data-sens="nri_very_high_min_pct"></span>% to
+      <span data-sens="nri_very_high_max_pct"></span>%; lowering it to 'Relatively High' gives the largest increase.
+      The SFHA test barely matters (<span data-sens="sfha_overlap_change"></span> parcels).
+      <a href="https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/tables/sensitivity.md" rel="noopener">Full table</a>.</p>
     <p><strong>Limitations.</strong></p>
     <ul>
       <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighbourhood, not the
