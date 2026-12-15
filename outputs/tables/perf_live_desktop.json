@@ -1,0 +1,184 @@
+{
+  "url": "https://shahbazsyed128.github.io/harris-hidden-flood-risk/",
+  "profile": "desktop",
+  "measuredUtc": "2026-12-15T09:00:38.762Z",
+  "runs": 3,
+  "viewport": "1366x768",
+  "zoomTarget": {
+    "name": "Meyerland, Houston",
+    "center": [
+      -95.465,
+      29.69
+    ],
+    "zoom": 15
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+  "median": {
+    "initial": {
+      "readyMs": 1937,
+      "pmtiles": {
+        "requests": 7,
+        "kb": 96,
+        "networkMs": 1777
+      },
+      "basemap": {
+        "requests": 16,
+        "kb": 850,
+        "networkMs": 925
+      },
+      "site": {
+        "requests": 10,
+        "kb": 371,
+        "networkMs": 508
+      }
+    },
+    "zoom15": {
+      "readyMs": 1262,
+      "parcelsDrawn": 2269,
+      "pmtiles": {
+        "requests": 6,
+        "kb": 62,
+        "networkMs": 238
+      },
+      "basemap": {
+        "requests": 4,
+        "kb": 281,
+        "networkMs": 93
+      },
+      "site": {
+        "requests": 0,
+        "kb": 0,
+        "networkMs": null
+      }
+    }
+  },
+  "perRun": [
+    {
+      "initial": {
+        "readyMs": 2458,
+        "pmtiles": {
+          "requests": 7,
+          "kb": 96,
+          "networkMs": 2309
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 1517
+        },
+        "site": {
+          "requests": 10,
+          "kb": 371,
+          "networkMs": 1145
+        }
+      },
+      "zoom15": {
+        "readyMs": 1319,
+        "parcelsDrawn": 2269,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 62,
+          "networkMs": 238
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 102
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    },
+    {
+      "initial": {
+        "readyMs": 1683,
+        "pmtiles": {
+          "requests": 7,
+          "kb": 96,
+          "networkMs": 1502
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 825
+        },
+        "site": {
+          "requests": 10,
+          "kb": 371,
+          "networkMs": 462
+        }
+      },
+      "zoom15": {
+        "readyMs": 1262,
+        "parcelsDrawn": 2269,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 62,
+          "networkMs": 268
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 93
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    },
+    {
+      "initial": {
+        "readyMs": 1937,
+        "pmtiles": {
+          "requests": 7,
+          "kb": 96,
+          "networkMs": 1777
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 925
+        },
+        "site": {
+          "requests": 10,
+          "kb": 371,
+          "networkMs": 508
+        }
+      },
+      "zoom15": {
+        "readyMs": 1245,
+        "parcelsDrawn": 2269,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 62,
+          "networkMs": 204
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 90
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    }
+  ]
+}

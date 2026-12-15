@@ -1,5 +1,11 @@
 // Phase 8c - measure the deployed web map in headless Chromium (Playwright).
 // Usage: node src/08_measure.mjs <site-url> [out.json] [runs]
+//        PROFILE=mobile node src/08_measure.mjs <site-url> [out.json] [runs]
+//
+// PROFILE=desktop (default): 1366x768, no throttling.
+// PROFILE=mobile: 390x844 phone viewport (device scale 3, touch), network throttled through the Chrome DevTools
+//   Protocol to Lighthouse's "Slow 4G" values (150 ms round trip, 1.6 Mbit/s down, 750 kbit/s up) and CPU
+//   slowed 4x. These are emulated conditions, not a real phone.
 //
 // Each run uses a fresh browser context (empty cache) and records:
 //   initial  - time from navigation start until the map's first "idle" event (all visible tiles drawn),
@@ -17,7 +23,15 @@ const out = process.argv[3] || "web_metrics.json";
 const RUNS = Number(process.argv[4] || process.env.RUNS || 5);
 if (!url) { console.error("usage: node src/08_measure.mjs <site-url> [out.json] [runs]"); process.exit(2); }
 
-const VIEWPORT = { width: 1366, height: 768 };
+const PROFILE = process.env.PROFILE || "desktop";
+const PROFILES = {
+  desktop: { context: { viewport: { width: 1366, height: 768 } }, network: null, cpu: 1 },
+  mobile: { context: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
+            network: { offline: false, latency: 150, downloadThroughput: (1.6e6 / 8), uploadThroughput: (750e3 / 8) },
+            cpu: 4 },
+};
+if (!PROFILES[PROFILE]) { console.error(`unknown PROFILE ${PROFILE}`); process.exit(2); }
+const VIEWPORT = PROFILES[PROFILE].context.viewport;
 const ZOOM_TARGET = { name: "Meyerland, Houston", center: [-95.465, 29.69], zoom: 15 };
 const siteHost = new URL(url).host;
 const kindOf = (u) => (u.includes(".pmtiles") ? "pmtiles"
@@ -28,8 +42,14 @@ const median = (v) => { const s = v.filter((x) => x != null).sort((a, b) => a - 
   const m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
 
 async function oneRun(browser) {
-  const ctx = await browser.newContext({ viewport: VIEWPORT });
+  const ctx = await browser.newContext(PROFILES[PROFILE].context);
   const page = await ctx.newPage();
+  const prof = PROFILES[PROFILE];
+  if (prof.network || prof.cpu > 1) {
+    const cdp = await ctx.newCDPSession(page);
+    if (prof.network) { await cdp.send("Network.enable"); await cdp.send("Network.emulateNetworkConditions", prof.network); }
+    if (prof.cpu > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: prof.cpu });
+  }
   const reqs = []; const pending = [];
   page.on("requestfinished", (req) => pending.push((async () => {
     const t = req.timing();
@@ -90,7 +110,7 @@ const block = (ph) => ({
   ...Object.fromEntries(["pmtiles", "basemap", "site"].map((k) => [k, {
     requests: med((r) => r[ph][k].requests), kb: med((r) => r[ph][k].kb), networkMs: med((r) => r[ph][k].networkMs) }])),
 });
-const result = { url, measuredUtc: new Date().toISOString(), runs: RUNS, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`,
+const result = { url, profile: PROFILE, measuredUtc: new Date().toISOString(), runs: RUNS, viewport: `${VIEWPORT.width}x${VIEWPORT.height}`,
   zoomTarget: ZOOM_TARGET, renderer: runs[0]?.renderer, userAgent,
   median: { initial: block("initial"), zoom15: block("zoom15") }, perRun: runs };
 writeFileSync(out, JSON.stringify(result, null, 2));
@@ -98,7 +118,7 @@ writeFileSync(out, JSON.stringify(result, null, 2));
 const range = (pick) => { const v = runs.map(pick).filter((x) => x != null); return v.length ? `${Math.min(...v)}–${Math.max(...v)}` : "–"; };
 const row = (label, pick, unit = "") => `| ${label} | ${med(pick) ?? "–"}${unit} | ${range(pick)} |`;
 const md = [
-  `### Web map measurements (median of ${RUNS} cold-cache runs)`,
+  `### Web map measurements, profile ${PROFILE} (median of ${RUNS} cold-cache runs)`,
   "",
   `Site: ${url} · viewport ${result.viewport} · renderer: ${result.renderer ?? "unknown"} · ${result.measuredUtc}`,
   "",

@@ -61,6 +61,18 @@ shows it next to the build ID (git commit).
   `table1_headline.*`); Table 2 is the 12-run sensitivity grid; new Table 3 (Harvey validation); the earlier
   one-parameter sensitivity table moves to Table S1 (`tableS1_sensitivity_variants.*`). Figure 3 lists the new steps.
 
+- Performance and accessibility notes (Task 10): `outputs/notes/performance.md`, with raw results in
+  `outputs/tables/perf_*.json`. `src/08_measure.mjs` gains `PROFILE=mobile` (390x844, Slow 4G, CPU 4x via the
+  Chrome DevTools Protocol). New `src/08_check_a11y.mjs` (axe-core, keyboard walk, legend contrast) and its report
+  `outputs/notes/a11y_check.md`. First load now requests 1 tile-file range (16 KB) instead of 7 (96 KB), because
+  the tract layer is off by default. Open issue recorded: the orange parcel colour is 2.58:1 against the basemap
+  (below WCAG 1.4.11's 3:1), with darker options computed.
+
+### Fixed (accessibility)
+- On phones the collapsed legend covered the map credits (OpenFreeMap / OpenMapTiles / OpenStreetMap, a licence
+  requirement) and the scale bar; they now sit above it. Credit links are underlined; the compact credits button is
+  32 px on touch screens. axe-core now reports no violations in the six states checked.
+
 ### Changed (numbering)
 - The renter figure and table are now Figure 5 and Table 4 (`fig5_renter_share_hidden.*`,
   `table4_renter_exposure.*`), because Figure 4 and Table 3 are the Harvey validation.

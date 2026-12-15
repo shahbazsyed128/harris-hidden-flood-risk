@@ -1,0 +1,186 @@
+{
+  "url": "http://localhost:8765/",
+  "profile": "desktop",
+  "measuredUtc": "2026-12-15T08:58:36.238Z",
+  "runs": 3,
+  "viewport": "1366x768",
+  "zoomTarget": {
+    "name": "Meyerland, Houston",
+    "center": [
+      -95.465,
+      29.69
+    ],
+    "zoom": 15
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+  "median": {
+    "initial": {
+      "readyMs": 1315,
+      "pmtiles": {
+        "requests": 1,
+        "kb": 16,
+        "networkMs": 146
+      },
+      "basemap": {
+        "requests": 16,
+        "kb": 850,
+        "networkMs": 783
+      },
+      "site": {
+        "requests": 13,
+        "kb": 1714,
+        "networkMs": 223
+      }
+    },
+    "zoom15": {
+      "readyMs": 1337,
+      "parcelsDrawn": 2296,
+      "pmtiles": {
+        "requests": 6,
+        "kb": 61,
+        "networkMs": 109
+      },
+      "basemap": {
+        "requests": 4,
+        "kb": 281,
+        "networkMs": 110
+      },
+      "site": {
+        "requests": 0,
+        "kb": 0,
+        "networkMs": null
+      }
+    }
+  },
+  "perRun": [
+    {
+      "initial": {
+        "readyMs": 5438,
+        "pmtiles": {
+          "requests": 1,
+          "kb": 16,
+          "networkMs": 525
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 4810
+        },
+        "site": {
+          "requests": 13,
+          "kb": 1714,
+          "networkMs": 2683
+        }
+      },
+      "zoom15": {
+        "readyMs": 1386,
+        "parcelsDrawn": 2296,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 61,
+          "networkMs": 91
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 108
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [
+        "basemap: net::ERR_ABORTED"
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    },
+    {
+      "initial": {
+        "readyMs": 1140,
+        "pmtiles": {
+          "requests": 1,
+          "kb": 16,
+          "networkMs": 127
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 636
+        },
+        "site": {
+          "requests": 13,
+          "kb": 1714,
+          "networkMs": 208
+        }
+      },
+      "zoom15": {
+        "readyMs": 1259,
+        "parcelsDrawn": 2296,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 61,
+          "networkMs": 109
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 110
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    },
+    {
+      "initial": {
+        "readyMs": 1315,
+        "pmtiles": {
+          "requests": 1,
+          "kb": 16,
+          "networkMs": 146
+        },
+        "basemap": {
+          "requests": 16,
+          "kb": 850,
+          "networkMs": 783
+        },
+        "site": {
+          "requests": 13,
+          "kb": 1714,
+          "networkMs": 223
+        }
+      },
+      "zoom15": {
+        "readyMs": 1337,
+        "parcelsDrawn": 2296,
+        "pmtiles": {
+          "requests": 6,
+          "kb": 61,
+          "networkMs": 169
+        },
+        "basemap": {
+          "requests": 4,
+          "kb": 281,
+          "networkMs": 152
+        },
+        "site": {
+          "requests": 0,
+          "kb": 0,
+          "networkMs": null
+        }
+      },
+      "failed": [],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "tileSource": "primary"
+    }
+  ]
+}

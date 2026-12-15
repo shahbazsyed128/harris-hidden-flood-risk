@@ -183,6 +183,14 @@ keyboard opening of the About dialog. The report goes to `outputs/notes/layout_c
 non-zero on any failure. Install Playwright first:
 `npm install --no-save playwright@1 && npx playwright install chromium firefox webkit`.
 
+### Performance and accessibility
+`outputs/notes/performance.md` gathers the tile file size, first-load and street-level measurements (desktop, and a
+phone profile throttled to "Slow 4G" with a 4x slower CPU), and the accessibility checks. To repeat them:
+`node src/08_measure.mjs <site-url> perf.json 3`, the same with `PROFILE=mobile`, and
+`node src/08_check_a11y.mjs <site-url> outputs/notes/a11y_check.md`. The last runs axe-core (WCAG 2.x A/AA rules)
+in six map states, walks the page with the keyboard and computes legend colour contrast; it needs
+`npm install --no-save axe-core@4` next to Playwright.
+
 ### Deploying the web map
 One-time setup (repository owner):
 1. **R2 bucket.** In the Cloudflare dashboard, open R2, create a bucket (for example `harris-flood-tiles`), and under
@@ -241,6 +249,7 @@ src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
 src/08_tile_stats.py            Phase 8: tile sizes per zoom and features dropped (PMTiles reader)
 src/08_measure.mjs              Phase 8: load-time and tile-request measurement (Playwright, 5 runs)
 src/08_check_layout.mjs         header layout check: 3 engines, 320-2560 px, text at 100/130/150% (Playwright)
+src/08_check_a11y.mjs           accessibility check: axe-core in 6 states, keyboard walk, legend contrast (Playwright)
 src/serve.py                    local preview server with HTTP range support
 web/                            static MapLibre GL JS site
 outputs/figures tables notes    paper outputs; outputs/notes/methods.md and limitations.md are the write-up
