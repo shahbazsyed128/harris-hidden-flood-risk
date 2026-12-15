@@ -7,7 +7,7 @@
 #   Repository variables: R2_BUCKET (bucket name), R2_PUBLIC_URL (public bucket URL, no trailing slash)
 #   Settings -> Pages -> Source: "GitHub Actions"
 # Without the R2 settings the run still builds everything and publishes flood.pmtiles as the
-# "web-data" artifact (flood.pmtiles, tracts.json, meta.json) for a local preview (python src/serve.py); upload and deploy are skipped.
+# "web-data" artifact (flood.pmtiles, tracts.json, meta.json, key_findings.json) for a local preview (python src/serve.py); upload and deploy are skipped.
 name: Build data, tiles and site
 on:
   workflow_dispatch:
@@ -88,6 +88,8 @@ jobs:
           {
             echo "### Build summary"
             echo '```json'; cat web/data/meta.json; echo; echo '```'
+            echo "#### Key findings (outputs/key_findings.json)"
+            echo '```json'; cat outputs/key_findings.json; echo; echo '```'
             echo "#### Vector tiles (compressed sizes, as sent over the network)"
             echo '```'; python src/08_tile_stats.py web/data/flood.pmtiles; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -162,6 +164,7 @@ jobs:
           path: |
             web/data/meta.json
             web/data/tiles_build.json
+            outputs/key_findings.json
             data/download_manifest.csv
             outputs/notes/phase5_summary.md
             outputs/tables/phase5_headline.csv

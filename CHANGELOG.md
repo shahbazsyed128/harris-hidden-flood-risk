@@ -6,7 +6,21 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
-Planned before the v1.0.0 release and Zenodo archive: key-findings panel, header layout, legend and layer
+### Added
+- `outputs/key_findings.json`, written by `src/05_analysis.py`. It holds seven headline measures, each with a
+  `how` field explaining its computation, plus the rule, version and build ID. `src/08_export.py` copies it to
+  `web/data/`.
+- A collapsible *Key findings* panel on the web map that reads the JSON, shows the hidden-risk definition,
+  "How these numbers are computed" and a link to the method. It is open by default on screens at least
+  1024×700 px and closed on smaller screens.
+- The CI run summary and the `build-outputs` artifact include `key_findings.json`.
+
+### Changed
+- The map now sits inside a positioned `.stage` wrapper, so panels can overlay it without being placed in
+  MapLibre's container. `git_commit()` moved into `src/common.py`.
+
+### Still planned
+Before the v1.0.0 release and Zenodo archive: header layout, legend and layer
 defaults, popup checks, extended sensitivity analysis, Hurricane Harvey validation, paper figures and tables,
 performance and accessibility notes, and updated methods and limitations.
 

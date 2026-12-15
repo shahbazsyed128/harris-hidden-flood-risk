@@ -1,6 +1,7 @@
 """Shared definitions for Phases 5-6 (hidden-risk rule and its parameters)."""
 from __future__ import annotations
 
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -12,6 +13,15 @@ INTERIM = ROOT / "data" / "interim"
 PROCESSED = ROOT / "data" / "processed"
 TABLES = ROOT / "outputs" / "tables"
 NOTES = ROOT / "outputs" / "notes"
+
+def git_commit() -> str:
+    """Short git commit of the working tree (the build ID shown on the web map), or "" outside git."""
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              cwd=ROOT).stdout.strip()
+    except OSError:
+        return ""
+
 
 NRI_ORDER = ["Very Low", "Relatively Low", "Relatively Moderate", "Relatively High", "Very High"]
 

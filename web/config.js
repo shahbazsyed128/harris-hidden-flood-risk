@@ -7,6 +7,7 @@ window.FLOOD_CONFIG = {
   pmtilesFallback: null,
   tracts: "data/tracts.json",
   meta: "data/meta.json",
+  keyFindings: "data/key_findings.json",
   basemapStyle: "https://tiles.openfreemap.org/styles/positron",
   geocoder: "https://photon.komoot.io/api/",
 };

@@ -147,6 +147,28 @@ $("#legend-toggle").addEventListener("click", (e) => {
 });
 if (window.matchMedia("(max-width: 640px)").matches) $("#legend-toggle").click();
 $("#about-btn").addEventListener("click", () => $("#about").showModal());
+
+// ---------------------------------------------------------------- key findings panel
+// All numbers come from data/key_findings.json, written by src/05_analysis.py (copied by src/08_export.py).
+fetch(CFG.keyFindings).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((kf) => {
+  if (!kf?.findings?.length) return; // no file: the panel stays hidden
+  const pct = (v) => fmt(v, 1) + "%";
+  $("#kf-list").innerHTML = kf.findings.map((f) => {
+    const main = f.unit === "%" ? pct(f.value) : fmt(f.value);
+    const extra = f.pct != null ? ` <small>${pct(f.pct)} of ${esc(f.pct_of)}</small>`
+      : f.unit === "%" && f.tracts != null ? ` <small>of all Harris County NFIP claims (${fmt(f.tracts)} tracts)</small>`
+      : f.unit === "tracts" ? " <small>tracts</small>" : "";
+    return `<div><dt>${esc(f.label)}</dt><dd>${main}${extra}</dd></div>`;
+  }).join("");
+  $("#kf-def").textContent = kf.definition;
+  $("#kf-how").innerHTML = kf.findings.map((f) => `<li><strong>${esc(f.label)}.</strong> ${esc(f.how)}</li>`).join("");
+  if (kf.method_url) $("#kf-method").href = kf.method_url;
+  $("#kf-version").textContent = kf.version ?? "n/a";
+  $("#kf-commit").textContent = kf.commit ?? "n/a";
+  const panel = $("#findings");
+  panel.open = window.matchMedia("(min-width: 1024px) and (min-height: 700px)").matches;
+  panel.hidden = false;
+});
 // "Copy" buttons next to the citations (text taken from the page, so version and build are the live values)
 document.querySelectorAll("button[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
   const text = document.getElementById(btn.dataset.copy).textContent.replace(/\s+/g, " ").trim();

@@ -82,6 +82,15 @@ Hosting:
   with the site; the map switches to it when the R2 host cannot be reached (some networks block it).
 - **Archive**: a Zenodo release of the code, the result tables and the PMTiles file, giving a citable DOI.
 
+### Key findings panel
+`src/05_analysis.py` writes [`outputs/key_findings.json`](outputs/key_findings.json): residential parcels, parcels
+in the SFHA, parcels in the 500-year zone, hidden-risk parcels (count and % of residential parcels outside the
+SFHA), the share of NFIP claims in tracts where more than 50% of residential parcels are outside the SFHA, and the
+number of tracts meeting the claims and NRI thresholds. Each entry carries a `how` field that states its
+computation, and the file records the rule, version and build ID. `src/08_export.py` copies the file to
+`web/data/key_findings.json`, and the map's *Key findings* panel renders it. No numbers are typed into the page,
+so the panel always matches the build. If the file is missing, the panel stays hidden.
+
 ### Deploying the web map
 One-time setup (repository owner):
 1. **R2 bucket.** In the Cloudflare dashboard, open R2, create a bucket (for example `harris-flood-tiles`), and under

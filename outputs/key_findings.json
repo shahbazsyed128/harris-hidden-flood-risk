@@ -1,0 +1,71 @@
+{
+ "version": "1.0.0",
+ "commit": "204f9bd",
+ "built_utc": "2026-12-15T04:41:19+00:00",
+ "nfhl_source": "FEMA MSC NFHL_48201C (official)",
+ "nfhl_official": true,
+ "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')",
+ "definition": "A residential parcel is counted as hidden risk when its interior point is outside FEMA's 100-year floodplain (SFHA) and its 2020 census tract either has NFIP claims per 1,000 residential parcels at or above the 75% quantile (203.4) among tracts with at least 50 residential parcels, or a FEMA National Risk Index flood rating of 'Very High' (higher of Inland and Coastal Flooding).",
+ "findings": [
+  {
+   "id": "residential_parcels",
+   "label": "Residential parcels",
+   "value": 1187482,
+   "unit": "parcels",
+   "how": "Count of HCAD residential parcels (data/processed/parcels_risk.parquet)."
+  },
+  {
+   "id": "sfha_parcels",
+   "label": "Inside the FEMA 100-year floodplain (SFHA)",
+   "value": 97259,
+   "unit": "parcels",
+   "pct": 8.19,
+   "pct_of": "residential parcels",
+   "how": "Parcels whose interior point falls in FLD_ZONE A, AE, AH, AO, AR, A99, V or VE (class_point == SFHA_100YR)."
+  },
+  {
+   "id": "zone500_parcels",
+   "label": "In the 500-year (0.2% annual chance) zone",
+   "value": 147874,
+   "unit": "parcels",
+   "pct": 12.45,
+   "pct_of": "residential parcels",
+   "how": "Parcels with class_point == ZONE_500YR (interior point in a 0.2% annual chance flood area)."
+  },
+  {
+   "id": "hidden_risk_parcels",
+   "label": "Hidden-risk parcels",
+   "value": 256821,
+   "unit": "parcels",
+   "pct": 23.56,
+   "pct_of": "residential parcels outside the SFHA",
+   "pct_all": 21.63,
+   "how": "Parcels outside the SFHA meeting the rule above (256,821 of 1,090,223 outside the SFHA)."
+  },
+  {
+   "id": "claims_share_non_sfha_tracts",
+   "label": "NFIP claims in tracts where most homes are outside the SFHA",
+   "value": 77.73,
+   "unit": "%",
+   "pct_of_assigned": 78.15,
+   "tracts": 1014,
+   "how": "Claims allocated to 2020 tracts in which more than 50% of residential parcels are outside the SFHA (132,804 claims in 1,014 tracts), divided by all 170,862 Harris County NFIP claims (78.15% of the 169,941 claims that could be assigned to a tract)."
+  },
+  {
+   "id": "tracts_claims_trigger",
+   "label": "Tracts meeting the claims threshold",
+   "value": 255,
+   "unit": "tracts",
+   "how": "Tracts with at least 50 residential parcels and 203.4 or more NFIP claims per 1,000 residential parcels (all years)."
+  },
+  {
+   "id": "tracts_nri_trigger",
+   "label": "Tracts meeting the NRI threshold",
+   "value": 73,
+   "unit": "tracts",
+   "how": "Tracts whose NRI flood rating (higher of Inland and Coastal) is 'Very High' or above."
+  }
+ ],
+ "claims_threshold_per1k": 203.4,
+ "method_url": "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/phase5_summary.md"
+}

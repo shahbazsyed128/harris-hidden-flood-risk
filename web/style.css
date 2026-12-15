@@ -47,7 +47,30 @@ body { display: flex; flex-direction: column; background: var(--plane); }
 .results li.msg:hover { background: none; }
 
 .banner { background: #fff4e5; color: #6b3a00; font-size: 12.5px; padding: 6px 12px; border-bottom: 1px solid #f1d6b3; }
-#map { flex: 1; position: relative; }
+.stage { flex: 1; position: relative; min-height: 0; }
+#map { position: absolute; inset: 0; }
+
+.findings {
+  /* top-right, left of the zoom controls; the legend keeps the bottom-left corner */
+  position: absolute; right: 52px; top: 10px; z-index: 2; width: 300px; max-height: calc(100% - 50px);
+  overflow: auto; background: var(--surface); border: 1px solid rgba(11,11,11,.10); border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.10); font-size: 12.5px;
+}
+.findings > summary { font-weight: 600; padding: 8px 10px; cursor: pointer; list-style: none; }
+.findings > summary::-webkit-details-marker { display: none; }
+.findings > summary::after { content: "+"; float: right; color: var(--ink2); }
+.findings[open] > summary::after { content: "–"; }
+.kf-body { padding: 0 10px 10px; }
+.kf-list { margin: 0; }
+.kf-list div { padding: 5px 0; border-top: 1px solid var(--line); }
+.kf-list dt { color: var(--ink2); }
+.kf-list dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kf-list dd small { font-size: 12px; font-weight: 400; color: var(--ink2); }
+.kf-def { margin: 8px 0 4px; color: var(--ink2); line-height: 1.45; }
+.kf-how summary { cursor: pointer; color: var(--focus); margin: 4px 0; }
+.kf-how ul { margin: 4px 0; padding-left: 16px; color: var(--ink2); line-height: 1.4; }
+.kf-how li { margin: 3px 0; }
+.kf-foot { margin: 6px 0 0; color: var(--ink2); font-size: 12px; }
 
 .legend {
   position: absolute; left: 10px; bottom: 28px; z-index: 2; width: 280px;
@@ -98,5 +121,6 @@ body { display: flex; flex-direction: column; background: var(--plane); }
   .title { flex: 1; }
   .search { order: 3; max-width: none; flex-basis: 100%; }
   .legend { left: 8px; right: 8px; width: auto; bottom: 24px; }
+  .findings { left: 8px; right: auto; width: calc(100% - 64px); max-height: calc(100% - 140px); }
   .maplibregl-popup { max-width: calc(100vw - 24px) !important; }
 }

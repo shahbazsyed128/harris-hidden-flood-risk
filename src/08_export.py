@@ -8,20 +8,21 @@
       g  2020 census tract GEOID (key into tracts.json)
   data/processed/web/tracts.fgb    2020 tracts with claims density and NRI rating (for the tract layer)
   web/data/tracts.json             tract metrics for popups, keyed by GEOID
+  web/data/key_findings.json       copy of outputs/key_findings.json (Phase 5) for the Key findings panel
   web/data/meta.json               build metadata (version from VERSION, commit, rule, thresholds, NFHL source,
                                    data versions)
 """
 from __future__ import annotations
 
 import json
-import subprocess
+import shutil
 from datetime import datetime, timezone
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from common import INTERIM, PROCESSED, ROOT, HiddenRiskRule, apply_rule
+from common import INTERIM, PROCESSED, ROOT, HiddenRiskRule, apply_rule, git_commit
 
 WEB_DATA = ROOT / "web" / "data"
 OUT = PROCESSED / "web"
@@ -80,11 +81,13 @@ def main() -> None:
         }
     (WEB_DATA / "tracts.json").write_text(json.dumps(tj, separators=(",", ":")), encoding="utf-8")
 
-    try:
-        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
-                                cwd=ROOT).stdout.strip()
-    except OSError:
-        commit = ""
+    commit = git_commit()
+    # key findings from Phase 5 (src/05_analysis.py), served next to meta.json for the "Key findings" panel
+    kf = ROOT / "outputs" / "key_findings.json"
+    if kf.exists():
+        shutil.copyfile(kf, WEB_DATA / "key_findings.json")
+    else:
+        print("WARNING: outputs/key_findings.json not found (run src/05_analysis.py); the panel will be empty")
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     dens = t.loc[t.res_parcels >= rule.min_parcels, "claims_all_per1k"]
     meta = {

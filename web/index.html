@@ -28,7 +28,22 @@
   </header>
 
   <div id="banner" class="banner" hidden></div>
-  <main id="map" aria-label="Map of residential parcels and flood risk"></main>
+  <div class="stage">
+    <main id="map" aria-label="Map of residential parcels and flood risk"></main>
+    <details id="findings" class="findings" hidden>
+      <summary>Key findings</summary>
+      <div class="kf-body">
+        <dl id="kf-list" class="kf-list"></dl>
+        <p class="kf-def"><strong>Hidden risk</strong>: <span id="kf-def"></span></p>
+        <details class="kf-how">
+          <summary>How these numbers are computed</summary>
+          <ul id="kf-how"></ul>
+        </details>
+        <p class="kf-foot"><a id="kf-method" href="https://github.com/shahbazsyed128/harris-hidden-flood-risk" rel="noopener">Method</a>
+          · Version <span id="kf-version"></span>, build <span id="kf-commit"></span></p>
+      </div>
+    </details>
+  </div>
 
   <section id="legend" class="legend" aria-label="Legend">
     <button id="legend-toggle" class="legend-head" aria-expanded="true">Legend</button>

@@ -7,17 +7,20 @@ Outputs
   outputs/tables/phase5_claims_by_tract_type.csv  claims in SFHA- vs non-SFHA-dominated tracts
   outputs/tables/phase5_claims_rated_zone.csv   claims by the policy's rated flood zone (claim-level check)
   outputs/notes/phase5_summary.md
+  outputs/key_findings.json                     key findings for the web map panel (copied to web/data/ by 08_export)
 """
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 
-from common import INTERIM, NOTES, PROCESSED, TABLES, HiddenRiskRule, apply_rule, md_table
+from common import INTERIM, NOTES, PROCESSED, ROOT, TABLES, HiddenRiskRule, apply_rule, git_commit, md_table
 
 RULE = HiddenRiskRule()
+METHOD_URL = "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/phase5_summary.md"
 DOMINATED_MIN = 0.5  # tract "dominated by non-SFHA parcels": share of residential parcels outside SFHA > 50%
 
 
@@ -113,6 +116,59 @@ def main() -> None:
          "claim-level, independent of tracts"),
     ], columns=["measure", "value", "note"])
     head.to_csv(TABLES / "phase5_headline.csv", index=False)
+
+    # ---- key findings (read by the web map's "Key findings" panel; no numbers are typed into the page)
+    n_500 = int((p.class_point == "ZONE_500YR").sum())
+    dom = ct.iloc[0]
+    kf = {
+        "version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        "commit": git_commit(),
+        "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "nfhl_source": src["source"], "nfhl_official": bool(src["official"]),
+        "rule": RULE.describe(),
+        "definition": (
+            "A residential parcel is counted as hidden risk when its interior point is outside FEMA's 100-year "
+            "floodplain (SFHA) and its 2020 census tract either has NFIP claims per 1,000 residential parcels "
+            f"at or above the {RULE.claims_quantile:.0%} quantile ({thr:.1f}) among tracts with at least "
+            f"{RULE.min_parcels} residential parcels, or a FEMA National Risk Index flood rating of "
+            f"'{RULE.nri_min}' (higher of Inland and Coastal Flooding)."),
+        "findings": [
+            {"id": "residential_parcels", "label": "Residential parcels", "value": n, "unit": "parcels",
+             "how": "Count of HCAD residential parcels (data/processed/parcels_risk.parquet)."},
+            {"id": "sfha_parcels", "label": "Inside the FEMA 100-year floodplain (SFHA)", "value": n_sfha,
+             "unit": "parcels", "pct": round(100 * n_sfha / n, 2), "pct_of": "residential parcels",
+             "how": "Parcels whose interior point falls in FLD_ZONE A, AE, AH, AO, AR, A99, V or VE "
+                    "(class_point == SFHA_100YR)."},
+            {"id": "zone500_parcels", "label": "In the 500-year (0.2% annual chance) zone", "value": n_500,
+             "unit": "parcels", "pct": round(100 * n_500 / n, 2), "pct_of": "residential parcels",
+             "how": "Parcels with class_point == ZONE_500YR (interior point in a 0.2% annual chance flood area)."},
+            {"id": "hidden_risk_parcels", "label": "Hidden-risk parcels", "value": n_hid, "unit": "parcels",
+             "pct": round(100 * n_hid / n_out, 2), "pct_of": "residential parcels outside the SFHA",
+             "pct_all": round(100 * n_hid / n, 2),
+             "how": f"Parcels outside the SFHA meeting the rule above ({n_hid:,} of {n_out:,} outside the SFHA)."},
+            {"id": "claims_share_non_sfha_tracts",
+             "label": "NFIP claims in tracts where most homes are outside the SFHA",
+             "value": round(float(dom.pct_of_all_harris_claims), 2), "unit": "%",
+             "pct_of_assigned": round(float(dom.pct_of_assigned_claims), 2),
+             "tracts": int(dom.tracts),
+             "how": (f"Claims allocated to 2020 tracts in which more than {DOMINATED_MIN:.0%} of residential "
+                     f"parcels are outside the SFHA ({dom.claims_all:,.0f} claims in {int(dom.tracts):,} tracts), "
+                     f"divided by all {int(total_claims):,} Harris County NFIP claims "
+                     f"({dom.pct_of_assigned_claims:.2f}% of the {assigned:,.0f} claims that could be assigned "
+                     "to a tract).")},
+            {"id": "tracts_claims_trigger", "label": "Tracts meeting the claims threshold",
+             "value": int(trig_tr.trig_claims.sum()), "unit": "tracts",
+             "how": (f"Tracts with at least {RULE.min_parcels} residential parcels and {thr:.1f} or more NFIP "
+                     "claims per 1,000 residential parcels (all years).")},
+            {"id": "tracts_nri_trigger", "label": "Tracts meeting the NRI threshold",
+             "value": int(trig_tr.trig_nri.sum()), "unit": "tracts",
+             "how": f"Tracts whose NRI flood rating (higher of Inland and Coastal) is '{RULE.nri_min}' or above."},
+        ],
+        "claims_threshold_per1k": round(thr, 1),
+        "method_url": METHOD_URL,
+    }
+    (ROOT / "outputs" / "key_findings.json").write_text(json.dumps(kf, indent=1, ensure_ascii=False) + "\n",
+                                                        encoding="utf-8")
 
     # ---- note
     L = ["# Phase 5 - hidden flood risk outside the floodplain: core results", ""]
