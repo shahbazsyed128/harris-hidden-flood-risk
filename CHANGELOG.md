@@ -68,6 +68,13 @@ shows it next to the build ID (git commit).
   the tract layer is off by default. Open issue recorded: the orange parcel colour is 2.58:1 against the basemap
   (below WCAG 1.4.11's 3:1), with darker options computed.
 
+- Methods and limitations brought in line with the code (Task 11): `outputs/notes/methods.md` gains the 12-run
+  sensitivity grid, the Harvey validation design and results (with the Copernicus extent check), the map label,
+  the default layers and the performance summary; the NRI sentence now gives computed shares (42.9% of tracts with
+  residential parcels, holding 55.8% of residential parcels, rate *Relatively High* or above) instead of "most
+  tracts". `outputs/notes/limitations.md` gains a section on what the Harvey validation does and does not show. The
+  Key findings "method" link now points to `methods.md`.
+
 ### Fixed (accessibility)
 - On phones the collapsed legend covered the map credits (OpenFreeMap / OpenMapTiles / OpenStreetMap, a licence
   requirement) and the scale bar; they now sit above it. Credit links are underlined; the compact credits button is

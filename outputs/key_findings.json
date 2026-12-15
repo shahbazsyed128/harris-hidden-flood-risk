@@ -1,7 +1,7 @@
 {
  "version": "1.0.0",
- "commit": "204f9bd",
- "built_utc": "2026-12-15T04:41:19+00:00",
+ "commit": "99ddcb4",
+ "built_utc": "2026-12-15T09:10:03+00:00",
  "nfhl_source": "FEMA MSC NFHL_48201C (official)",
  "nfhl_official": true,
  "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')",
@@ -67,5 +67,5 @@
   }
  ],
  "claims_threshold_per1k": 203.4,
- "method_url": "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/phase5_summary.md"
+ "method_url": "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/methods.md"
 }

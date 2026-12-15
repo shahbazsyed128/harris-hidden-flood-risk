@@ -1,7 +1,7 @@
 # Limitations
 
 Draft limitations text for the paper. Numbers come from `outputs/notes/phase*.md`,
-`outputs/notes/renter_exposure.md` and `outputs/tables/phase10_facts.json` (written by `src/10_facts.py`).
+`outputs/notes/renter_exposure.md`, `outputs/notes/validation.md`, `outputs/sensitivity_summary.json` and `outputs/tables/phase10_facts.json` (written by `src/10_facts.py`).
 
 ## 1. Claims and risk ratings are tract-level, not parcel-level
 
@@ -30,9 +30,10 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
 
 ## 2. The National Risk Index is a national, tract-level model
 
-- The NRI rates every census tract **relative to all US tracts**. Most Harris County tracts rate high
-  nationally: the brief's original trigger (*Relatively High* or above) would flag 55.2% of all residential
-  parcels, so the main rule uses *Very High* (73 tracts). The choice is a judgement, and Table 2 shows its effect.
+- The NRI rates every census tract **relative to all US tracts**. 42.9% of Harris County tracts with residential
+  parcels, holding 55.8% of residential parcels, rate *Relatively High* or above: the brief's original trigger would flag 55.2% of all
+  residential parcels, so the main rule uses *Very High* (73 tracts). The choice is a judgement; Table 2 shows its
+  effect (12.9% to 26.4% of parcels flagged with *Very High*, 51.5% to 57.7% with *Relatively High*).
 - The NRI is a **modelled** risk score (expected annual loss combined with social vulnerability and community
   resilience), not observed flooding. In Phase 9 the NRI inland flood score alone separated high-claims tracts
   from the rest only weakly (held-out AUC 0.566 ± 0.058, where 0.5 is chance), and adding it to the model did
@@ -42,7 +43,26 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
 - In NRI v1.20 the former *Riverine Flooding* hazard is called *Inland Flooding*; the brief's "riverine
   flooding" is implemented with the Inland Flooding fields.
 
-## 3. FEMA flood maps are old and incomplete
+## 3. What the Harvey validation shows and does not show
+
+- The validation (Table 3, Figure 4, `outputs/notes/validation.md`) is **tract-level**: Harvey claims, like all
+  claims, can be placed only in a tract. It shows that Harvey claims outside the SFHA were concentrated in tracts the
+  pre-2017 flag would have marked (rate ratio 3.72), not that flagged homes flooded.
+- **Insurance take-up affects both sides.** Tracts with many NFIP policies produce many claims before and during
+  Harvey, which can inflate the association.
+- **Today's maps and parcels.** Parcel classes and `floodZoneCurrent` use the current FIRMs (28.0% of residential
+  parcels are on panels that took effect on or after 25 August 2017), and the parcel inventory is from 2026, so homes
+  built after Harvey are in the denominators. Restricting to tracts on pre-Harvey panels gives a ratio of 3.02.
+- **The only independent flood extent is weak.** The Copernicus EMSR229 radar extent (100 m) misses most flooding
+  between buildings and contains only 1.5% of residential parcels, 90.6% of them improved after 2017. On it the flag
+  does not hold up (ratio 0.04), and among older homes the result is inconclusive. It does show a real gap: land in
+  far west Harris County that flooded in Harvey had little earlier claims history, so a claims-history trigger could
+  not flag it, and it has since been built on. A missing flag is not evidence of safety.
+- Other public Harvey extents were not usable as a county-wide, independent check: the USGS inundation layers cover
+  only the San Jacinto basin, the FEMA 3 m depth grid (about 39 GB) is no longer on FEMA's host, and the PRIMo
+  hindcast was calibrated against NFIP claims.
+
+## 4. FEMA flood maps are old and incomplete
 
 - The NFHL product used is dated 2026-05-17, but its 161 FIRM panels took effect between **2007-06-18 and
   2019-11-15**; 72 panels (44.7%) date from 2007 and 98 (60.9%) took effect before 2015. Much of the map is
@@ -52,9 +72,9 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   53.7% of Harris County claims were on policies rated outside the SFHA.
 - Parcels are classed by one interior point. The area-overlap check agrees on 99.65% of parcels, and
   counting any overlap with the SFHA as "inside" changes the hidden-risk count by -5.3%. A parcel's flood zone
-  is not the same as the zone of the building on it, and is not an official determination (see 5).
+  is not the same as the zone of the building on it, and is not an official determination (see 6).
 
-## 4. Data and processing
+## 5. Data and processing
 
 - **Parcels.** HCAD outlines are approximate and not a survey. Residential status comes from the HCAD state
   class of linked accounts; parcels with mixed or mis-coded classes may be misclassified. One account with an
@@ -72,7 +92,7 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   nearest stream", not a hydrologically conditioned HAND. It is shown on the map as an experimental estimate,
   off by default.
 
-## 5. Not a substitute for an official flood determination
+## 6. Not a substitute for an official flood determination
 
 This is a research product. The map and the hidden-risk flag are **not** an official flood zone determination,
 a flood insurance rating, or a substitute for professional advice. For a property decision, a buyer or renter

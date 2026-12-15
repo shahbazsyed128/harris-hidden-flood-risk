@@ -20,7 +20,7 @@ import pandas as pd
 from common import INTERIM, NOTES, PROCESSED, ROOT, TABLES, HiddenRiskRule, apply_rule, git_commit, md_table
 
 RULE = HiddenRiskRule()
-METHOD_URL = "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/phase5_summary.md"
+METHOD_URL = "https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/notes/methods.md"
 DOMINATED_MIN = 0.5  # tract "dominated by non-SFHA parcels": share of residential parcels outside SFHA > 50%
 
 
