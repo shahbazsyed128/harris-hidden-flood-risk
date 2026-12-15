@@ -43,12 +43,14 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": AXIS, "svg.fonttype": "none",
     "savefig.dpi": 300, "figure.dpi": 100,
+    "svg.hashsalt": "harris-hidden-flood-risk",  # fixed SVG element IDs, so reruns give identical files
 })
 
 
 def save(fig, name: str) -> None:
     for ext in ("png", "svg"):
-        fig.savefig(FIG / f"{name}.{ext}", bbox_inches="tight", facecolor="white")
+        fig.savefig(FIG / f"{name}.{ext}", bbox_inches="tight", facecolor="white",
+                    metadata={"Date": None} if ext == "svg" else None)  # no timestamp in the SVG
     plt.close(fig)
     print(f"wrote outputs/figures/{name}.png/.svg")
 

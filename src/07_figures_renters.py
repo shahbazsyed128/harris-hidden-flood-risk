@@ -32,6 +32,7 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
     "axes.edgecolor": AXIS, "svg.fonttype": "none", "savefig.dpi": 300, "figure.dpi": 100,
     "hatch.color": "#ffffff", "hatch.linewidth": 0.7,
+    "svg.hashsalt": "harris-hidden-flood-risk",  # fixed SVG element IDs, so reruns give identical files
 })
 
 
@@ -68,7 +69,8 @@ def main() -> None:
                  f"renters vs {m['pct_owners_in_hidden']:.1f}% of owners",
                  fontsize=9, loc="left", color=INK)
     for ext in ("png", "svg"):
-        fig.savefig(FIG / f"fig5_renter_share_hidden.{ext}", bbox_inches="tight", facecolor="white")
+        fig.savefig(FIG / f"fig5_renter_share_hidden.{ext}", bbox_inches="tight", facecolor="white",
+                    metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     print("wrote outputs/figures/fig5_renter_share_hidden.png/.svg")
 
