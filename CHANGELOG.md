@@ -6,7 +6,10 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
-Nothing yet.
+### Changed
+- Hidden-risk colour darkened from #f47230 to #c94a10 (map, legend, favicon, Figures 1, 2 and 4), and the parcel
+  fill opacity fixed at 0.85. The blue and orange parcels now have at least 3:1 contrast against the basemap as
+  drawn (3.01:1 and 3.44:1; WCAG 1.4.11), the open issue from `outputs/notes/performance.md`.
 
 ## [1.0.0] - 2026-12-15
 First release, archived on Zenodo. Everything below, from Phase 1 onward, is part of it.

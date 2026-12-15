@@ -11,7 +11,7 @@
   outputs/tables/table3_validation.{csv,md}           Table 3, Harvey validation (outputs/tables/validation.csv)
   outputs/tables/tableS1_sensitivity_variants.{csv,md}  Table S1, one-parameter variants (phase6_sensitivity.csv)
 
-Colors: reference palette of the dataviz method (categorical slot 1 blue #257de0, slot 2 orange #f47230,
+Colors: reference palette of the dataviz method (categorical slot 1 blue #257de0, slot 2 orange darkened to #c94a10 for contrast,
 validated for colour-vision deficiency); one-hue sequential ramps for the maps.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from common import INTERIM, PROCESSED, ROOT, TABLES, HiddenRiskRule, md_table  # noqa: E402
 
 FIG = ROOT / "outputs" / "figures"
-BLUE, ORANGE = "#257de0", "#f47230"
+BLUE, ORANGE = "#257de0", "#c94a10"  # same as the web map (dark orange, >= 3:1 on light grounds)
 INK, INK2, GRID, AXIS, OTHER = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#d6d6d6"
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 ORANGE_RAMP = ["#fde4d6", "#fbc4a6", "#f89d70", "#f47230", "#d95a1c", "#ad4512", "#7a300b"]

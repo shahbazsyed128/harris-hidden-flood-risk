@@ -1,6 +1,6 @@
 # Table 1. Key findings
 
-Source: `outputs/key_findings.json` (build 204f9bd). Hidden-risk rule: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`.
+Source: `outputs/key_findings.json` (build 99ddcb4). Hidden-risk rule: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`.
 
 | Measure | Value | Share | How computed |
 |---|---|---|---|

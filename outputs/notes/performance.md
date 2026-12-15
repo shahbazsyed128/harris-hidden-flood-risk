@@ -130,23 +130,22 @@ Enter opens the popup for the parcel under the centre crosshair and moves focus 
 returns focus to the map. In the About dialog, Escape closes it. Search results are reached with the keyboard and
 open the popup at the found address (Task 6).
 
-### Colour of the parcel classes (open issue)
+### Colour of the parcel classes
 
-WCAG 1.4.11 asks for 3:1 between graphics that carry meaning and their surroundings. Against the basemap land colour
-(#f2f3f0):
+WCAG 1.4.11 asks for 3:1 between graphics that carry meaning and their surroundings. The first deployed orange
+(#f47230) reached only 2.58:1 against the basemap land colour (#f2f3f0), and 2.07:1 as drawn at fill opacity 0.75.
+It was replaced by **#c94a10** on the map, in the legend, the favicon and the paper figures, and the parcel fill
+opacity is now 0.85 at every zoom. Values as drawn are computed by `src/08_check_a11y.mjs` (`outputs/notes/a11y_check.md`):
 
-| Class | Colour | Swatch contrast | As drawn (fill opacity 0.75 at zoom 12) |
+| Class | Colour | Swatch contrast | As drawn (fill opacity 0.85) |
 |---|---|---|---|
-| Inside FEMA 100-year floodplain | #257de0 | 3.71:1 | 2.61:1 |
-| Elevated tract-level flood history or risk rating | #f47230 | **2.58:1** | 2.07:1 |
-| Outside, no tract-level signal | #d6d6d6 | 1.30:1 | 1.22:1 |
+| Inside FEMA 100-year floodplain | #257de0 | 3.71:1 | 3.01:1 |
+| Elevated tract-level flood history or risk rating | #c94a10 | 4.22:1 | 3.44:1 |
+| Outside, no tract-level signal | #d6d6d6 | 1.30:1 | 1.26:1 |
 
-The grey class is meant to recede, and it carries the "no signal" meaning, so low contrast is a deliberate choice
-there. **The orange class is below 3:1.** Mitigations already in place: every class is named in the legend and in
-the popup, so colour is never the only cue; parcels have a white outline from zoom 14; the fill opacity rises from 0.75 at zoom 12 to 0.85 at
-zoom 15, where most reading happens. A darker orange would meet 3:1 as a swatch: computed options are #d9581a (3.52:1;
-2.94:1 drawn at 0.85) and #c94a10 (4.22:1; 3.44:1 drawn at 0.85). The same colour is used in the paper figures and the
-key findings panel, so changing it is a design decision across the project, and it has not been made here.
+The blue/orange pair passes the dataviz palette validator, colour-vision-deficiency checks included (worst
+ΔE 28.6, protanopia). The grey class is meant to recede and carries the "no signal" meaning, so its low contrast is
+deliberate; every class is also named in the legend and the popup, so colour is never the only cue.
 
 ### Not tested
 

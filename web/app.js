@@ -2,7 +2,7 @@
 import * as maplibregl from "./vendor/maplibre-gl-6.22.0/maplibre-gl.mjs";
 
 const CFG = window.FLOOD_CONFIG;
-const COLORS = { sfha: "#257de0", hidden: "#f47230", other: "#d6d6d6" };
+const COLORS = { sfha: "#257de0", hidden: "#c94a10", other: "#d6d6d6" };
 // one-hue sequential ramp (violet, OKLCH hue 288) for tract claims density, light -> dark.
 // Lightness steps 0.86/0.74/0.62/0.50/0.38: at the zoom-9 opacity (0.8) on the light basemap every adjacent
 // pair differs by OKLab dE >= 9 (old ramp: 6.6), and the lowest class is visible against the basemap.
@@ -165,7 +165,7 @@ map.on("load", async () => {
       // to-number: robust to attributes stored as text in the tiles
       "fill-color": ["case", ["==", ["to-number", ["get", "c"]], 0], COLORS.sfha,
         ["==", ["to-number", ["get", "h"]], 1], COLORS.hidden, COLORS.other],
-      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0.75, 15, 0.85],
+      "fill-opacity": 0.85,  // with #c94a10 this keeps every class at >= 3:1 against the basemap (WCAG 1.4.11)
     },
   }, firstSymbol);
   map.addLayer({
