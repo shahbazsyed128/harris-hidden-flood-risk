@@ -1,7 +1,7 @@
 """Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
 
     python tasks.py download [--nfhl-fallback esri]
-    python tasks.py acs | prepare | classify | join | analyze | sensitivity | renters | figures | facts | webdata | tiles | serve | mldata | ml | all
+    python tasks.py acs | prepare | classify | join | analyze | sensitivity | validation | renters | figures | facts | webdata | tiles | serve | mldata | ml | all
 """
 from __future__ import annotations
 
@@ -20,8 +20,9 @@ TASKS: dict[str, list[list[str]]] = {
     "classify": [[PY, "src/03_classify.py"]],
     "join": [[PY, "src/04_join_risk.py"]],
     "analyze": [[PY, "src/05_analysis.py"], [PY, "src/06_sensitivity.py"], [PY, "src/06_sensitivity_grid.py"],
-                [PY, "src/06_renter_exposure.py"]],
+                [PY, "src/06_validation_harvey.py"], [PY, "src/06_renter_exposure.py"]],
     "sensitivity": [[PY, "src/06_sensitivity.py"], [PY, "src/06_sensitivity_grid.py"]],
+    "validation": [[PY, "src/06_validation_harvey.py"]],
     "renters": [[PY, "src/06_renter_exposure.py"]],
     "figures": [[PY, "src/07_figures.py"], [PY, "src/07_figures_renters.py"]],
     "webdata": [[PY, "src/08_export.py"]],

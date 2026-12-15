@@ -1,0 +1,9 @@
+Variant,SFHA rate,Hidden-risk rate,Neither rate,Rate ratio (hidden / neither),95% CI
+A: pre-2017 claims trigger (primary),260.4,55.8,15.0,3.72,2.95-4.69
+B: pre-2017 claims OR NRI Very High,260.4,44.0,14.0,3.14,2.40-4.06
+"A, zone = ratedFloodZone",248.0,61.7,15.7,3.93,3.16-4.90
+"A, residential-occupancy claims only",242.8,53.7,14.0,3.83,2.96-4.89
+"A, threshold P66.7",260.4,49.4,13.5,3.66,2.90-4.49
+"A, threshold P90",260.4,57.1,19.2,2.97,2.12-4.11
+"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",240.9,47.5,15.7,3.02,2.38-3.79
+"Reference (circular): all-years claims trigger, as on the map",260.4,65.7,13.2,4.97,3.98-6.13

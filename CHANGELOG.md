@@ -18,8 +18,8 @@ shows it next to the build ID (git commit).
 - Renter exposure extension: `src/01_download_acs.py` (ACS 2020-2024 5-year B25003 tenure, 2020 tracts; Census
   Data API with `CENSUS_API_KEY`, otherwise the Census Bureau's table-based summary file), `src/06_renter_exposure.py`
   (renter share with MOE and CV > 30% flag; renter and owner households in hidden-risk tracts for the main definition
-  and all sensitivity variants; `data/derived/renter_exposure.json`, `data/derived/renter_tracts.csv`, Table 3) and
-  `src/07_figures_renters.py` (Figure 4). Make/tasks targets `acs` and `renters`; the build workflow runs both.
+  and all sensitivity variants; `data/derived/renter_exposure.json`, `data/derived/renter_tracts.csv`, Table 4) and
+  `src/07_figures_renters.py` (Figure 5). Make/tasks targets `acs` and `renters`; the build workflow runs both.
   Main result: 26.4% of renter vs 27.5% of owner households
   live in hidden-risk tracts.
 - Web map: layer *Renters in hidden-risk tracts* (off by default, low-reliability tracts hatched), renter rows in the
@@ -44,6 +44,22 @@ shows it next to the build ID (git commit).
   at most one choice are checked against `phase6_sensitivity.csv`, and the script stops if they differ. A
   sensitivity note in the About dialog reads its numbers from the JSON. It runs in `make analyze`, `tasks.py analyze`
   and the build workflow, which now also runs `06_sensitivity.py`.
+- Hurricane Harvey validation (Task 8): `src/06_validation_harvey.py` rebuilds the claims trigger from claims with
+  `yearOfLoss` < 2017 and counts the 48,993 claims tagged `floodEvent == "Hurricane Harvey"` per 1,000 residential
+  parcels, grouped by `floodZoneCurrent` and 2020 tract (the Phase 4 crosswalk, reused unchanged). Cluster bootstrap
+  over tracts (2,000 resamples). Result: 55.8 vs 15.0 per 1,000 outside the SFHA with vs without the pre-Harvey flag,
+  ratio 3.72 (95% interval 2.95-4.69); robustness variants 2.97-3.93. Writes `outputs/tables/validation.csv`,
+  `outputs/notes/validation.md` and `outputs/validation_summary.json`. Make/tasks target `validation`, also part of
+  `analyze`; the build workflow runs it.
+- Paper figures and tables (Task 9), all 300 dpi PNG + SVG: Figure 1 gains a parcel-level inset of northeast Houston
+  (panel c, box drawn on panels a and b); new Figure 4 (Harvey validation: rates with intervals, and a ratio plot for
+  the variants); Table 1 is now the key findings (`table1_key_findings.*`, from `key_findings.json`, replaces
+  `table1_headline.*`); Table 2 is the 12-run sensitivity grid; new Table 3 (Harvey validation); the earlier
+  one-parameter sensitivity table moves to Table S1 (`tableS1_sensitivity_variants.*`). Figure 3 lists the new steps.
+
+### Changed (numbering)
+- The renter figure and table are now Figure 5 and Table 4 (`fig5_renter_share_hidden.*`,
+  `table4_renter_exposure.*`), because Figure 4 and Table 3 are the Harvey validation.
 
 ### Fixed
 - Header: the "About the data" button could be pushed off the right edge, and on phones the search row could run

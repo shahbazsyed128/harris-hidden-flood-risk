@@ -1,7 +1,7 @@
 """Renter exposure - paper figure (300 dpi PNG + SVG). Run after src/06_renter_exposure.py.
 
-  outputs/figures/fig4_renter_share_hidden.{png,svg}   renter share of households in hidden-risk tracts
-  outputs/figures/captions_renters.md                  caption for Figure 4 (Table 3: outputs/tables/table3_*)
+  outputs/figures/fig5_renter_share_hidden.{png,svg}   renter share of households in hidden-risk tracts
+  outputs/figures/captions_renters.md                  caption for Figure 5 (Table 4: outputs/tables/table4_*)
 
 Colours: one-hue aqua ramp (dataviz method, ordinal check passed: monotone lightness, light end >= 2:1 on white);
 blue, orange and violet are already used for the SFHA, hidden-risk parcels and tract claims.
@@ -68,12 +68,12 @@ def main() -> None:
                  f"renters vs {m['pct_owners_in_hidden']:.1f}% of owners",
                  fontsize=9, loc="left", color=INK)
     for ext in ("png", "svg"):
-        fig.savefig(FIG / f"fig4_renter_share_hidden.{ext}", bbox_inches="tight", facecolor="white")
+        fig.savefig(FIG / f"fig5_renter_share_hidden.{ext}", bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print("wrote outputs/figures/fig4_renter_share_hidden.png/.svg")
+    print("wrote outputs/figures/fig5_renter_share_hidden.png/.svg")
 
     rel = res["reliability"]
-    cap = (f"**Figure 4.** Renter share of occupied housing units (households) in the {rel['hidden_tracts']} hidden-risk "
+    cap = (f"**Figure 5.** Renter share of occupied housing units (households) in the {rel['hidden_tracts']} hidden-risk "
            f"census tracts of Harris County, Texas (2020 tracts containing at least one hidden-risk residential parcel, "
            f"main definition); other tracts in grey. Source: {res['acs']['dataset']}, table B25003 (Tenure). "
            f"Hatched: low-reliability estimate (coefficient of variation of the renter share > 30%; "
@@ -83,7 +83,7 @@ def main() -> None:
            f"(90% margins of error). Tract-level estimates: they do not describe the risk of any individual household. "
            "Projection EPSG:3081.")
     (FIG / "captions_renters.md").write_text("# Figure captions (renter extension)\n\n" + cap + "\n\n"
-                                             "Table 3: outputs/tables/table3_renter_exposure.md\n", encoding="utf-8")
+                                             "Table 4: outputs/tables/table4_renter_exposure.md\n", encoding="utf-8")
     print("wrote outputs/figures/captions_renters.md")
 
 

@@ -23,7 +23,7 @@ ACS: ACS 2020-2024 5-year, table B25003 (tenure), 2020 census tracts, Harris Cou
 
 Tract-level (ecological) result: it says where renter and owner households live relative to hidden-risk tracts. It does not say that any individual renter or renter-occupied home is at risk. ACS tenure is not available by parcel, and all households of a hidden-risk tract are counted, including any inside the SFHA.
 
-## Table 3
+## Table 4
 
 | Definition variant | Hidden-risk tracts | Renter households | Owner households | % of county renters | % of county owners | Ratio | Majority tracts: ratio |
 |---|---|---|---|---|---|---|---|

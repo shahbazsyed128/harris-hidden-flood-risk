@@ -21,7 +21,7 @@ ratio formula (ACS General Handbook, ch. 8).
 Inputs   data/raw/acs_b25003.csv (+ .json), data/processed/parcels_risk.parquet, tracts_risk.parquet
 Outputs  data/derived/renter_exposure.json            results + ACS metadata + join/reliability log
          data/derived/renter_tracts.csv               per-tract renter metrics (used by the web export)
-         outputs/tables/table3_renter_exposure.{csv,md}  Table 3 for the paper (main + sensitivity variants)
+         outputs/tables/table4_renter_exposure.{csv,md}  Table 4 for the paper (main + sensitivity variants)
          outputs/notes/renter_exposure.md
 """
 from __future__ import annotations
@@ -187,7 +187,7 @@ def main() -> None:
             "hidden_parcels", "hidden_share", "hidden_tract"]
     t[cols].to_csv(DERIVED / "renter_tracts.csv", index=False, float_format="%.4f")
 
-    # ---- Table 3
+    # ---- Table 4
     tab = res[["group", "variant", "tracts", "renters_hidden", "renters_hidden_moe", "owners_hidden",
                "owners_hidden_moe", "pct_renters_in_hidden", "pct_renters_in_hidden_moe", "pct_owners_in_hidden",
                "pct_owners_in_hidden_moe", "ratio", "ratio_moe", "renter_share_hidden", "renter_share_other",
@@ -195,7 +195,7 @@ def main() -> None:
                "majority_ratio"]].copy()
     for c in ("renters_hidden", "renters_hidden_moe", "owners_hidden", "owners_hidden_moe"):
         tab[c] = tab[c].round().astype(int)
-    tab.to_csv(TABLES / "table3_renter_exposure.csv", index=False, float_format="%.3f")
+    tab.to_csv(TABLES / "table4_renter_exposure.csv", index=False, float_format="%.3f")
     show = pd.DataFrame({
         "Definition variant": tab.variant, "Hidden-risk tracts": tab.tracts,
         "Renter households": [f"{a:,} (±{b:,})" for a, b in zip(tab.renters_hidden, tab.renters_hidden_moe)],
@@ -205,14 +205,14 @@ def main() -> None:
         "Ratio": [f"{a:.2f} (±{b:.2f})" for a, b in zip(tab.ratio, tab.ratio_moe)],
         "Majority tracts: ratio": [f"{a:.2f} ({n} tracts)" for a, n in zip(tab.majority_ratio, tab.majority_tracts)],
     })
-    md = ["**Table 3.** Renter and owner households in hidden-risk census tracts, Harris County, TX "
+    md = ["**Table 4.** Renter and owner households in hidden-risk census tracts, Harris County, TX "
           f"({acs_meta['dataset']}, table B25003). Hidden-risk tract: a 2020 tract containing at least one "
           "hidden-risk residential parcel under the given definition. % of county renters (owners) = renter (owner) "
           "households in hidden-risk tracts / all renter (owner) households in the county. Ratio = % of renters / "
           "% of owners (> 1: renters over-represented). ± = 90% margin of error (ACS approximation formulas). "
           f"Last column: the same ratio for tracts where >= {MAJORITY:.0%} of residential parcels are hidden risk.",
           ""] + md_table(show)
-    (TABLES / "table3_renter_exposure.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (TABLES / "table4_renter_exposure.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
     # ---- reliability and join log
     hid_t = t[t.hidden_tract]
@@ -292,7 +292,7 @@ def main() -> None:
          "Tract-level (ecological) result: it says where renter and owner households live relative to hidden-risk "
          "tracts. It does not say that any individual renter or renter-occupied home is at risk. ACS tenure is not "
          "available by parcel, and all households of a hidden-risk tract are counted, including any inside the SFHA.",
-         "", "## Table 3", ""] + md[2:]
+         "", "## Table 4", ""] + md[2:]
     (NOTES / "renter_exposure.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(headline)
     print(json.dumps({"join": out["join"], "reliability": rel}, indent=1))

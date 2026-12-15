@@ -36,7 +36,7 @@ development network.
 |---|---|
 | Official source | FEMA Flood Map Service Center: https://msc.fema.gov/portal/advanceSearch |
 | Scriptable product URL | https://msc.fema.gov/portal/downloadProduct?productID=NFHL_48201C (pattern documented in FEMA's "Hazard Products Direct Download" guidance) |
-| Layer / fields | `S_FLD_HAZ_AR`: `FLD_ZONE`, `ZONE_SUBTY`, `SFHA_TF` |
+| Layer / fields | `S_FLD_HAZ_AR`: `FLD_ZONE`, `ZONE_SUBTY`, `SFHA_TF`; `S_FIRM_PAN`: `FIRM_PAN`, `EFF_DATE` (panel effective dates, used by `10_facts.py` and the pre-Harvey-panels variant of the Harvey validation) |
 | License | U.S. Government work, public domain. |
 | Suggested citation | Federal Emergency Management Agency (2026). *National Flood Hazard Layer, Harris County, TX (48201C).* Retrieved [download date] from https://msc.fema.gov/ |
 | **Access issue** | `msc.fema.gov` and `hazards.fema.gov` reset every TLS connection from the development network (outside the US), so the product URL could not be verified. Use the GitHub Actions workflow `.github/workflows/fetch-nfhl.yml` (US runner) to obtain the official file. |
@@ -60,7 +60,7 @@ development network.
 | Data page / dictionary | https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3 |
 | API | https://www.fema.gov/api/open/v3/NfipClaims (the v2 endpoint `FimaNfipClaims` no longer exists) |
 | File used | https://www.fema.gov/about/reports-and-data/openfema/v3/NfipClaimsV3.parquet (all US; filtered locally to `countyCode == '48201'`) |
-| Key fields | `state`, `countyCode`, `censusGeoid` (12-digit **block group**; tract = first 11 digits), `yearOfLoss`, `dateOfLoss`, `buildingDamageAmount`, `amountPaidOnBuildingClaim`, `occupancyType`, `latitude`/`longitude` (rounded to 0.1°) |
+| Key fields | `state`, `countyCode`, `censusGeoid` (12-digit **block group**; tract = first 11 digits), `yearOfLoss`, `dateOfLoss`, `buildingDamageAmount`, `amountPaidOnBuildingClaim`, `occupancyType`, `latitude`/`longitude` (rounded to 0.1°); for the Harvey validation also `floodEvent` ("Name given to a flooding catastrophe"), `floodZoneCurrent` ("Flood zone derived from the FIRM where the insured property is currently located") and `ratedFloodZone` ("FIRM used to rate the insured property"), definitions quoted from the data page |
 | Vintage caveat | The census vintage of `censusGeoid` is not documented, and the IDs are a mix of 2010 and 2020 vintages. Phase 4 assigns claims to 2020 tracts using the Census relationship file (item 5). |
 | Required notice | "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)." |
 | Suggested citation | Federal Emergency Management Agency (2026). *OpenFEMA Dataset: FIMA NFIP Redacted Claims - v3.* Retrieved [download date/time] from https://www.fema.gov/api/open/v3/NfipClaims |

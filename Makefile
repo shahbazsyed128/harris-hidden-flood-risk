@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download acs inspect prepare classify join analyze sensitivity renters figures facts webdata tiles web serve mldata ml clean
+.PHONY: all setup download acs inspect prepare classify join analyze sensitivity validation renters figures facts webdata tiles web serve mldata ml clean
 
 all: download prepare analyze figures facts
 
@@ -33,11 +33,15 @@ analyze: classify join
 	$(PYTHON) src/05_analysis.py
 	$(PYTHON) src/06_sensitivity.py
 	$(PYTHON) src/06_sensitivity_grid.py
+	$(PYTHON) src/06_validation_harvey.py
 	$(PYTHON) src/06_renter_exposure.py
 
 sensitivity:
 	$(PYTHON) src/06_sensitivity.py
 	$(PYTHON) src/06_sensitivity_grid.py
+
+validation:
+	$(PYTHON) src/06_validation_harvey.py
 
 renters:
 	$(PYTHON) src/06_renter_exposure.py

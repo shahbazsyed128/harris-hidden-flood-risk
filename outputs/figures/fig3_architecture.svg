@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-15T09:20:21.511574</dc:date>
+    <dc:date>2026-12-15T13:44:32.832029</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 10.01232 10.2888 10.01232 14.701371
 L 10.01232 105.600343 
 Q 10.01232 110.012914 14.02992 110.012914 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 118.48752 110.012914 
@@ -53,7 +53,7 @@ Q 114.46992 10.2888 114.46992 14.701371
 L 114.46992 105.600343 
 Q 114.46992 110.012914 118.48752 110.012914 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 222.94512 57.062057 
@@ -66,7 +66,7 @@ Q 218.92752 10.2888 218.92752 14.701371
 L 218.92752 52.649486 
 Q 218.92752 57.062057 222.94512 57.062057 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 222.94512 110.012914 
@@ -79,7 +79,7 @@ Q 218.92752 63.239657 218.92752 67.652229
 L 218.92752 105.600343 
 Q 218.92752 110.012914 222.94512 110.012914 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 323.38512 57.062057 
@@ -92,7 +92,7 @@ Q 319.36752 10.2888 319.36752 14.701371
 L 319.36752 52.649486 
 Q 319.36752 57.062057 323.38512 57.062057 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 323.38512 110.012914 
@@ -105,7 +105,7 @@ Q 319.36752 63.239657 319.36752 67.652229
 L 319.36752 105.600343 
 Q 319.36752 110.012914 323.38512 110.012914 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #f6f6f6; stroke: #c2c2c2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 118.48752 211.502057 
@@ -118,67 +118,67 @@ Q 114.46992 142.665943 114.46992 147.078514
 L 114.46992 207.089486 
 Q 114.46992 211.502057 118.48752 211.502057 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #eef5fe; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 107.227647 60.150857 
 Q 109.647545 60.150857 111.061213 60.150857 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 107.861213 58.550857 
 L 111.061213 60.150857 
 L 107.861213 61.750857 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="patch_10">
     <path d="M 211.685247 33.675429 
 Q 214.105145 33.675429 215.518813 33.675429 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 212.318813 32.075429 
 L 215.518813 33.675429 
 L 212.318813 35.275429 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="patch_11">
     <path d="M 211.685247 86.626286 
 Q 214.105145 86.626286 215.518813 86.626286 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 212.318813 85.026286 
 L 215.518813 86.626286 
 L 212.318813 88.226286 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
     <path d="M 312.125247 33.675429 
 Q 314.545145 33.675429 315.958813 33.675429 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 312.758813 32.075429 
 L 315.958813 33.675429 
 L 312.758813 35.275429 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
     <path d="M 312.125247 86.626286 
 Q 314.545145 86.626286 315.958813 86.626286 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 312.758813 85.026286 
 L 315.958813 86.626286 
 L 312.758813 88.226286 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="patch_14">
     <path d="M 362.7576 112.451463 
 Q 362.7576 126.33679 362.7576 139.215886 
-" clip-path="url(#pd2103cb70b)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
     <path d="M 364.3576 136.015886 
 L 362.7576 139.215886 
 L 361.1576 136.015886 
 z
-" clip-path="url(#pd2103cb70b)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
+" clip-path="url(#p96ec2a8403)" style="fill: #666666; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="15.2352" y="22.606485" transform="rotate(-0 15.2352 22.606485)">1  Public data</text>
@@ -189,9 +189,8 @@ z
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 52.933511)">OpenFEMA NFIP claims v3</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 61.258511)">FEMA NRI v1.20 (tracts)</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 69.426011)">Census TIGER 2020 / 2010</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 75.577886)"/>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 85.250073)">01_download.py:</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 94.014761)">checksums + dates</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 77.458511)">Census ACS B25003 (tenure)</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(15.2352 85.250073)">01_download.py: checksums</text>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="119.6928" y="22.606485" transform="rotate(-0 119.6928 22.606485)">2  Python pipeline</text>
@@ -202,15 +201,15 @@ z
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 52.933511)">03 classify FEMA zone</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 61.614761)">04 tract claims + NRI</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 69.714761)">05 hidden-risk rule</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 77.233511)">06 sensitivity</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 85.333511)">GeoParquet in data/</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 77.233511)">06 sensitivity grid,</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 85.333511)">   Harvey validation, renters</text>
    </g>
    <g id="text_5">
     <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="224.1504" y="22.605899" transform="rotate(-0 224.1504 22.605899)">3a  Paper outputs</text>
    </g>
    <g id="text_6">
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 36.733511)">07 figures (PNG, SVG)</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 45.108667)">Tables 1-2, methods notes</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(224.1504 45.108667)">Tables 1-4, methods notes</text>
    </g>
    <g id="text_7">
     <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="224.1504" y="75.557342" transform="rotate(-0 224.1504 75.557342)">3b  Tile build</text>
@@ -241,7 +240,7 @@ z
    <g id="text_14">
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 169.110654)">Static site: MapLibre GL JS + pmtiles.js; no server or database.</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 177.210654)">Parcels coloured by FEMA class and hidden-risk flag; tract layer with claims density.</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 185.310654)">Click popup: FEMA zone, tract claim history, NRI rating, plain-language meaning and limits.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 185.310654)">Popup (click or keyboard): FEMA zone, which trigger applies, tract claims, NRI rating, limits.</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 193.410654)">Open basemap (no API key); open geocoder for address search.</text>
    </g>
    <g id="text_15">
@@ -256,7 +255,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pd2103cb70b">
+  <clipPath id="p96ec2a8403">
    <rect x="7.2" y="7.2" width="401.76" height="216.216"/>
   </clipPath>
  </defs>

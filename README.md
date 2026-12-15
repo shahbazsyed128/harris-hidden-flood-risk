@@ -46,8 +46,9 @@ make download           # Phase 1: about 1.3 GB of raw data, plus the inventory
 make prepare            # Phase 2: layers in EPSG:3081, written to data/interim/ (about 4 min)
 make classify           # Phase 3: FEMA zone class per parcel (about 1.5 min)
 make join               # Phase 4: claims and NRI per 2020 tract, joined to parcels
-make analyze            # Phases 5-6: headline results, 21 sensitivity variants, 12-run sensitivity grid, renter exposure
-make figures            # Phase 7: figures and Tables 1-3
+make analyze            # Phases 5-6: headline results, 21 sensitivity variants, 12-run sensitivity grid,
+                        #   Hurricane Harvey validation, renter exposure
+make figures            # Phase 7: Figures 1-5 and Tables 1-4 (300 dpi PNG + SVG)
 make facts              # Phase 10: FEMA map panel dates and other facts for the write-up
 # 3. optional model estimate (Phase 9): about 260 MB more data, about 16 min
 make ml
@@ -70,7 +71,7 @@ On Windows, where `make` isn't installed, use `tasks.py`, which runs the same st
 | prepare | `data/interim/*.parquet` | `outputs/notes/phase2_prepare.md` |
 | classify | `data/processed/parcel_fema.parquet` | `outputs/notes/phase3_classify.md`, `outputs/tables/phase3_*.csv` |
 | join | `data/processed/parcels_risk.parquet`, `tracts_risk.parquet` | `outputs/notes/phase4_join_risk.md` |
-| analyze | `data/processed/parcels_hidden.parquet`, `outputs/key_findings.json`, `data/derived/renter_*` | `outputs/notes/phase5_summary.md`, `phase6_sensitivity.md`, `outputs/tables/sensitivity.md` (grid), `renter_exposure.md` |
+| analyze | `data/processed/parcels_hidden.parquet`, `outputs/key_findings.json`, `data/derived/renter_*` | `outputs/notes/phase5_summary.md`, `phase6_sensitivity.md`, `outputs/tables/sensitivity.md` (grid), `validation.md` (Harvey), `renter_exposure.md` |
 | figures | `outputs/figures/fig*.png/.svg`, `outputs/tables/table*.csv/.md` | `outputs/figures/captions.md` |
 | ml (optional) | `data/processed/ml_tracts.parquet`, `data/derived/ml_estimate.csv`, `outputs/tables/phase9_*`, `outputs/figures/phase9_*` | `outputs/notes/phase9_ml.md` |
 | facts | `outputs/tables/phase10_*` | used by `outputs/notes/limitations.md` |
@@ -120,6 +121,19 @@ computation, and the file records the rule, version and build ID. `src/08_export
 `web/data/key_findings.json`, and the map's *Key findings* panel renders it. No numbers are typed into the page,
 so the panel always matches the build. If the file is missing, the panel stays hidden.
 
+### Hurricane Harvey validation
+
+`src/06_validation_harvey.py` asks whether the flag would have pointed to the right places before Harvey. It rebuilds
+the claims trigger from NFIP claims with `yearOfLoss` before 2017 only (same P75 rule, threshold recomputed), then
+counts the claims tagged `floodEvent == "Hurricane Harvey"` (48,993 in Harris County) per 1,000 residential parcels.
+Claims are grouped by `floodZoneCurrent` (A/V zones: inside the SFHA; B/C/X: outside) and by their 2020 tract.
+Intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825). Main result: 55.8 Harvey claims
+per 1,000 parcels in the pre-Harvey hidden-risk group vs 15.0 outside the SFHA without the flag, a ratio of 3.72
+(95% interval 2.95-4.69); 260.4 inside the SFHA. Robustness variants (rated zone, residential claims only, P66.7 and
+P90 thresholds, NRI added, tracts mapped on pre-Harvey panels) give ratios of 2.97-3.93. Design, all variants and
+weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
+[Table 3](outputs/tables/table3_validation.md) show them.
+
 ### Renter exposure (extension)
 Who lives in hidden-risk tracts: renter vs owner households, from ACS 2020-2024 5-year table B25003 (Tenure).
 The hidden-risk definition and every earlier output are unchanged.
@@ -135,9 +149,9 @@ The hidden-risk definition and every earlier output are unchanged.
   share of all county renters and owners living there, and their ratio:
   [`data/derived/renter_exposure.json`](data/derived/renter_exposure.json),
   [`data/derived/renter_tracts.csv`](data/derived/renter_tracts.csv),
-  [Table 3](outputs/tables/table3_renter_exposure.md) and the note
+  [Table 4](outputs/tables/table4_renter_exposure.md) and the note
   [`outputs/notes/renter_exposure.md`](outputs/notes/renter_exposure.md).
-- `src/07_figures_renters.py` draws Figure 4 (`outputs/figures/fig4_renter_share_hidden.*`).
+- `src/07_figures_renters.py` draws Figure 5 (`outputs/figures/fig5_renter_share_hidden.*`).
 - Result (main definition): 26.4% (±0.4) of the county's
   renter households live in the 283 hidden-risk tracts, vs 27.5%
   (±0.3) of owner households (ratio 0.96). Renters are therefore **not**
@@ -209,8 +223,9 @@ data/derived/                   small derived results that are tracked (renter e
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
+src/06_validation_harvey.py     Hurricane Harvey validation: pre-2017 trigger vs Harvey claims (Figure 4, Table 3)
 src/06_renter_exposure.py       renter extension: renter vs owner households in hidden-risk tracts
-src/07_figures_renters.py       renter extension: Figure 4
+src/07_figures_renters.py       renter extension: Figure 5
 src/02_prepare.py ... 09_*.py   Phases 2-9
 src/09_ml_optional.py           Phase 9: tract model estimate (spatial CV, AUC, permutation importance)
 src/10_facts.py                 Phase 10: facts for the write-up (FEMA map panel dates, claims years)

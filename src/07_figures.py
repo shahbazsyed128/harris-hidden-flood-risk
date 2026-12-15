@@ -1,11 +1,15 @@
-"""Phase 7 - paper figures (300 dpi PNG + SVG) and Tables 1-2.
+"""Phase 7 - paper figures (300 dpi PNG + SVG) and Tables 1-3.
 
-  outputs/figures/fig1_map_sfha_vs_hidden.{png,svg}   hexbin maps, SFHA vs hidden-risk parcels
+  outputs/figures/fig1_map_sfha_vs_hidden.{png,svg}   hexbin maps, SFHA vs hidden-risk parcels, with a parcel-level
+                                                      inset of northeast Houston (panel c)
   outputs/figures/fig2_parcels_by_class.{png,svg}     parcels by FEMA class, split by hidden-risk flag
-  outputs/figures/fig3_architecture.{png,svg}         web-map pipeline diagram
+  outputs/figures/fig3_architecture.{png,svg}         pipeline and web-map architecture
+  outputs/figures/fig4_harvey_validation.{png,svg}    Hurricane Harvey validation (src/06_validation_harvey.py)
   outputs/figures/captions.md
-  outputs/tables/table1_headline.{csv,md}             Table 1, headline results
-  outputs/tables/table2_sensitivity.{csv,md}          Table 2, sensitivity results
+  outputs/tables/table1_key_findings.{csv,md}         Table 1, key findings (outputs/key_findings.json)
+  outputs/tables/table2_sensitivity.{csv,md}          Table 2, sensitivity grid (outputs/tables/sensitivity.csv)
+  outputs/tables/table3_validation.{csv,md}           Table 3, Harvey validation (outputs/tables/validation.csv)
+  outputs/tables/tableS1_sensitivity_variants.{csv,md}  Table S1, one-parameter variants (phase6_sensitivity.csv)
 
 Colors: reference palette of the dataviz method (categorical slot 1 blue #257de0, slot 2 orange #f47230,
 validated for colour-vision deficiency); one-hue sequential ramps for the maps.
@@ -32,6 +36,8 @@ INK, INK2, GRID, AXIS, OTHER = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#d6d
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 ORANGE_RAMP = ["#fde4d6", "#fbc4a6", "#f89d70", "#f47230", "#d95a1c", "#ad4512", "#7a300b"]
 HEX_M = 1000.0  # hexagon width ~1 km
+# Fig 1 inset: northeast Houston (Greens and Halls Bayou area), lon/lat box
+INSET_LONLAT = (-95.36, 29.78, -95.18, 29.92)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
@@ -77,7 +83,12 @@ def fig1(src: dict) -> dict:
         plt.close()
     vmax = float(np.percentile(np.concatenate(counts), 99))
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.0), constrained_layout=True)
+    fig = plt.figure(figsize=(7.2, 8.6), constrained_layout=True)
+    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.08])
+    axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])]
+    # inset extent in the map projection
+    from shapely.geometry import box as sbox
+    ib = gpd.GeoSeries([sbox(*INSET_LONLAT)], crs="EPSG:4326").to_crs(county.crs).total_bounds
     panels = [("a", "Parcels inside the 100-year floodplain (SFHA)", d.sfha.to_numpy(), BLUE_RAMP),
               ("b", "Hidden-risk parcels (outside the SFHA)", d.hidden_risk.to_numpy(), ORANGE_RAMP)]
     for ax, (tag, title, m, ramp) in zip(axes, panels):
@@ -92,6 +103,30 @@ def fig1(src: dict) -> dict:
         cb = fig.colorbar(hb, ax=ax, orientation="horizontal", shrink=0.7, pad=0.02, aspect=30, extend="max")
         cb.set_label("Residential parcels per hexagon (≈0.9 km²)", color=INK2, fontsize=8)
         cb.outline.set_visible(False); cb.ax.tick_params(labelsize=7, length=0)
+        ax.add_patch(plt.Rectangle((ib[0], ib[1]), ib[2] - ib[0], ib[3] - ib[1], fill=False, edgecolor=INK,
+                                   linewidth=0.9, zorder=4))
+        ax.text(ib[0], ib[3] + 1200, "c", fontsize=8, color=INK, zorder=4)
+    # (c) parcel-level inset: every residential parcel's interior point, coloured by class
+    axc = fig.add_subplot(gs[1, :])
+    m_in = (x >= ib[0]) & (x <= ib[2]) & (y >= ib[1]) & (y <= ib[3])
+    cls = np.where(d.sfha.to_numpy(), 0, np.where(d.hidden_risk.to_numpy(), 1, 2))
+    for k, col, lab in [(2, OTHER, "outside SFHA, not flagged"), (1, ORANGE, "hidden-risk"), (0, BLUE, "inside SFHA")]:
+        mk = m_in & (cls == k)
+        axc.scatter(x[mk], y[mk], s=0.35, color=col, linewidths=0, rasterized=True, zorder=2 + (2 - k),
+                    label=f"{lab} ({int(mk.sum()):,})")
+    county.boundary.plot(ax=axc, color=AXIS, linewidth=0.6, zorder=1)
+    axc.set_xlim(ib[0], ib[2]); axc.set_ylim(ib[1], ib[3]); axc.set_aspect("equal")
+    axc.set_xticks([]); axc.set_yticks([]); axc.set_xlabel(""); axc.set_ylabel("")
+    for sp in axc.spines.values():
+        sp.set_edgecolor(INK); sp.set_linewidth(0.9)
+    axc.set_title(f"(c) Northeast Houston, parcel level ({INSET_LONLAT[1]:.2f}-{INSET_LONLAT[3]:.2f}°N, "
+                  f"{-INSET_LONLAT[0]:.2f}-{-INSET_LONLAT[2]:.2f}°W): {int(m_in.sum()):,} residential parcels",
+                  fontsize=9, loc="left", color=INK)
+    axc.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncols=3, frameon=False, fontsize=7.5,
+               markerscale=12, handletextpad=0.3)
+    sxc, syc = ib[0] + 800, ib[1] + 800
+    axc.plot([sxc, sxc + 2000], [syc, syc], color=INK, linewidth=1.5, solid_capstyle="butt", zorder=6)
+    axc.text(sxc + 1000, syc + 300, "2 km", ha="center", fontsize=7, color=INK, zorder=6)
     # scale bar (20 km) and north arrow on panel a
     ax = axes[0]
     sx, sy = extent[0] + 4000, extent[2] + 4000
@@ -103,7 +138,7 @@ def fig1(src: dict) -> dict:
     footnote(fig, src, "Projection EPSG:3081. Data: HCAD 2026 parcels, FEMA NFHL, OpenFEMA NFIP claims v3, "
              "FEMA NRI v1.20.", y=-0.01)
     save(fig, "fig1_map_sfha_vs_hidden")
-    return {"hex_vmax": vmax, "gridsize": gridsize}
+    return {"hex_vmax": vmax, "gridsize": gridsize, "inset_parcels": int(m_in.sum())}
 
 
 # ---------------------------------------------------------------------------- Fig 2
@@ -174,13 +209,13 @@ def fig3() -> None:
 
     box(1, 40, 23, 22, "1  Public data", ["HCAD parcels + accounts", "FEMA NFHL (S_FLD_HAZ_AR)",
                                            "OpenFEMA NFIP claims v3", "FEMA NRI v1.20 (tracts)",
-                                           "Census TIGER 2020 / 2010", "", "01_download.py:",
-                                           "checksums + dates"])
+                                           "Census TIGER 2020 / 2010", "Census ACS B25003 (tenure)",
+                                           "01_download.py: checksums"])
     box(27, 40, 23, 22, "2  Python pipeline", ["geopandas, shapely, pyogrio", "02 prepare (EPSG:3081)",
                                                 "03 classify FEMA zone", "04 tract claims + NRI",
-                                                "05 hidden-risk rule", "06 sensitivity",
-                                                "GeoParquet in data/"], accent=True)
-    box(53, 52, 22, 10, "3a  Paper outputs", ["07 figures (PNG, SVG)", "Tables 1-2, methods notes"])
+                                                "05 hidden-risk rule", "06 sensitivity grid,",
+                                                "   Harvey validation, renters"], accent=True)
+    box(53, 52, 22, 10, "3a  Paper outputs", ["07 figures (PNG, SVG)", "Tables 1-4, methods notes"])
     box(53, 40, 22, 10, "3b  Tile build", ["08 export to EPSG:4326", "tippecanoe -> PMTiles",
                                           "GitHub Actions (Linux)"], accent=True)
     box(78, 52, 21, 10, "4a  Archive", ["Zenodo release (DOI)", "code, tables, tiles"])
@@ -189,7 +224,7 @@ def fig3() -> None:
     box(27, 17, 72, 15, "5  Browser (home buyer)", [
         "Static site: MapLibre GL JS + pmtiles.js; no server or database.",
         "Parcels coloured by FEMA class and hidden-risk flag; tract layer with claims density.",
-        "Click popup: FEMA zone, tract claim history, NRI rating, plain-language meaning and limits.",
+        "Popup (click or keyboard): FEMA zone, which trigger applies, tract claims, NRI rating, limits.",
         "Open basemap (no API key); open geocoder for address search."], accent=True)
     arrow(24.4, 51, 26.6, 51)
     arrow(50.4, 57, 52.6, 57)
@@ -203,18 +238,107 @@ def fig3() -> None:
     save(fig, "fig3_architecture")
 
 
+# ---------------------------------------------------------------------------- Fig 4
+def fig4(src: dict) -> dict:
+    v = pd.read_csv(TABLES / "validation.csv")
+    prim = "A: pre-2017 claims trigger (primary)"
+    a = v[(v.variant == prim) & v.group.isin(["SFHA", "hidden risk", "neither"])].set_index("group")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.45]},
+                                   constrained_layout=True)
+    groups = [("SFHA", "Inside\nSFHA", BLUE), ("hidden risk", "Hidden-risk\n(pre-2017)", ORANGE),
+              ("neither", "Not flagged\n(outside SFHA)", OTHER)]
+    for i, (g, lab, col) in enumerate(groups):
+        r = a.loc[g]
+        ax1.bar(i, r.claims_per_1000_parcels, width=0.62, color=col, edgecolor="white", linewidth=2)
+        ax1.errorbar(i, r.claims_per_1000_parcels, yerr=[[r.claims_per_1000_parcels - r.ci95_low],
+                     [r.ci95_high - r.claims_per_1000_parcels]], color=INK, capsize=3, linewidth=0.9)
+        ax1.text(i, r.ci95_high + 6, f"{r.claims_per_1000_parcels:.0f}", ha="center", va="bottom", fontsize=8, color=INK)
+    ax1.set_xticks(range(3), [g[1] for g in groups], fontsize=7, color=INK)
+    ax1.set_ylim(0, a.ci95_high.max() * 1.15)
+    ax1.set_ylabel("Harvey claims per 1,000 residential parcels")
+    ax1.set_title("(a) Harvey NFIP claims by group", fontsize=9, loc="left", color=INK)
+    ax1.grid(axis="y", color=GRID, linewidth=0.6); ax1.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax1.spines[sp].set_visible(False)
+    ax1.tick_params(axis="x", length=0)
+
+    r = v[v.group == "ratio hidden / neither"].reset_index(drop=True)
+    yv = np.arange(len(r))[::-1]
+    for yy, row in zip(yv, r.itertuples()):
+        ref = row.variant.startswith("Reference")
+        col = INK2 if ref else ORANGE
+        ax2.plot([row.ci95_low, row.ci95_high], [yy, yy], color=col, linewidth=1.6, solid_capstyle="butt")
+        ax2.plot(row.claims_per_1000_parcels, yy, "o", color=col, markersize=5, markeredgecolor="white",
+                 markeredgewidth=0.8)
+        ax2.text(row.ci95_high + 0.12, yy, f"{row.claims_per_1000_parcels:.2f}", va="center", fontsize=7, color=INK)
+    short = {prim: "A: pre-2017 claims (primary)"}
+    labels = [short.get(t, t.replace("A, ", "A, ").replace("Reference (circular): all-years claims trigger, as on the map",
+                                                               "Reference: all-years trigger (circular)")
+                        .replace("tracts with >= 95% of parcels on pre-Harvey FIRM panels", "pre-Harvey FIRM panels only"))
+              for t in r.variant]
+    ax2.set_yticks(yv, labels, fontsize=7, color=INK)
+    ax2.axvline(1, color=AXIS, linewidth=0.9, zorder=0)
+    ax2.set_xlim(0, max(r.ci95_high) + 0.9)
+    ax2.set_xlabel("Rate ratio, hidden-risk vs not flagged (95% CI)")
+    ax2.set_title("(b) Robustness of the rate ratio", fontsize=9, loc="left", color=INK)
+    ax2.grid(axis="x", color=GRID, linewidth=0.6); ax2.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax2.spines[sp].set_visible(False)
+    ax2.tick_params(axis="y", length=0)
+    footnote(fig, src, "Outside-SFHA claims grouped by floodZoneCurrent and the claim's 2020 tract; 95% intervals: "
+             "cluster bootstrap over tracts. Source: src/06_validation_harvey.py.", y=-0.02)
+    save(fig, "fig4_harvey_validation")
+    pr = a.loc["hidden risk"].claims_per_1000_parcels / a.loc["neither"].claims_per_1000_parcels
+    return {"ratio": float(pr)}
+
+
 # ---------------------------------------------------------------------------- tables
 def tables(src: dict) -> None:
-    head = pd.read_csv(TABLES / "phase5_headline.csv")
-    t1 = head.rename(columns={"measure": "Measure", "value": "Value", "note": "Note"})
-    t1["Value"] = [f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}" for v in t1.Value]
-    t1.to_csv(TABLES / "table1_headline.csv", index=False)
-    rule = HiddenRiskRule()
-    md = ["# Table 1. Headline results", ""]
+    kf = json.loads((ROOT / "outputs" / "key_findings.json").read_text(encoding="utf-8"))
+    t1 = pd.DataFrame([{"Measure": f["label"],
+                        "Value": (f"{f['value']:.1f}%" if f["unit"] == "%" else f"{f['value']:,}"),
+                        "Share": (f"{f['pct']:.1f}% of {f['pct_of']}" if "pct" in f else ""),
+                        "How computed": f["how"]} for f in kf["findings"]])
+    t1.to_csv(TABLES / "table1_key_findings.csv", index=False)
+    md = ["# Table 1. Key findings", ""]
     if not src["official"]:
         md += ["*Provisional: development copy of the FEMA NFHL.*", ""]
-    md += [f"Hidden-risk rule: `{rule.describe()}`.", ""] + md_table(t1.fillna(""))
-    (TABLES / "table1_headline.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    md += [f"Source: `outputs/key_findings.json` (build {kf['commit']}). Hidden-risk rule: `{kf['rule']}`.", ""]
+    md += md_table(t1)
+    (TABLES / "table1_key_findings.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    g = pd.read_csv(TABLES / "sensitivity.csv")
+    t2g = pd.DataFrame({
+        "Claims threshold": g.claims_threshold_choice + np.where(g.is_main, " (main)", ""),
+        "NRI threshold": g.nri_choice, "SFHA test": g.sfha_choice, "Hidden-risk parcels": g.hidden_parcels,
+        "% of residential": g.pct_of_residential.round(1), "% of non-SFHA": g.pct_of_non_sfha.round(1),
+        "Change vs main (%)": g.pct_change_vs_main.round(1), "Agreement with main (Jaccard)": g.jaccard_with_main.round(3),
+        "Claims threshold (per 1,000)": g.claims_threshold_per1k.round(1), "Tracts: claims trigger": g.tracts_claims_trigger,
+        "Tracts: NRI trigger": g.tracts_nri_trigger})
+    t2g.to_csv(TABLES / "table2_sensitivity.csv", index=False)
+    md = ["# Table 2. Sensitivity of the hidden-risk count (12-run grid)", "",
+          "Every combination of claims threshold, NRI threshold and SFHA test; all else as in the main definition. "
+          "Source: `outputs/tables/sensitivity.csv` (src/06_sensitivity_grid.py). One-parameter variants: Table S1.", ""]
+    md += md_table(t2g)
+    (TABLES / "table2_sensitivity.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    v = pd.read_csv(TABLES / "validation.csv")
+    vv = v[v.group.isin(["SFHA", "hidden risk", "neither", "ratio hidden / neither"])]
+    piv = vv.pivot_table(index="variant", columns="group", values="claims_per_1000_parcels", sort=False)
+    ci = vv[vv.group == "ratio hidden / neither"].set_index("variant")
+    t3 = pd.DataFrame({"Variant": piv.index, "SFHA rate": piv["SFHA"].round(1).values,
+                       "Hidden-risk rate": piv["hidden risk"].round(1).values, "Neither rate": piv["neither"].round(1).values,
+                       "Rate ratio (hidden / neither)": piv["ratio hidden / neither"].round(2).values,
+                       "95% CI": [f"{ci.loc[i, 'ci95_low']:.2f}-{ci.loc[i, 'ci95_high']:.2f}" for i in piv.index]})
+    t3.to_csv(TABLES / "table3_validation.csv", index=False)
+    md = ["# Table 3. Hurricane Harvey validation", "",
+          "Harvey NFIP claims per 1,000 residential parcels. Hidden-risk flag built from claims before 2017 only "
+          "(except the reference row). Source: `outputs/tables/validation.csv` (src/06_validation_harvey.py); design "
+          "and weaknesses: `outputs/notes/validation.md`.", ""]
+    md += md_table(t3)
+    (TABLES / "table3_validation.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    for old in ("table1_headline.csv", "table1_headline.md"):
+        (TABLES / old).unlink(missing_ok=True)
 
     s = pd.read_csv(TABLES / "phase6_sensitivity.csv")
     t2 = pd.DataFrame({
@@ -223,18 +347,18 @@ def tables(src: dict) -> None:
         "Per SFHA parcel": s.hidden_per_sfha_parcel.round(2), "Change vs main (%)": s.pct_change_vs_baseline.round(1),
         "Claims threshold": s.claims_threshold.round(1), "SFHA parcels": s.sfha_parcels,
         "% claims in non-SFHA-dominated tracts": s.pct_claims_in_non_sfha_dominated_tracts.round(1)})
-    t2.to_csv(TABLES / "table2_sensitivity.csv", index=False)
-    md = ["# Table 2. Sensitivity of the hidden-risk count", ""]
+    t2.to_csv(TABLES / "tableS1_sensitivity_variants.csv", index=False)
+    md = ["# Table S1. Sensitivity of the hidden-risk count: one-parameter variants", ""]
     if not src["official"]:
         md += ["*Provisional: development copy of the FEMA NFHL.*", ""]
     md += ["Each row changes one parameter of the main rule unless its group is 'candidate'. "
            "Claims threshold = claims per 1,000 residential parcels (per 1,000 accounts for option C).", ""]
     md += md_table(t2)
-    (TABLES / "table2_sensitivity.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("wrote outputs/tables/table1_headline.* and table2_sensitivity.*")
+    (TABLES / "tableS1_sensitivity_variants.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("wrote outputs/tables/table1_key_findings.*, table2_sensitivity.*, table3_validation.*, tableS1_*")
 
 
-def captions(src: dict, f1: dict, tab: pd.DataFrame) -> None:
+def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
     rule = HiddenRiskRule()
     hex_km2 = (np.sqrt(3) / 2) * (HEX_M / 1000) ** 2  # flat-to-flat width HEX_M approx.
     prov = (" Provisional: FEMA zones from a development copy of the NFHL." if not src["official"] else "")
@@ -245,13 +369,21 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame) -> None:
          f"with at least {rule.min_parcels} residential parcels) or whose FEMA National Risk Index flood rating is "
          f"'{rule.nri_min}'. Parcels (interior points) are aggregated to hexagons 1 km across "
          f"(~{hex_km2:.2f} km²); both panels share one colour scale (capped at the 99th percentile of hexagon "
-         f"counts, {f1['hex_vmax']:.0f} parcels). Projection EPSG:3081.{prov}", "",
+         f"counts, {f1['hex_vmax']:.0f} parcels). (c) Parcel-level detail for northeast Houston (box c in a and b; "
+         f"{f1['inset_parcels']:,} residential parcels, each drawn at its interior point). Projection EPSG:3081.{prov}", "",
          f"**Figure 2.** Residential parcels by FEMA flood-zone class (interior-point method). Bars outside the "
          f"SFHA are split into hidden-risk parcels and parcels not flagged. Hidden-risk: "
          f"{int(tab.get('hidden', pd.Series(dtype=int)).sum()):,} parcels.{prov}", "",
          "**Figure 3.** Architecture of the reproducible pipeline and the open web map: public data are "
          "downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarised for the paper and "
-         "exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site.", ""]
+         "exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site.", "",
+         "**Figure 4.** Hurricane Harvey validation. The hidden-risk flag was rebuilt from NFIP claims before 2017 "
+         "only and compared with the claims tagged \"Hurricane Harvey\". (a) Harvey claims per 1,000 residential "
+         "parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by "
+         "their current flood zone and 2020 tract). (b) Rate ratio, hidden-risk vs not flagged, for the primary "
+         f"classification ({f4['ratio']:.2f}) and robustness variants; grey: the all-years trigger used on the map, "
+         "which includes Harvey (circular, for reference). Whiskers: 95% intervals from a cluster bootstrap over "
+         "tracts.", ""]
     (FIG / "captions.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -261,8 +393,9 @@ def main() -> None:
     f1 = fig1(src)
     tab = fig2(src)
     fig3()
+    f4 = fig4(src)
     tables(src)
-    captions(src, f1, tab)
+    captions(src, f1, tab, f4)
 
 
 if __name__ == "__main__":
