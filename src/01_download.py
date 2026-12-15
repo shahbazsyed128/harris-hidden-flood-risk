@@ -63,6 +63,14 @@ SOURCES: dict[str, list[dict]] = {
         {"url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_natl.txt",
          "file": "tab20_tract20_tract10_natl.txt"},
     ],
+    # Copernicus EMS Rapid Mapping activation EMSR229 (Hurricane Harvey), AOI01 Houston, delineation v2:
+    # observed flood extent from COSMO-SkyMed imagery of 2017-08-28. Used by src/06_validation_harvey.py for the
+    # parcel-level check. URL checked 2026-12-15.
+    "harvey_extent": [
+        {"url": "https://cems-mapping-website.s3.eu-west-1.amazonaws.com/static/activations/EMSR229/"
+                "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip",
+         "file": "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip"},
+    ],
     # ---- Phase 9 (optional model) predictors. URLs checked 2026-12-15.
     # USGS 3DEP 1 arc-second DEM, the four 1x1 degree tiles covering Harris County (29-31 N, 94-96 W).
     # Dated file names under historical/ are fixed snapshots (the current/ copies are replaced in place).

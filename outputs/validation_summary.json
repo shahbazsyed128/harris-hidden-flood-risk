@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "commit": "07aab9d",
+ "commit": "5b7d504",
  "harvey_claims_total": 48993,
  "harvey_claims_allocated": 48977.0,
  "harvey_claims_unassigned": 16.0,
@@ -140,5 +140,138 @@
    "pct_outside_claims_in_hidden": 46.846980495975046,
    "pct_outside_parcels_in_hidden": 15.052333329970107
   }
- ]
+ ],
+ "extent_check": {
+  "parcels_covered": 1187482,
+  "parcels_total": 1187482,
+  "flood_area_km2": 1415.4,
+  "pct_inside_improved_after_2017": 90.57799327786655,
+  "pct_all_improved_after_2017": 12.124562730214015,
+  "parcels_inside_pre2018": 1710,
+  "inside": {
+   "rate_sfha": 35.287222776298336,
+   "rate_hidden": 0.6142355224687354,
+   "rate_neither": 15.760945160709452,
+   "ratio_hidden_neither": 0.03897199794844579,
+   "ratio_ci95": [
+    0.00040052560266017295,
+    0.2613811481871645
+   ],
+   "pct_all_parcels": 1.528360008825397
+  },
+  "within 100 m": {
+   "rate_sfha": 44.21184671855561,
+   "rate_hidden": 2.690351588413061,
+   "rate_neither": 25.91600991569075,
+   "ratio_hidden_neither": 0.10381040897751,
+   "ratio_ci95": [
+    0.013015017408417283,
+    0.5144893608541339
+   ],
+   "pct_all_parcels": 2.42302620166032
+  },
+  "inside, yr_impr <= 2017": {
+   "rate_sfha": 2.7552618642033178,
+   "rate_hidden": 0.6139766947372503,
+   "rate_neither": 1.7146986111440434,
+   "ratio_hidden_neither": 0.3580668292065661,
+   "ratio_ci95": [
+    0.0039022613322674924,
+    1.6333277429552666
+   ],
+   "pct_all_parcels": 0.16387080081072922
+  },
+  "tracts_with_flooded_parcels": 33,
+  "tracts_holding_90pct": 5,
+  "top_tracts": [
+   {
+    "GEOID": "48201543005",
+    "parcels_inside": 7181,
+    "residential_parcels": 11634,
+    "pre2017_claims_per1k": 1.082028029678483,
+    "harvey_claims_per1k": 1.322797579542351,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 96.4,
+    "lon": -95.7651995049037,
+    "lat": 29.913032059053997
+   },
+   {
+    "GEOID": "48201542902",
+    "parcels_inside": 5823,
+    "residential_parcels": 17336,
+    "pre2017_claims_per1k": 1.4264920062464495,
+    "harvey_claims_per1k": 2.8897683006651578,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 94.5,
+    "lon": -95.80194504415145,
+    "lat": 29.8570641337388
+   },
+   {
+    "GEOID": "48201253102",
+    "parcels_inside": 1486,
+    "residential_parcels": 4210,
+    "pre2017_claims_per1k": 9.131209080237042,
+    "harvey_claims_per1k": 14.046873884986697,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 98.7,
+    "lon": -94.99055415395988,
+    "lat": 29.833761819408334
+   },
+   {
+    "GEOID": "48201543100",
+    "parcels_inside": 963,
+    "residential_parcels": 3437,
+    "pre2017_claims_per1k": 8.146639511201629,
+    "harvey_claims_per1k": 7.564736688972942,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 96.3,
+    "lon": -95.83414217940505,
+    "lat": 29.885574217950243
+   },
+   {
+    "GEOID": "48201543004",
+    "parcels_inside": 893,
+    "residential_parcels": 7613,
+    "pre2017_claims_per1k": 1.137597801441014,
+    "harvey_claims_per1k": 1.3817489973076642,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 83.9,
+    "lon": -95.74181729185831,
+    "lat": 29.933007248265536
+   },
+   {
+    "GEOID": "48201543006",
+    "parcels_inside": 637,
+    "residential_parcels": 5481,
+    "pre2017_claims_per1k": 5.217578877659223,
+    "harvey_claims_per1k": 11.747015954754012,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 58.1,
+    "lon": -95.7118019044788,
+    "lat": 29.905704052263488
+   },
+   {
+    "GEOID": "48201543007",
+    "parcels_inside": 218,
+    "residential_parcels": 7220,
+    "pre2017_claims_per1k": 5.98862170561851,
+    "harvey_claims_per1k": 20.187739487887086,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 33.5,
+    "lon": -95.72352583093361,
+    "lat": 29.934693069093203
+   },
+   {
+    "GEOID": "48201232305",
+    "parcels_inside": 209,
+    "residential_parcels": 3346,
+    "pre2017_claims_per1k": 33.27297419646899,
+    "harvey_claims_per1k": 35.61112408429678,
+    "triggered": false,
+    "pct_inside_improved_after_2017": 88.0,
+    "lon": -95.19631434021412,
+    "lat": 29.86288466503234
+   }
+  ]
+ }
 }

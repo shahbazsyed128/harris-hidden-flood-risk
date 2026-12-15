@@ -51,6 +51,10 @@ shows it next to the build ID (git commit).
   ratio 3.72 (95% interval 2.95-4.69); robustness variants 2.97-3.93. Writes `outputs/tables/validation.csv`,
   `outputs/notes/validation.md` and `outputs/validation_summary.json`. Make/tasks target `validation`, also part of
   `analyze`; the build workflow runs it.
+  A parcel-level, claims-independent check against the Copernicus EMS EMSR229 radar flood extent (new download
+  `harvey_extent` in `01_download.py`, DATA_SOURCES item 8) is reported as Table 3 panel B. On that layer the flag
+  does not hold up (ratio 0.04), but 90.6% of parcels inside the extent were improved after 2017, and among older
+  parcels the result is inconclusive (0.36, 0.00-1.63). The note explains why.
 - Paper figures and tables (Task 9), all 300 dpi PNG + SVG: Figure 1 gains a parcel-level inset of northeast Houston
   (panel c, box drawn on panels a and b); new Figure 4 (Harvey validation: rates with intervals, and a ratio plot for
   the variants); Table 1 is now the key findings (`table1_key_findings.*`, from `key_findings.json`, replaces

@@ -241,6 +241,7 @@ def fig3() -> None:
 # ---------------------------------------------------------------------------- Fig 4
 def fig4(src: dict) -> dict:
     v = pd.read_csv(TABLES / "validation.csv")
+    v = v[~v.variant.str.startswith("Copernicus")]  # extent check: different outcome, Table 3 panel B
     prim = "A: pre-2017 claims trigger (primary)"
     a = v[(v.variant == prim) & v.group.isin(["SFHA", "hidden risk", "neither"])].set_index("group")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.45]},
@@ -323,19 +324,30 @@ def tables(src: dict) -> None:
     (TABLES / "table2_sensitivity.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
     v = pd.read_csv(TABLES / "validation.csv")
-    vv = v[v.group.isin(["SFHA", "hidden risk", "neither", "ratio hidden / neither"])]
-    piv = vv.pivot_table(index="variant", columns="group", values="claims_per_1000_parcels", sort=False)
-    ci = vv[vv.group == "ratio hidden / neither"].set_index("variant")
-    t3 = pd.DataFrame({"Variant": piv.index, "SFHA rate": piv["SFHA"].round(1).values,
-                       "Hidden-risk rate": piv["hidden risk"].round(1).values, "Neither rate": piv["neither"].round(1).values,
-                       "Rate ratio (hidden / neither)": piv["ratio hidden / neither"].round(2).values,
-                       "95% CI": [f"{ci.loc[i, 'ci95_low']:.2f}-{ci.loc[i, 'ci95_high']:.2f}" for i in piv.index]})
-    t3.to_csv(TABLES / "table3_validation.csv", index=False)
+
+    def t3_panel(vv: pd.DataFrame, col: str, panel: str) -> pd.DataFrame:
+        vv = vv[vv.group.isin(["SFHA", "hidden risk", "neither", "ratio hidden / neither"])]
+        piv = vv.pivot_table(index="variant", columns="group", values=col, sort=False)
+        ci = vv[vv.group == "ratio hidden / neither"].set_index("variant")
+        return pd.DataFrame({"Panel": panel, "Variant": piv.index, "SFHA rate": piv["SFHA"].round(1).values,
+                             "Hidden-risk rate": piv["hidden risk"].round(1).values,
+                             "Neither rate": piv["neither"].round(1).values,
+                             "Rate ratio (hidden / neither)": piv["ratio hidden / neither"].round(2).values,
+                             "95% CI": [f"{ci.loc[i, 'ci95_low']:.2f}-{ci.loc[i, 'ci95_high']:.2f}" for i in piv.index]})
+    ext = v.variant.str.startswith("Copernicus")
+    ta = t3_panel(v[~ext & v.variant.str.match(r"^(A|B|Reference)")], "claims_per_1000_parcels", "A")
+    tb = t3_panel(v[ext], "flooded_per_1000_parcels", "B")
+    pd.concat([ta, tb]).to_csv(TABLES / "table3_validation.csv", index=False)
     md = ["# Table 3. Hurricane Harvey validation", "",
-          "Harvey NFIP claims per 1,000 residential parcels. Hidden-risk flag built from claims before 2017 only "
-          "(except the reference row). Source: `outputs/tables/validation.csv` (src/06_validation_harvey.py); design "
-          "and weaknesses: `outputs/notes/validation.md`.", ""]
-    md += md_table(t3)
+          "Hidden-risk flag built from claims before 2017 only (except the reference row). Source: "
+          "`outputs/tables/validation.csv` (src/06_validation_harvey.py); design and weaknesses: "
+          "`outputs/notes/validation.md`.", "",
+          "**Panel A.** Harvey NFIP claims per 1,000 residential parcels.", ""]
+    md += md_table(ta.drop(columns="Panel"))
+    md += ["**Panel B.** Residential parcels inside the Copernicus EMSR229 radar flood extent (2017-08-28) per 1,000 "
+           "parcels; no claims used. 100 m radar misses most urban flooding, and most parcels inside the extent were "
+           "improved after 2017 (see the note).", ""]
+    md += md_table(tb.drop(columns="Panel"))
     (TABLES / "table3_validation.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     for old in ("table1_headline.csv", "table1_headline.md"):
         (TABLES / old).unlink(missing_ok=True)

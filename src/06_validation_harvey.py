@@ -29,6 +29,11 @@ P66.7 and P90; only tracts where >= 95% of residential parcels lie on FIRM panel
 Harvey claims per 1,000 residential parcels in triggered vs other tracts, among tracts where most parcels are
 outside the SFHA).
 
+Parcel-level check (independent of claims): share of residential parcels inside the observed flood extent of
+Copernicus EMS activation EMSR229 (AOI01 Houston, delineation v2, COSMO-SkyMed imagery of 2017-08-28), by group
+(SFHA / pre-2017 hidden risk / neither, parcel classes by interior point), and within 100 m of it. Cluster bootstrap
+over tracts as above.
+
 Outputs
   outputs/tables/validation.csv          one row per (variant, group)
   outputs/notes/validation.md            design, results, weaknesses
@@ -44,6 +49,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pyogrio
+import shapely
 
 from common import INTERIM, NOTES, NRI_ORDER, PROCESSED, ROOT, TABLES, git_commit, md_table
 
@@ -55,6 +61,9 @@ Q_MAIN = 0.75
 NRI_MIN = "Very High"
 PRE_PANEL_MIN = 0.95
 N_BOOT, SEED = 2000, 20170825
+EMS_ZIP = ROOT / "data" / "raw" / "harvey_extent" / "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip"
+EMS_PREFIX = "VECTOR/EMSR229_01HOUSTON_01DELINEATION_v2_440000_"
+EXTENT_BUFFER_M = 100     # the delineation was extracted from 100 m imagery
 RESIDENTIAL_OCCUPANCY = [1, 2, 3, 11, 12, 13, 14, 15, 16]  # as in src/04_join_risk.py
 t0 = time.time()
 
@@ -127,6 +136,73 @@ def evaluate(label: str, tr: pd.DataFrame, trig: pd.Series, cl: pd.DataFrame, zo
     rows.append({"variant": label, "group": "ratio hidden / neither", "claims_per_1000_parcels": s["ratio_hidden_neither"],
                  "ci95_low": s["ratio_ci95"][0], "ci95_high": s["ratio_ci95"][1]})
     return rows, s
+
+
+def extent_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rng, tr: pd.DataFrame,
+                 hv_per1k: pd.Series) -> tuple[list[dict], dict]:
+    """Share of residential parcels inside the Copernicus EMSR229 flood extent, by group, with a tract bootstrap."""
+    src = f"/vsizip/{EMS_ZIP.as_posix()}/{EMS_PREFIX}"
+    flood = pyogrio.read_dataframe(src + "crisis_information_poly.shp")
+    gen = pyogrio.read_dataframe(src + "general_information_poly.shp").to_crs(points.crs)
+    assert set(flood.interpret) == {"Flooded Area"}, flood.interpret.unique()
+    flood = flood.to_crs(points.crs)
+    x, y = points.geometry.x.to_numpy(), points.geometry.y.to_numpy()
+    void = gen[gen.reliabilit == "Missing data"].union_all()
+    covered = ~shapely.contains_xy(void, x, y)
+    fl = flood.union_all()
+    inside = {"inside": shapely.contains_xy(fl, x, y),
+              f"within {EXTENT_BUFFER_M} m": shapely.contains_xy(fl.buffer(EXTENT_BUFFER_M), x, y)}
+    # HCAD yr_impr (year improved) of the parcel's own account: homes built after Harvey cannot have flooded in it
+    yr = pd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "yr_impr"])
+    assert (yr.LOWPARCELID.values == pr.LOWPARCELID.values).all(), "parcel order mismatch (yr_impr)"
+    old = (yr.yr_impr.fillna(9999) <= BASE_YEAR).to_numpy()
+    t = trig.reindex(pr.GEOID.values).fillna(False).to_numpy()
+    sfha = (pr.class_point == "SFHA_100YR").to_numpy()
+    group = np.where(sfha, "SFHA", np.where(t, "hidden risk", "neither"))
+    df = pd.DataFrame({"GEOID": pr.GEOID.values, "group": group})[covered]
+    rows, summ = [], {"parcels_covered": int(covered.sum()), "parcels_total": int(len(points)),
+                      "flood_area_km2": round(float(flood.area.sum()) / 1e6, 1)}
+    summ["pct_inside_improved_after_2017"] = float(100 * (~old[inside["inside"]]).mean())
+    summ["pct_all_improved_after_2017"] = float(100 * (~old).mean())
+    summ["parcels_inside_pre2018"] = int((inside["inside"] & old & covered).sum())
+    runs = list(inside.items()) + [(f"inside, yr_impr <= {BASE_YEAR}", inside["inside"])]
+    for name, m in runs:
+        keep = covered & old if "yr_impr" in name else covered
+        d = pd.DataFrame({"GEOID": pr.GEOID.values, "group": group})[keep].assign(f=m[keep].astype(float), n=1.0)
+        num = d.pivot_table(index="GEOID", columns="group", values="f", aggfunc="sum").fillna(0.0)
+        den = d.pivot_table(index="GEOID", columns="group", values="n", aggfunc="sum").fillna(0.0)
+        ci = boot_ci({g: num[g].to_numpy() for g in num}, {g: den[g].to_numpy() for g in num}, rng)
+        rate = {g: 1000 * num[g].sum() / den[g].sum() for g in num}
+        label = f"Copernicus EMSR229 extent, parcel {name} (no claims used)"
+        for g in ["SFHA", "hidden risk", "neither"]:
+            rows.append({"variant": label, "group": g, "residential_parcels": float(den[g].sum()),
+                         "parcels_flooded": float(num[g].sum()), "flooded_per_1000_parcels": rate[g],
+                         "ci95_low": ci[g][0], "ci95_high": ci[g][1]})
+        ratio = rate["hidden risk"] / rate["neither"]
+        rows.append({"variant": label, "group": "ratio hidden / neither", "flooded_per_1000_parcels": ratio,
+                     "ci95_low": ci["ratio_hidden_neither"][0], "ci95_high": ci["ratio_hidden_neither"][1]})
+        summ[name] = {"rate_sfha": rate["SFHA"], "rate_hidden": rate["hidden risk"], "rate_neither": rate["neither"],
+                      "ratio_hidden_neither": ratio, "ratio_ci95": [float(v) for v in ci["ratio_hidden_neither"]],
+                      "pct_all_parcels": float(100 * m[keep].mean())}
+        say(f"{label}: hidden {rate['hidden risk']:.1f} vs neither {rate['neither']:.1f} per 1,000 (ratio {ratio:.2f}, "
+            f"95% CI {ci['ratio_hidden_neither'][0]:.2f}-{ci['ratio_hidden_neither'][1]:.2f}); SFHA {rate['SFHA']:.1f}")
+    # where the flooded parcels are: concentration by tract
+    by_t = pd.Series(inside["inside"][covered], index=df.GEOID.values).groupby(level=0).sum().sort_values(ascending=False)
+    by_t = by_t[by_t > 0]
+    k90 = int((by_t.cumsum() / by_t.sum() < 0.9).sum() + 1)
+    top = by_t.head(8).rename("parcels_inside").to_frame()
+    top["residential_parcels"] = tr.res_parcels.reindex(top.index)
+    top["pre2017_claims_per1k"] = tr.pre_per1k.reindex(top.index)
+    top["harvey_claims_per1k"] = hv_per1k.reindex(top.index)
+    top["triggered"] = trig.reindex(top.index).fillna(False)
+    top["pct_inside_improved_after_2017"] = (pd.Series(~old[inside["inside"]], index=pr.GEOID.values[inside["inside"]])
+                                             .groupby(level=0).mean().reindex(top.index) * 100).round(1)
+    ll = gpd.GeoSeries(points.geometry[inside["inside"]].to_numpy(), crs=points.crs).to_crs(4326)
+    cen = pd.DataFrame({"GEOID": pr.GEOID.values[inside["inside"]], "lon": ll.x, "lat": ll.y}).groupby("GEOID").mean()
+    top = top.join(cen)
+    summ.update({"tracts_with_flooded_parcels": int(len(by_t)), "tracts_holding_90pct": k90,
+                 "top_tracts": top.reset_index(names="GEOID").to_dict(orient="records")})
+    return rows, summ
 
 
 def main() -> None:
@@ -212,10 +288,15 @@ def main() -> None:
                "claims_per_1000_parcels": tl[0]["claims_per_1000_parcels"] / tl[1]["claims_per_1000_parcels"]})
     rows += tl
 
+    say("parcel-level check against the Copernicus EMSR229 flood extent")
+    ext_rows, ext = extent_check(points, pr, trig_pre, rng, tr,
+                                 1000 * hv_t / tr.res_parcels.replace(0, np.nan))
+    rows += ext_rows
+
     top_pre = (claims[claims.yearOfLoss < BASE_YEAR].floodEvent.fillna("(no event name)").value_counts().head(3))
     top_pre_txt = "; ".join(f"{k} ({v:,} claims)" for k, v in top_pre.items())
     out = pd.DataFrame(rows)
-    out.to_csv(TABLES / "validation.csv", index=False, float_format="%.3f")
+    out.to_csv(TABLES / "validation.csv", index=False, float_format="%.4f")
     prim = summ[0]
     unassigned = n_harvey_all - hv.w.sum()
     summary = {
@@ -228,6 +309,7 @@ def main() -> None:
         "trigger_jaccard_pre_vs_allyears": round(agree[0] / agree[1], 3),
         "pct_parcels_on_pre_harvey_panels": round(pct_parcels_pre_panel, 1),
         "variants": summ,
+        "extent_check": ext,
     }
     (ROOT / "outputs" / "validation_summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n",
                                                               encoding="utf-8")
@@ -272,6 +354,42 @@ def main() -> None:
          "## Tract-level check (no claim flood zone used)", ""] + md_table(pd.DataFrame(tl)[
              ["group", "tracts", "harvey_claims", "residential_parcels", "claims_per_1000_parcels"]]
              .assign(tracts=lambda d: d.tracts.map(lambda v: "" if pd.isna(v) else f"{int(v):,}"))) + [
+         "## Parcel-level check: observed flood extent (no claims used)", "",
+         "Source: Copernicus Emergency Management Service, Rapid Mapping activation EMSR229 (Hurricane Harvey), "
+         "AOI01 Houston, delineation map v2: flooded areas extracted from COSMO-SkyMed radar imagery of 2017-08-28 "
+         f"(source resolution 100 m, extraction scale 1:50,000; {ext['flood_area_km2']:,.1f} km2 of flooded area). "
+         f"{ext['parcels_covered']:,} of {ext['parcels_total']:,} residential parcels lie in the mapped area outside "
+         "'missing data' areas. Groups use today's parcel class (interior point) and the pre-2017 claims trigger; "
+         "the outcome is whether the parcel's interior point lies inside a flooded polygon, or within "
+         f"{EXTENT_BUFFER_M} m of one.", ""] + md_table(
+             out[out.variant.str.startswith("Copernicus")][["variant", "group", "residential_parcels", "parcels_flooded",
+                                                           "flooded_per_1000_parcels", "ci95_low", "ci95_high"]]) + [
+         f"Inside the extent, hidden-risk parcels were inside the mapped flood at "
+         f"{ext['inside']['ratio_hidden_neither']:.2f} times the rate of other parcels outside the SFHA "
+         f"(95% CI {ext['inside']['ratio_ci95'][0]:.2f}-{ext['inside']['ratio_ci95'][1]:.2f}); within "
+         f"{EXTENT_BUFFER_M} m, {ext[f'within {EXTENT_BUFFER_M} m']['ratio_hidden_neither']:.2f} "
+         f"({ext[f'within {EXTENT_BUFFER_M} m']['ratio_ci95'][0]:.2f}-"
+         f"{ext[f'within {EXTENT_BUFFER_M} m']['ratio_ci95'][1]:.2f}); among parcels whose HCAD `yr_impr` (year "
+         f"improved) is {BASE_YEAR} or earlier, {ext[f'inside, yr_impr <= {BASE_YEAR}']['ratio_hidden_neither']:.2f} "
+         f"({ext[f'inside, yr_impr <= {BASE_YEAR}']['ratio_ci95'][0]:.2f}-"
+         f"{ext[f'inside, yr_impr <= {BASE_YEAR}']['ratio_ci95'][1]:.2f}). "
+         f"{ext['pct_inside_improved_after_2017']:.1f}% of the parcels inside the extent have `yr_impr` after "
+         f"{BASE_YEAR} (county-wide: {ext['pct_all_improved_after_2017']:.1f}%), i.e. much of the mapped flooding fell "
+         f"on land that was built on after Harvey. Only {ext['inside']['pct_all_parcels']:.1f}% "
+         "of all residential parcels fall inside the extent: radar at 100 m detects open water and largely misses "
+         "flooding between buildings and under trees, so most flooded homes are not in this layer. Read it as a "
+         "conservative, claims-independent check, not as a count of flooded homes.", "",
+         f"The flooded parcels are concentrated: {ext['tracts_with_flooded_parcels']} tracts contain any, and "
+         f"{ext['tracts_holding_90pct']} hold 90% of them. The tracts with most parcels inside the extent "
+         f"(the pre-2017 trigger threshold is {thr_pre:.1f} claims per 1,000 parcels):", ""] + md_table(
+             pd.DataFrame(ext["top_tracts"]).round({"lon": 3, "lat": 3})) + [
+         "So the radar layer mostly captures flooding in a few areas of far west Harris County (around 95.7-95.8 W, "
+         "29.85-29.94 N) that had little pre-2017 claims history and, in 2017, few homes: Harvey claim rates there are "
+         "low and most parcels were improved later. Restricted to parcels improved in 2017 or earlier, only "
+         f"{ext['parcels_inside_pre2018']:,} parcels are inside the extent and the hidden-risk vs other comparison is "
+         "inconclusive (interval above). This layer therefore cannot confirm or refute the flag for existing homes. "
+         "What it does show is that land which flooded in Harvey, with no earlier claims record and so not flagged, "
+         "has since been built on: a limit of any claims-history trigger.", "",
          "## Overlap between the pre-2017 and the all-years trigger", "",
          f"Tracts meeting the pre-2017 trigger: {int(trig_pre.sum())}; all-years trigger (map): {int(trig_all.sum())}; "
          f"Jaccard agreement {agree[0] / agree[1]:.3f}. The reference row in the table above uses the all-years trigger, "
@@ -295,8 +413,11 @@ def main() -> None:
          "this is not a test on new territory.",
          "- **Zone field.** `floodZoneCurrent` is missing or undetermined for some claims (group 'zone unknown'); "
          "the `ratedFloodZone` variant shows the effect of using the map the policy was rated on instead.",
-         "- **No independent flood extent yet.** A remote-sensing or modelled Harvey flood extent would allow a "
-         "parcel-level test; see the note at the end of this file.", ""]
+         "- **Flood extent.** The only claims-independent outcome used is the Copernicus EMSR229 radar delineation, "
+         "which under-detects urban and canopy flooding (see above). Other public Harvey extents were reviewed and "
+         "not used: the USGS inundation layers (doi:10.5066/F7VH5N3N) cover only the San Jacinto basin in north "
+         "Harris; the FEMA 3 m depth grid is about 39 GB and is no longer on FEMA's own host; the PRIMo hindcast "
+         "(doi:10.7280/D1NX1W) was calibrated against NFIP claims, which would make the check circular.", ""]
     (NOTES / "validation.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     say("wrote validation.csv, validation.md, validation_summary.json")
 

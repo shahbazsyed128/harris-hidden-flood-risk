@@ -130,7 +130,14 @@ Claims are grouped by `floodZoneCurrent` (A/V zones: inside the SFHA; B/C/X: out
 Intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825). Main result: 55.8 Harvey claims
 per 1,000 parcels in the pre-Harvey hidden-risk group vs 15.0 outside the SFHA without the flag, a ratio of 3.72
 (95% interval 2.95-4.69); 260.4 inside the SFHA. Robustness variants (rated zone, residential claims only, P66.7 and
-P90 thresholds, NRI added, tracts mapped on pre-Harvey panels) give ratios of 2.97-3.93. Design, all variants and
+P90 thresholds, NRI added, tracts mapped on pre-Harvey panels) give ratios of 2.97-3.93.
+
+A second, claims-independent check uses the observed flood extent of Copernicus EMS activation EMSR229 (radar
+imagery of 28 August 2017). It does not support the flag: hidden-risk parcels were less often inside the mapped
+flood than other parcels outside the SFHA. But the layer is a weak test of it. At 100 m, radar misses most flooding
+between buildings; only 1.5% of residential parcels fall inside the extent; and 90.6% of those have an HCAD year
+improved (`yr_impr`) after 2017, mostly in far west Harris County. That land had little claims history and was
+mostly built on after Harvey. Among parcels improved by 2017 the comparison is inconclusive. Design, all variants and
 weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
 [Table 3](outputs/tables/table3_validation.md) show them.
 
