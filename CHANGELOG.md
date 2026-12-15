@@ -6,6 +6,9 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
+Nothing yet.
+
+## [1.0.1] - 2026-12-15
 ### Changed
 - Hidden-risk colour darkened from #f47230 to #c94a10 (map, legend, favicon, Figures 1, 2 and 4), and the parcel
   fill opacity fixed at 0.85. The blue and orange parcels now have at least 3:1 contrast against the basemap as
