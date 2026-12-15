@@ -3,8 +3,11 @@ import * as maplibregl from "./vendor/maplibre-gl-6.22.0/maplibre-gl.mjs";
 
 const CFG = window.FLOOD_CONFIG;
 const COLORS = { sfha: "#257de0", hidden: "#f47230", other: "#d6d6d6" };
-// one-hue sequential ramp (violet) for tract claims density, light -> dark
-const TRACT_RAMP = ["#efeafd", "#cfc4f6", "#a897ee", "#7d65e3", "#4b33a8"];
+// one-hue sequential ramp (violet, OKLCH hue 288) for tract claims density, light -> dark.
+// Lightness steps 0.86/0.74/0.62/0.50/0.38: at the zoom-9 opacity (0.8) on the light basemap every adjacent
+// pair differs by OKLab dE >= 9 (old ramp: 6.6), and the lowest class is visible against the basemap.
+const TRACT_RAMP = ["#cecbf7", "#a89fec", "#8472df", "#634bbc", "#432c8b"];
+const TRACT_LINE = "#432c8b";
 // one-hue ramp (aqua) for renter share in hidden-risk tracts; breaks 20/40/60/80%
 const RENTER_RAMP = ["#5ec9ab", "#2fb091", "#009679", "#007a62", "#00574a"];
 const RENTER_BREAKS = [0.2, 0.4, 0.6, 0.8];
@@ -132,13 +135,18 @@ map.on("load", async () => {
     paint: {
       "fill-color": ["step", ["to-number", ["get", "d"], 0], TRACT_RAMP[0], breaks[0], TRACT_RAMP[1],
         breaks[1], TRACT_RAMP[2], breaks[2], TRACT_RAMP[3], breaks[3], TRACT_RAMP[4]],
-      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 11, 0.45, 12.5, 0.12],
+      // strong at county scale, fading where parcels take over (parcels from zoom 12)
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.8, 11, 0.7, 12.5, 0.4, 14, 0.2],
     },
+    layout: { visibility: "none" }, // off by default (legend checkbox "Tract claims")
   }, firstSymbol);
   map.addLayer({
+    // thin dark outlines so neighbouring tracts in the same class stay distinguishable
     id: "tracts-line", type: "line", source: "flood", "source-layer": "tracts",
-    paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2], "line-opacity": 0.9 },
+    paint: { "line-color": TRACT_LINE, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.3, 13, 1], "line-opacity": 0.55 },
+    layout: { visibility: "none" },
   }, firstSymbol);
+  if ($("#lyr-tracts").checked) setTracts(true);
   map.addLayer({
     id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 12,
     paint: {
@@ -186,7 +194,8 @@ map.on("load", async () => {
 // ---------------------------------------------------------------- layer toggles + legend
 function setVis(ids, on) { ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none")); }
 $("#lyr-parcels").addEventListener("change", (e) => setVis(["parcels-fill", "parcels-line"], e.target.checked));
-$("#lyr-tracts").addEventListener("change", (e) => setVis(["tracts-fill", "tracts-line"], e.target.checked));
+function setTracts(on) { setVis(["tracts-fill", "tracts-line"], on); $("#tract-legend").hidden = !on; }
+$("#lyr-tracts").addEventListener("change", (e) => setTracts(e.target.checked));
 function setRenters(on) { setVis(["renters-fill", "renters-hatch", "renters-line"], on); $("#renter-legend").hidden = !on; }
 $("#lyr-renters").addEventListener("change", (e) => setRenters(e.target.checked));
 $("#legend-toggle").addEventListener("click", (e) => {
@@ -256,7 +265,7 @@ function explanation(p, t) {
 
 function popupHtml(p, t) {
   const color = p.c === 0 ? COLORS.sfha : p.h === 1 ? COLORS.hidden : COLORS.other;
-  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Hidden flood risk" : "Outside the floodplain";
+  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Elevated tract-level flood history (outside FEMA 100-year floodplain)" : "Outside the floodplain";
   const tractRows = t ? `
       <dt>Flood claims in tract</dt><dd>${fmt(t.claims)} since 1978 · ${fmt(t.claims_2000)} since 2000</dd>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>

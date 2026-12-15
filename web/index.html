@@ -48,15 +48,18 @@
   <section id="legend" class="legend" aria-label="Legend">
     <button id="legend-toggle" class="legend-head" aria-expanded="true">Legend</button>
     <div id="legend-body">
-      <p class="lg-title">Parcels (zoom in; grey ones from street level)</p>
+      <p class="lg-title">Parcels (zoom in)</p>
       <ul class="keys">
         <li><span class="sw" style="--c:var(--sfha)"></span>Inside FEMA 100-year floodplain</li>
-        <li><span class="sw" style="--c:var(--hidden)"></span>Hidden risk: outside it, but high-risk tract</li>
+        <li><span class="sw" style="--c:var(--hidden)"></span>Elevated tract-level flood history (outside FEMA 100-year floodplain)</li>
         <li><span class="sw" style="--c:var(--other)"></span>Outside, no tract-level signal</li>
       </ul>
-      <p class="lg-title">Tracts: flood claims per 1,000 homes</p>
-      <div id="tract-ramp" class="ramp"></div>
-      <div id="tract-ramp-labels" class="ramp-labels"></div>
+      <p class="lg-note">Grey parcels appear when you zoom in further.</p>
+      <div id="tract-legend" hidden>
+        <p class="lg-title">Tracts: flood claims per 1,000 homes</p>
+        <div id="tract-ramp" class="ramp"></div>
+        <div id="tract-ramp-labels" class="ramp-labels"></div>
+      </div>
       <div id="renter-legend" hidden>
         <p class="lg-title">Renters in hidden-risk tracts: renter share of households</p>
         <div id="renter-ramp" class="ramp"></div>
@@ -69,7 +72,7 @@
       <fieldset class="layers">
         <legend class="visually-hidden">Layers</legend>
         <label><input type="checkbox" id="lyr-parcels" checked> Parcels</label>
-        <label><input type="checkbox" id="lyr-tracts" checked> Tract claims</label>
+        <label><input type="checkbox" id="lyr-tracts"> Tract claims</label>
         <label><input type="checkbox" id="lyr-renters"> Renters in hidden-risk tracts</label>
       </fieldset>
     </div>
@@ -87,7 +90,8 @@
       significant flood history. A parcel is <em>hidden risk</em> when it is outside the SFHA and its tract either
       has NFIP flood-insurance claims per 1,000 homes in the county's top quarter (among tracts with at least
       <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>)
-      or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating.</p>
+      or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating. On the map these parcels
+      are orange, labelled "Elevated tract-level flood history (outside FEMA 100-year floodplain)".</p>
     <p><strong>Limitations.</strong></p>
     <ul>
       <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighbourhood, not the

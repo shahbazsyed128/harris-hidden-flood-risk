@@ -35,12 +35,19 @@ shows it next to the build ID (git commit).
   then search), and below 421 px the button reads "About" (accessible name still "About the data").
 
 ### Changed
+- Legend and layers (Task 5): the parcel note now reads "Grey parcels appear when you zoom in further." (grey
+  parcels are in the tiles from zoom 14). The *Tract claims* layer is off by default and its colour scale shows
+  only while it is on; parcels stay on. The orange class on the map (legend and popup heading) is now labelled
+  "Elevated tract-level flood history (outside FEMA 100-year floodplain)"; the method text keeps "hidden risk", and
+  the About dialog links the two.
+- Tract choropleth: new violet ramp with even lightness steps (OKLCH L 0.86 to 0.38). At county zoom on the light
+  basemap, adjacent classes now differ by OKLab dE >= 9.3 (was 6.6) and the lowest class is visible (contrast 1.29:1
+  vs 1.03:1). Opacity runs 0.8 at zoom 9 to 0.2 at zoom 14, plus thin dark tract outlines (shown only with the layer).
 - The map now sits inside a positioned `.stage` wrapper, so panels can overlay it without being placed in
   MapLibre's container. `git_commit()` moved into `src/common.py`.
 
 ### Still planned
-Before the v1.0.0 release and Zenodo archive: legend and layer
-defaults, popup checks, extended sensitivity analysis, Hurricane Harvey validation, paper figures and tables,
+Before the v1.0.0 release and Zenodo archive: popup checks, extended sensitivity analysis, Hurricane Harvey validation, paper figures and tables,
 performance and accessibility notes, and updated methods and limitations.
 
 ## [1.0.0] - not yet tagged
