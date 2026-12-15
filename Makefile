@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download inspect prepare classify join analyze sensitivity figures webdata tiles web serve ml clean
+.PHONY: all setup download acs inspect prepare classify join analyze sensitivity renters figures webdata tiles web serve ml clean
 
 all: download prepare analyze figures
 
@@ -11,7 +11,11 @@ setup:
 
 download:
 	$(PYTHON) src/01_download.py --nfhl-fallback $(NFHL_FALLBACK)
+	$(PYTHON) src/01_download_acs.py
 	$(PYTHON) src/01_inspect_raw.py
+
+acs:
+	$(PYTHON) src/01_download_acs.py
 
 inspect:
 	$(PYTHON) src/01_inspect_raw.py
@@ -28,12 +32,17 @@ join:
 analyze: classify join
 	$(PYTHON) src/05_analysis.py
 	$(PYTHON) src/06_sensitivity.py
+	$(PYTHON) src/06_renter_exposure.py
 
 sensitivity:
 	$(PYTHON) src/06_sensitivity.py
 
+renters:
+	$(PYTHON) src/06_renter_exposure.py
+
 figures:
 	$(PYTHON) src/07_figures.py
+	$(PYTHON) src/07_figures_renters.py
 
 webdata:
 	$(PYTHON) src/08_export.py

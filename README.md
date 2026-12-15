@@ -91,6 +91,36 @@ computation, and the file records the rule, version and build ID. `src/08_export
 `web/data/key_findings.json`, and the map's *Key findings* panel renders it. No numbers are typed into the page,
 so the panel always matches the build. If the file is missing, the panel stays hidden.
 
+### Renter exposure (extension)
+Who lives in hidden-risk tracts: renter vs owner households, from ACS 2020-2024 5-year table B25003 (Tenure).
+The hidden-risk definition and every earlier output are unchanged.
+
+- `python tasks.py acs` (`src/01_download_acs.py`) pulls B25003 for the 1,115 Harris County 2020 tracts into
+  `data/raw/acs_b25003.csv`, using the Census Data API when `CENSUS_API_KEY` is set and otherwise the Census Bureau's
+  table-based summary file (same estimates). See DATA_SOURCES.md, item 6.
+- `python tasks.py renters` (`src/06_renter_exposure.py`) computes, per tract, the renter share of households with its
+  90% margin of error (Census proportion formula) and flags estimates with a coefficient of variation over 30% as low
+  reliability. A **hidden-risk tract** is a 2020 tract containing at least one hidden-risk residential parcel; a
+  stricter "majority" version (>= 50% of residential parcels hidden risk) is reported alongside. For the main
+  definition and all 21 sensitivity variants it writes the renter and owner households in hidden-risk tracts, the
+  share of all county renters and owners living there, and their ratio:
+  [`data/derived/renter_exposure.json`](data/derived/renter_exposure.json),
+  [`data/derived/renter_tracts.csv`](data/derived/renter_tracts.csv),
+  [Table 3](outputs/tables/table3_renter_exposure.md) and the note
+  [`outputs/notes/renter_exposure.md`](outputs/notes/renter_exposure.md).
+- `src/07_figures_renters.py` draws Figure 4 (`outputs/figures/fig4_renter_share_hidden.*`).
+- Result (main definition): 26.4% (±0.4) of the county's
+  renter households live in the 283 hidden-risk tracts, vs 27.5%
+  (±0.3) of owner households (ratio 0.96). Renters are therefore **not**
+  over-represented under the main definition; across the variants the ratio runs from
+  0.62 to 1.20.
+- The results are tract-level (ecological): they show where renter households live, not the flood risk of any
+  individual renter or home.
+- Web map: the layer *Renters in hidden-risk tracts* (off by default) colours hidden-risk tracts by renter share and
+  hatches low-reliability estimates. Popups show renter households (± MOE) and renter share, and the *Key findings*
+  panel adds the renter headline from `web/data/renter_exposure.json`. The layer reads `tracts.json` and matches
+  tracts by GEOID, so the vector tiles are unchanged.
+
 ### Layout check
 With the preview server running, `node src/08_check_layout.mjs http://localhost:8765/` checks Chromium, Firefox and
 WebKit. It sweeps widths from 320 to 2560 px with header text at 100%, 130% and 150%, using a wide font to stand
@@ -129,8 +159,12 @@ release. Attach `flood.pmtiles` (from the workflow's `build-outputs` artifact) t
 ## Repository layout
 ```
 data/raw/ interim/ processed/   data (git-ignored); data/download_manifest.csv is tracked
+data/derived/                   small derived results that are tracked (renter extension)
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
+src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
+src/06_renter_exposure.py       renter extension: renter vs owner households in hidden-risk tracts
+src/07_figures_renters.py       renter extension: Figure 4
 src/02_prepare.py ... 09_*.py   Phases 2-9
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)

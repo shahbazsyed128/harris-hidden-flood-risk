@@ -14,6 +14,17 @@ shows it next to the build ID (git commit).
   "How these numbers are computed" and a link to the method. It is open by default on screens at least
   1024×700 px and closed on smaller screens.
 - The CI run summary and the `build-outputs` artifact include `key_findings.json`.
+
+- Renter exposure extension: `src/01_download_acs.py` (ACS 2020-2024 5-year B25003 tenure, 2020 tracts; Census
+  Data API with `CENSUS_API_KEY`, otherwise the Census Bureau's table-based summary file), `src/06_renter_exposure.py`
+  (renter share with MOE and CV > 30% flag; renter and owner households in hidden-risk tracts for the main definition
+  and all sensitivity variants; `data/derived/renter_exposure.json`, `data/derived/renter_tracts.csv`, Table 3) and
+  `src/07_figures_renters.py` (Figure 4). Make/tasks targets `acs` and `renters`; the build workflow runs both.
+  Main result: 26.4% of renter vs 27.5% of owner households
+  live in hidden-risk tracts.
+- Web map: layer *Renters in hidden-risk tracts* (off by default, low-reliability tracts hatched), renter rows in the
+  popups, a renter headline in *Key findings*, ACS source and a "Why renters" paragraph in *About the data*.
+  `meta.json` records the ACS vintage, table and retrieval date. The tiles are unchanged.
 - `src/08_check_layout.mjs` and its report `outputs/notes/layout_check.md`: header layout check in three engines.
 
 ### Fixed

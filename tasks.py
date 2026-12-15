@@ -1,7 +1,7 @@
 """Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
 
     python tasks.py download [--nfhl-fallback esri]
-    python tasks.py prepare | classify | join | analyze | sensitivity | figures | webdata | tiles | serve | ml | all
+    python tasks.py acs | prepare | classify | join | analyze | sensitivity | renters | figures | webdata | tiles | serve | ml | all
 """
 from __future__ import annotations
 
@@ -13,14 +13,16 @@ ROOT = Path(__file__).resolve().parent
 PY = sys.executable
 
 TASKS: dict[str, list[list[str]]] = {
-    "download": [[PY, "src/01_download.py"], [PY, "src/01_inspect_raw.py"]],
+    "download": [[PY, "src/01_download.py"], [PY, "src/01_download_acs.py"], [PY, "src/01_inspect_raw.py"]],
+    "acs": [[PY, "src/01_download_acs.py"]],
     "inspect": [[PY, "src/01_inspect_raw.py"]],
     "prepare": [[PY, "src/02_prepare.py"]],
     "classify": [[PY, "src/03_classify.py"]],
     "join": [[PY, "src/04_join_risk.py"]],
-    "analyze": [[PY, "src/05_analysis.py"], [PY, "src/06_sensitivity.py"]],
+    "analyze": [[PY, "src/05_analysis.py"], [PY, "src/06_sensitivity.py"], [PY, "src/06_renter_exposure.py"]],
     "sensitivity": [[PY, "src/06_sensitivity.py"]],
-    "figures": [[PY, "src/07_figures.py"]],
+    "renters": [[PY, "src/06_renter_exposure.py"]],
+    "figures": [[PY, "src/07_figures.py"], [PY, "src/07_figures_renters.py"]],
     "webdata": [[PY, "src/08_export.py"]],
     "tiles": [["bash", "src/08_tiles.sh"]],  # needs tippecanoe (Linux/macOS); built in CI
     "serve": [[PY, "src/serve.py"]],

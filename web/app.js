@@ -5,6 +5,9 @@ const CFG = window.FLOOD_CONFIG;
 const COLORS = { sfha: "#257de0", hidden: "#f47230", other: "#d6d6d6" };
 // one-hue sequential ramp (violet) for tract claims density, light -> dark
 const TRACT_RAMP = ["#efeafd", "#cfc4f6", "#a897ee", "#7d65e3", "#4b33a8"];
+// one-hue ramp (aqua) for renter share in hidden-risk tracts; breaks 20/40/60/80%
+const RENTER_RAMP = ["#5ec9ab", "#2fb091", "#009679", "#007a62", "#00574a"];
+const RENTER_BREAKS = [0.2, 0.4, 0.6, 0.8];
 const HARRIS_BBOX = [-95.97, 29.49, -94.90, 30.18];
 const CLASS_TEXT = ["Inside FEMA 100-year floodplain", "500-year (0.2% annual chance) zone", "Minimal / unmapped hazard"];
 
@@ -26,6 +29,7 @@ const [meta, tracts] = await Promise.all([
 ]);
 if (meta) {
   if (meta.built_utc) meta.year = meta.built_utc.slice(0, 4); // citation year = build year
+  if (meta.acs) { meta.acs_dataset = meta.acs.dataset; meta.acs_retrieved = meta.acs.retrieved_utc?.slice(0, 10); }
   document.querySelectorAll("[data-meta]").forEach((el) => {
     const v = meta[el.dataset.meta];
     if (v != null) el.textContent = typeof v === "number" ? fmt(v, el.dataset.meta.includes("threshold") ? 0 : 0) : v;
@@ -40,6 +44,29 @@ const threshold = meta?.claims_threshold_per1k ?? breaks[2];
 // legend ramp
 $("#tract-ramp").innerHTML = TRACT_RAMP.map((c) => `<span style="background:${c}"></span>`).join("");
 $("#tract-ramp-labels").innerHTML = ["0", ...breaks.map((b) => fmt(b))].map((t) => `<span>${t}</span>`).join("");
+$("#renter-ramp").innerHTML = RENTER_RAMP.map((c) => `<span style="background:${c}"></span>`).join("");
+$("#renter-ramp-labels").innerHTML = ["0%", ...RENTER_BREAKS.map((b) => b * 100 + "%"), "100%"].map((t) => `<span>${t}</span>`).join("");
+if (meta?.acs?.dataset) $("#renter-acs").textContent = meta.acs.dataset;
+
+// renter layer: drawn from tracts.json (ht = hidden-risk tract, rs = renter share, rl = low reliability),
+// matched on the tract GEOID in the tiles, so the tiles themselves carry no renter data
+const renterIds = Object.keys(tracts).filter((g) => tracts[g].ht && tracts[g].rs != null);
+const renterLowIds = renterIds.filter((g) => tracts[g].rl);
+const renterColor = (rs) => RENTER_RAMP[RENTER_BREAKS.filter((b) => rs >= b).length];
+const renterHtml = (t) => (t?.rh == null ? "" : `
+      <dt>Renter households</dt><dd>${fmt(t.rh)} (±${fmt(t.rh_moe)})</dd>
+      <dt>Renter share</dt><dd>${t.rs == null ? "n/a (no households)" : `${fmt(100 * t.rs, 0)}% of ${fmt(t.ro)} households (±${fmt(100 * t.rs_moe, 0)} points)`}${t.rl ? " · <em>low reliability</em>" : ""}</dd>`);
+const renterNote = (t) => (t?.rh == null ? "" : `<p class="limits">Renter figures: Census Bureau ${esc(meta?.acs?.dataset ?? "ACS 5-year")} estimates for the whole tract (± = 90% margin of error), not for this home.</p>`);
+function hatchImage() {
+  const n = 8, c = document.createElement("canvas");
+  c.width = c.height = n;
+  const g = c.getContext("2d");
+  g.strokeStyle = "rgba(255,255,255,0.95)"; g.lineWidth = 1.6;
+  g.beginPath();
+  for (const o of [-n, 0, n]) { g.moveTo(o, n); g.lineTo(o + n, 0); }
+  g.stroke();
+  return g.getImageData(0, 0, n, n);
+}
 
 // ---------------------------------------------------------------- map
 const protocol = new pmtiles.Protocol();
@@ -125,6 +152,26 @@ map.on("load", async () => {
     id: "parcels-line", type: "line", source: "flood", "source-layer": "parcels", minzoom: 14,
     paint: { "line-color": "#ffffff", "line-width": 0.6 },
   }, firstSymbol);
+  // renter share in hidden-risk tracts (off by default); hatch over low-reliability estimates
+  const inIds = (ids) => ["in", ["to-string", ["get", "g"]], ["literal", ids]];
+  map.addImage("hatch", hatchImage(), { pixelRatio: 2 });
+  map.addLayer({
+    id: "renters-fill", type: "fill", source: "flood", "source-layer": "tracts", filter: inIds(renterIds),
+    layout: { visibility: "none" },
+    paint: {
+      "fill-color": ["match", ["to-string", ["get", "g"]], ...renterIds.flatMap((g) => [g, renterColor(tracts[g].rs)]), "#cccccc"],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 12, 0.6, 14, 0.3],
+    },
+  }, "parcels-fill");
+  map.addLayer({
+    id: "renters-hatch", type: "fill", source: "flood", "source-layer": "tracts", filter: inIds(renterLowIds),
+    layout: { visibility: "none" }, paint: { "fill-pattern": "hatch", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 12, 1, 14, 0.4] },
+  }, "parcels-fill");
+  map.addLayer({
+    id: "renters-line", type: "line", source: "flood", "source-layer": "tracts", filter: inIds(renterIds),
+    layout: { visibility: "none" }, paint: { "line-color": "#00574a", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2] },
+  }, "parcels-fill");
+  if ($("#lyr-renters").checked) setRenters(true);
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#191919", "line-width": 2.5 } });
 
@@ -140,6 +187,8 @@ map.on("load", async () => {
 function setVis(ids, on) { ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none")); }
 $("#lyr-parcels").addEventListener("change", (e) => setVis(["parcels-fill", "parcels-line"], e.target.checked));
 $("#lyr-tracts").addEventListener("change", (e) => setVis(["tracts-fill", "tracts-line"], e.target.checked));
+function setRenters(on) { setVis(["renters-fill", "renters-hatch", "renters-line"], on); $("#renter-legend").hidden = !on; }
+$("#lyr-renters").addEventListener("change", (e) => setRenters(e.target.checked));
 $("#legend-toggle").addEventListener("click", (e) => {
   const open = e.currentTarget.getAttribute("aria-expanded") === "true";
   e.currentTarget.setAttribute("aria-expanded", String(!open));
@@ -150,12 +199,16 @@ $("#about-btn").addEventListener("click", () => $("#about").showModal());
 
 // ---------------------------------------------------------------- key findings panel
 // All numbers come from data/key_findings.json, written by src/05_analysis.py (copied by src/08_export.py).
-fetch(CFG.keyFindings).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((kf) => {
+const getJson = (u) => (u ? fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null));
+Promise.all([getJson(CFG.keyFindings), getJson(CFG.renterExposure)]).then(([kf, rx]) => {
   if (!kf?.findings?.length) return; // no file: the panel stays hidden
+  // renter extension: one headline from data/renter_exposure.json (src/06_renter_exposure.py)
+  if (rx?.finding) kf.findings.push(rx.finding);
   const pct = (v) => fmt(v, 1) + "%";
   $("#kf-list").innerHTML = kf.findings.map((f) => {
     const main = f.unit === "%" ? pct(f.value) : fmt(f.value);
-    const extra = f.pct != null ? ` <small>${pct(f.pct)} of ${esc(f.pct_of)}</small>`
+    const extra = f.compare_value != null ? ` <small>vs ${pct(f.compare_value)} ${esc(f.compare_label)}</small>`
+      : f.pct != null ? ` <small>${pct(f.pct)} of ${esc(f.pct_of)}</small>`
       : f.unit === "%" && f.tracts != null ? ` <small>of all Harris County NFIP claims (${fmt(f.tracts)} tracts)</small>`
       : f.unit === "tracts" ? " <small>tracts</small>" : "";
     return `<div><dt>${esc(f.label)}</dt><dd>${main}${extra}</dd></div>`;
@@ -209,7 +262,7 @@ function popupHtml(p, t) {
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
       <dt>Median building payment</dt><dd>${money(t.paid_median)} per paid claim</dd>
       <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")})</dd>
-      <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>`
+      <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>${renterHtml(t)}`
     : `<dt>Tract data</dt><dd>not available</dd>`;
   const small = t?.small ? `<p class="limits">This tract has fewer than ${meta?.min_parcels ?? 50} homes, so its claims rate is not used for the hidden-risk flag (too few homes for a stable rate).</p>` : "";
   return `<div class="pp">
@@ -220,7 +273,7 @@ function popupHtml(p, t) {
       <dt>Census tract</dt><dd>${esc(p.g)}</dd>
     </dl>
     <p class="why">${explanation(p, t)}</p>
-    ${small}
+    ${small}${renterNote(t)}
     <p class="limits">Tract figures describe the surrounding neighbourhood, not this property. Research estimate, not an official
       flood determination: check FEMA's Flood Map Service Center, an elevation certificate and an insurance quote.</p>
   </div>`;
@@ -235,19 +288,19 @@ map.on("click", (e) => {
     popup.setLngLat(e.lngLat).setHTML(popupHtml(p, tracts[p.g])).addTo(map);
     return;
   }
-  const tf = map.queryRenderedFeatures(e.point, { layers: ["tracts-fill"] })[0];
+  const tf = map.queryRenderedFeatures(e.point, { layers: ["renters-fill", "tracts-fill"].filter((id) => map.getLayer(id)) })[0];
   if (tf) {
     const t = tracts[tf.properties.g];
     map.getSource("sel").setData({ type: "FeatureCollection", features: [] });
     popup.setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Census tract ${esc(tf.properties.g)}</h3><dl>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t?.per1k)} (${fmt(t?.claims)} claims since 1978)</dd>
       <dt>FEMA NRI flood rating</dt><dd>${esc(t?.nri_flood ?? "n/a")}</dd>
-      <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd></dl>
+      <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd>${renterHtml(t)}</dl>${renterNote(t)}
       <p class="limits">Zoom in to see individual parcels.</p></div>`).addTo(map);
   }
 });
 popup.on("close", () => map.getSource("sel")?.setData({ type: "FeatureCollection", features: [] }));
-for (const id of ["parcels-fill", "tracts-fill"]) {
+for (const id of ["parcels-fill", "tracts-fill", "renters-fill"]) {
   map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
 }

@@ -57,10 +57,20 @@
       <p class="lg-title">Tracts: flood claims per 1,000 homes</p>
       <div id="tract-ramp" class="ramp"></div>
       <div id="tract-ramp-labels" class="ramp-labels"></div>
+      <div id="renter-legend" hidden>
+        <p class="lg-title">Renters in hidden-risk tracts: renter share of households</p>
+        <div id="renter-ramp" class="ramp"></div>
+        <div id="renter-ramp-labels" class="ramp-labels"></div>
+        <ul class="keys"><li><span class="sw hatch"></span>Hatched: estimate not reliable (survey error over 30%)</li></ul>
+        <p class="lg-note">Share of households that rent, in tracts with hidden-risk homes. Renters rarely get flood-risk
+          information, and standard renters insurance does not cover flood. Census estimates for the whole tract
+          (<span id="renter-acs">ACS 5-year</span>), not for any one home or household.</p>
+      </div>
       <fieldset class="layers">
         <legend class="visually-hidden">Layers</legend>
         <label><input type="checkbox" id="lyr-parcels" checked> Parcels</label>
         <label><input type="checkbox" id="lyr-tracts" checked> Tract claims</label>
+        <label><input type="checkbox" id="lyr-renters"> Renters in hidden-risk tracts</label>
       </fieldset>
     </div>
   </section>
@@ -88,7 +98,16 @@
         property decision, check FEMA's Flood Map Service Center, ask for an elevation certificate and the
         seller's flood disclosure, and get a flood-insurance quote.</li>
       <li>Parcel outlines are approximate (Harris Central Appraisal District: not a survey).</li>
+      <li>The renter layer uses American Community Survey <strong>estimates for whole census tracts</strong>, which
+        have margins of error (shown in the popups; unreliable estimates are hatched). It shows where renter
+        households live, not the flood risk of any one renter, home or building.</li>
     </ul>
+    <p><strong>Why renters.</strong> Renters usually get little or no information about a home's flood risk. Since
+      2022, Texas landlords must tell tenants whether the home is in the 100-year floodplain and whether it has flooded
+      in the past five years (Texas Property Code §92.0135), but for homes outside the floodplain, such as the
+      hidden-risk homes on this map, the floodplain answer is "no". Standard renters insurance does not cover flood
+      damage: belongings need a separate flood policy (for example contents cover from the NFIP). The
+      <em>Renters in hidden-risk tracts</em> layer shows the renter share of households in tracts that contain hidden-risk homes.</p>
     <p><strong>Data</strong> (build <span data-meta="commit"></span>, <span data-meta="built_utc"></span>):</p>
     <ul id="about-data">
       <li>Parcels and residential classes: Harris Central Appraisal District (HCAD), October 2026 parcels, tax-year 2026 accounts.</li>
@@ -98,6 +117,9 @@
         or analyses derived from these data after the data have been retrieved from the Agency's website(s).</li>
       <li>Flood risk ratings: FEMA National Risk Index v1.20 (December 2025), Inland and Coastal Flooding.</li>
       <li>Census tracts: U.S. Census Bureau TIGER/Line 2020.</li>
+      <li>Renter and owner households: U.S. Census Bureau, American Community Survey <span data-meta="acs_dataset">5-year</span>
+        estimates, table B25003 (Tenure), 2020 census tracts; retrieved <span data-meta="acs_retrieved">n/a</span>.
+        This product uses Census Bureau data but is not endorsed or certified by the Census Bureau.</li>
       <li>Basemap: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data).</li>
       <li>Map software: MapLibre GL JS and PMTiles (both BSD-3-Clause).</li>
     </ul>

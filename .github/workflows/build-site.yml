@@ -71,6 +71,10 @@ jobs:
 
       - name: Phase 1 - download (official NFHL first; Esri fallback only if it fails, flagged provisional)
         run: python src/01_download.py --nfhl-fallback esri
+      - name: Phase 1 - ACS 5-year B25003 tenure (renter extension)
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}   # optional; without it the ACS summary file is used
+        run: python src/01_download_acs.py
       - name: Phase 2 - prepare
         run: python src/02_prepare.py
       - name: Phase 3 - classify
@@ -79,6 +83,8 @@ jobs:
         run: python src/04_join_risk.py
       - name: Phase 5 - analysis
         run: python src/05_analysis.py
+      - name: Renter exposure (ACS tenure x hidden-risk tracts)
+        run: python src/06_renter_exposure.py
       - name: Phase 8a - export web layers
         run: python src/08_export.py
       - name: Phase 8b - tiles
@@ -90,6 +96,7 @@ jobs:
             echo '```json'; cat web/data/meta.json; echo; echo '```'
             echo "#### Key findings (outputs/key_findings.json)"
             echo '```json'; cat outputs/key_findings.json; echo; echo '```'
+            echo "#### Renter exposure: $(python -c 'import json;print(json.load(open("data/derived/renter_exposure.json"))["headline"])')"
             echo "#### Vector tiles (compressed sizes, as sent over the network)"
             echo '```'; python src/08_tile_stats.py web/data/flood.pmtiles; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -165,6 +172,8 @@ jobs:
             web/data/meta.json
             web/data/tiles_build.json
             outputs/key_findings.json
+            data/derived/renter_exposure.json
+            outputs/tables/table3_renter_exposure.csv
             data/download_manifest.csv
             outputs/notes/phase5_summary.md
             outputs/tables/phase5_headline.csv

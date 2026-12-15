@@ -1,4 +1,5 @@
 dataset,file,url,downloaded_utc,bytes,sha256,server_last_modified,note
+acs,acs_b25003.csv,https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat,2026-12-15T06:14:13+00:00,42171,f6ba29f5af9b60ce5fa1cda4af4e6b8bff734c0276b89e7862e77f0087047788,,"ACS 2020-2024 5-year table B25003, 1115 tracts + county row; via ACS table-based summary file"
 hcad,Code_description_real_2026.zip,https://download.hcad.org/data/CAMA/2026/Code_description_real.zip,2026-12-13T05:58:56+00:00,175142,db4c1732c8b070ec18eae337ba52f33dfe197feb7a9b4775e6c136ed7721bc4d,"Sun, 06 Dec 2026 22:26:31 GMT",
 hcad,Parcels_2026_Oct.zip,https://download.hcad.org/data/GIS/Parcels_2026_Oct.zip,2026-12-13T05:57:49+00:00,212259011,19c94ec211ccfd834012ba05f2001175dd04a0b88d5a0331f653de04c516225e,"Mon, 05 Oct 2026 19:17:38 GMT",
 hcad,Real_acct_owner_2026.zip,https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip,2026-12-13T05:58:55+00:00,212707726,fafeb89553f292da3bad838933d1433d239f4a7cfca58f996eac05681735878b,"Sun, 06 Dec 2026 22:25:39 GMT",

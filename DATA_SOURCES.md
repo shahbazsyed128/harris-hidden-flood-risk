@@ -75,6 +75,19 @@ development network.
 | License | U.S. Government work, public domain. |
 | Suggested citation | U.S. Census Bureau (2020/2010). *TIGER/Line Shapefiles: Census Tracts* and *2020 Census Tract Relationship Files.* Retrieved [download date] from https://www.census.gov/ |
 
+## 6. U.S. Census Bureau American Community Survey (ACS), table B25003 Tenure (renter extension)
+
+| Item | Value |
+|---|---|
+| Product | ACS 2020-2024 5-year estimates (vintage 2024), the latest 5-year release on 2026-12-15 (the Census Data API's 2025 `acs5` dataset did not exist yet). Pinned in `src/01_download_acs.py` (`ACS_VINTAGE`); the script prints a notice when a newer vintage appears. |
+| Table and fields | B25003 Tenure: `B25003_001E` occupied housing units (= households), `B25003_002E` owner occupied, `B25003_003E` renter occupied, each with its 90% margin of error (`..._001M` etc.) |
+| Geography | All 1,115 census tracts in Harris County (state 48, county 201), **2020 tract boundaries**, so the GEOIDs join directly to TIGER/Line 2020 (item 5); plus the county row (`48201`) |
+| Retrieval | `python src/01_download_acs.py` -> `data/raw/acs_b25003.csv` (+ `acs_b25003.json`: vintage, table, URL, method, UTC retrieval time; manifest row `acs`). With `CENSUS_API_KEY` set it calls the Census Data API (`https://api.census.gov/data/2024/acs/acs5?get=B25003_001E,...&for=tract:*&in=state:48 county:201`; since 2026 the API refuses requests without a key). Without a key it reads the Census Bureau's table-based summary file for the same table, `https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat` (pipe-delimited, same published estimates and MOEs). The committed results used the summary file, retrieved 2026-12-15. |
+| Annotations | MOE `-555555555` (controlled estimate, no sampling error) is read as 0; other negative codes as missing. None occurred for this table and county. |
+| License | U.S. Government work, public domain. |
+| Required notice | "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau." (when the API is used) |
+| Suggested citation | U.S. Census Bureau (2026). *American Community Survey 2020-2024 5-Year Estimates, Table B25003: Tenure.* Retrieved [retrieval date] from https://data.census.gov/ |
+
 ## Required attribution
 Use these credit lines wherever the map, figures or derived tables are shown. They follow the terms recorded above.
 
@@ -85,6 +98,7 @@ Use these credit lines wherever the map, figures or derived tables are shown. Th
 | FEMA National Risk Index | Flood risk ratings: FEMA National Risk Index v1.20 (December 2025). |
 | OpenFEMA NFIP claims | Flood claims: OpenFEMA FIMA NFIP Redacted Claims v3. "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)." |
 | Census TIGER/Line | Census tracts: U.S. Census Bureau, TIGER/Line Shapefiles 2020. |
+| Census ACS | Renter and owner households: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, table B25003. This product uses Census Bureau data but is not endorsed or certified by the Census Bureau. |
 | Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |
 | Libraries (web map only) | MapLibre GL JS and PMTiles, both BSD-3-Clause (notices in `web/vendor/`). |
 

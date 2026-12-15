@@ -10,7 +10,15 @@
   web/data/tracts.json             tract metrics for popups, keyed by GEOID
   web/data/key_findings.json       copy of outputs/key_findings.json (Phase 5) for the Key findings panel
   web/data/meta.json               build metadata (version from VERSION, commit, rule, thresholds, NFHL source,
-                                   data versions)
+                                   data versions, ACS vintage/table/retrieval date)
+  web/data/renter_exposure.json    copy of data/derived/renter_exposure.json (renter extension), if present
+
+Renter extension (optional; written by src/06_renter_exposure.py): when data/derived/renter_tracts.csv exists,
+each tracts.json entry also gets
+      rh, rh_moe  renter households (ACS B25003_003E) and 90% MOE     ro  occupied housing units
+      rs, rs_moe  renter share of occupied units (0-1) and 90% MOE    rl  low reliability (CV > 30%)
+      ht          hidden-risk tract (contains >= 1 hidden-risk parcel, main definition)
+The map draws the renter layer from these values (matched on the tract GEOID), so the tiles do not change.
 """
 from __future__ import annotations
 
@@ -79,6 +87,18 @@ def main() -> None:
             "trig_claims": bool(row.trig_claims), "trig_nri": bool(row.trig_nri),
             "small": bool(row.res_parcels < rule.min_parcels),
         }
+    renters = ROOT / "data" / "derived" / "renter_tracts.csv"
+    if renters.exists():
+        rt = pd.read_csv(renters, dtype={"GEOID": str}).set_index("GEOID")
+        for g, d in tj.items():
+            if g not in rt.index:
+                continue
+            x = rt.loc[g]
+            d.update({"ro": int(x.occupied), "rh": int(x.renter), "rh_moe": r(x.renter_moe, 0),
+                      "rs": r(x.renter_share, 4), "rs_moe": r(x.renter_share_moe, 4),
+                      "rl": bool(x.low_reliability), "ht": bool(x.hidden_tract)})
+    else:
+        print("NOTE: data/derived/renter_tracts.csv not found (run src/06_renter_exposure.py); no renter layer data")
     (WEB_DATA / "tracts.json").write_text(json.dumps(tj, separators=(",", ":")), encoding="utf-8")
 
     commit = git_commit()
@@ -88,6 +108,12 @@ def main() -> None:
         shutil.copyfile(kf, WEB_DATA / "key_findings.json")
     else:
         print("WARNING: outputs/key_findings.json not found (run src/05_analysis.py); the panel will be empty")
+    rx = ROOT / "data" / "derived" / "renter_exposure.json"
+    acs = None
+    if rx.exists():
+        shutil.copyfile(rx, WEB_DATA / "renter_exposure.json")
+        a = json.loads(rx.read_text(encoding="utf-8"))["acs"]
+        acs = {k: a[k] for k in ("dataset", "vintage", "table", "method", "url", "retrieved_utc")}
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     dens = t.loc[t.res_parcels >= rule.min_parcels, "claims_all_per1k"]
     meta = {
@@ -100,7 +126,10 @@ def main() -> None:
         "data": {"parcels": "HCAD Parcels October 2026, tax year 2026 accounts",
                  "nfhl": "FEMA National Flood Hazard Layer, Harris County (48201C)",
                  "claims": "OpenFEMA FIMA NFIP Redacted Claims v3",
-                 "nri": "FEMA National Risk Index v1.20 (December 2025), census tracts"},
+                 "nri": "FEMA National Risk Index v1.20 (December 2025), census tracts",
+                 **({"acs": f"U.S. Census Bureau {acs['dataset']}, table {acs['table']} (Tenure), 2020 tracts"}
+                    if acs else {})},
+        "acs": acs,
     }
     (WEB_DATA / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(f"tracts.fgb + tracts.json ({len(tj)} tracts), meta.json; claims threshold {thr:.1f}")
