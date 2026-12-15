@@ -13,13 +13,13 @@ tracts2010,Harris 2010 tracts,786
 output,tracts2010.parquet,"786 rows, 1.6 MB"
 tract_rel,relationship rows touching Harris,1381
 output,tract_rel_2010_2020.parquet,"1,381 rows, 0.0 MB"
-nfhl,source,Esri Living Atlas redistribution (DEV FALLBACK - not for publication)
-nfhl,polygons read,9545
-nfhl,invalid geometries before repair,1
+nfhl,source,FEMA MSC NFHL_48201C (official)
+nfhl,polygons read,10806
+nfhl,invalid geometries before repair,16
 nfhl,non-polygon geometries converted to polygonal parts,0
 nfhl,invalid geometries after repair,0
-nfhl,polygons not intersecting Harris County,38
-output,nfhl_fld_haz_ar.parquet,"9,545 rows, 54.8 MB"
+nfhl,polygons not intersecting Harris County,64
+output,nfhl_fld_haz_ar.parquet,"10,806 rows, 71.8 MB"
 nri,Harris tracts,1115
 output,nri_harris.parquet,"1,115 rows, 0.1 MB"
 nfip,Harris claims,170862

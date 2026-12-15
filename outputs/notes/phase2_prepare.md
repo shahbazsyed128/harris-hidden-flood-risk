@@ -22,13 +22,13 @@ Residential state classes: `A1, A2, A4, B1, B2, B3, B4, Z1, Z2, Z3, Z4, Z5`.
 | output | tracts2010.parquet | 786 rows, 1.6 MB |
 | tract_rel | relationship rows touching Harris | 1,381 |
 | output | tract_rel_2010_2020.parquet | 1,381 rows, 0.0 MB |
-| nfhl | source | Esri Living Atlas redistribution (DEV FALLBACK - not for publication) |
-| nfhl | polygons read | 9,545 |
-| nfhl | invalid geometries before repair | 1 |
+| nfhl | source | FEMA MSC NFHL_48201C (official) |
+| nfhl | polygons read | 10,806 |
+| nfhl | invalid geometries before repair | 16 |
 | nfhl | non-polygon geometries converted to polygonal parts | 0 |
 | nfhl | invalid geometries after repair | 0 |
-| nfhl | polygons not intersecting Harris County | 38 |
-| output | nfhl_fld_haz_ar.parquet | 9,545 rows, 54.8 MB |
+| nfhl | polygons not intersecting Harris County | 64 |
+| output | nfhl_fld_haz_ar.parquet | 10,806 rows, 71.8 MB |
 | nri | Harris tracts | 1,115 |
 | output | nri_harris.parquet | 1,115 rows, 0.1 MB |
 | nfip | Harris claims | 170,862 |
@@ -74,5 +74,4 @@ Residential state classes: `A1, A2, A4, B1, B2, B3, B4, Z1, Z2, Z3, Z4, Z5`.
 
 ## Data-quality issues
 
-- NFHL is the Esri development fallback, not the official FEMA MSC product. Re-run Phase 2 after placing NFHL_48201C.zip in data/raw/nfhl/ (see README).
 - 1 account(s) with an implausible state_class value (77056); treated as non-residential.

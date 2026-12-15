@@ -1,7 +1,5 @@
 # Phase 5 - hidden flood risk outside the floodplain: core results
 
-> **PROVISIONAL.** FEMA zones come from the development fallback NFHL; re-run Phases 2 (`--only nfhl`), 3, 4 and 5 with the official FEMA NFHL before publication.
-
 ## Definition (as implemented)
 
 `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
@@ -16,16 +14,16 @@
 | measure | value | note |
 |---|---|---|
 | Residential parcels (Harris County) | 1,187,482.00 |  |
-| Inside SFHA_100YR (interior point) | 100,983.00 | 8.50% of residential parcels |
-| Outside SFHA_100YR | 1,086,499.00 | 91.50% |
-| HIDDEN_RISK parcels | 254,389.00 | 21.42% of all residential; 23.41% of parcels outside the SFHA |
-| HIDDEN_RISK residential accounts (units) | 273,088.00 | of 1,251,964 accounts |
-| HIDDEN_RISK parcels per SFHA parcel | 2.52 | ratio |
-|   of which in ZONE_500YR | 64,689.00 |  |
-|   of which MINIMAL | 189,700.00 |  |
-|   triggered by claims only | 144,447.00 |  |
-|   triggered by NRI only | 90,307.00 |  |
-|   triggered by both | 19,635.00 |  |
+| Inside SFHA_100YR (interior point) | 97,259.00 | 8.19% of residential parcels |
+| Outside SFHA_100YR | 1,090,223.00 | 91.81% |
+| HIDDEN_RISK parcels | 256,821.00 | 21.63% of all residential; 23.56% of parcels outside the SFHA |
+| HIDDEN_RISK residential accounts (units) | 275,520.00 | of 1,251,964 accounts |
+| HIDDEN_RISK parcels per SFHA parcel | 2.64 | ratio |
+|   of which in ZONE_500YR | 64,654.00 |  |
+|   of which MINIMAL | 192,167.00 |  |
+|   triggered by claims only | 144,462.00 |  |
+|   triggered by NRI only | 92,717.00 |  |
+|   triggered by both | 19,642.00 |  |
 | Claims-density threshold (claims per 1,000 res. parcels, P75) | 203.40 | over tracts with >= 50 residential parcels |
 | Tracts meeting the claims trigger | 255.00 |  |
 | Tracts meeting the NRI trigger | 73.00 |  |
@@ -36,12 +34,12 @@
 
 | trigger | class_point | parcels | res_accounts | pct_of_hidden |
 |---|---|---|---|---|
-| NRI only | MINIMAL | 70,283 | 72,474 | 27.63 |
-| NRI only | ZONE_500YR | 20,024 | 20,413 | 7.87 |
-| claims + NRI | MINIMAL | 11,686 | 13,101 | 4.59 |
-| claims + NRI | ZONE_500YR | 7,949 | 8,578 | 3.12 |
-| claims only | MINIMAL | 107,731 | 119,555 | 42.35 |
-| claims only | ZONE_500YR | 36,716 | 38,967 | 14.43 |
+| NRI only | MINIMAL | 72,741 | 74,932 | 28.32 |
+| NRI only | ZONE_500YR | 19,976 | 20,365 | 7.78 |
+| claims + NRI | MINIMAL | 11,687 | 13,102 | 4.55 |
+| claims + NRI | ZONE_500YR | 7,955 | 8,584 | 3.10 |
+| claims only | MINIMAL | 107,739 | 119,563 | 41.95 |
+| claims only | ZONE_500YR | 36,723 | 38,974 | 14.30 |
 
 ## NFIP claims by tract type
 
@@ -66,7 +64,7 @@ Shares use all 170,862 Harris County claims (assigned: 169,941).
 
 ## Reading the results
 
-- 254,389 residential parcels (23.4% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history or a high NRI flood rating. That is 2.52 hidden-risk parcels for every parcel inside the SFHA.
+- 256,821 residential parcels (23.6% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history or a high NRI flood rating. That is 2.64 hidden-risk parcels for every parcel inside the SFHA.
 - 77.7% of all Harris County NFIP claims occurred in tracts where most residential parcels are outside the SFHA, and 53.7% of claims were on policies rated outside the SFHA.
 - Tract-level measures describe the neighbourhood, not the individual parcel: a hidden-risk flag means the surrounding tract has a significant flood history or modelled risk, not that the parcel itself has flooded.
 

@@ -11,8 +11,9 @@ This repository holds the research code for a peer-reviewed GIS paper. The paper
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 
-> **Status:** Phases 1–8 are done (download, prepare, classification, risk join, analysis, sensitivity, figures, web map). Results are
-> **provisional** until they are re-run with the official FEMA NFHL (see below). Later phases are placeholders.
+> **Status:** Phases 1–8 are done (download, prepare, classification, risk join, analysis, sensitivity, figures, web map),
+> using the official FEMA NFHL for Harris County (NFHL_48201C). Live map:
+> https://shahbazsyed128.github.io/harris-hidden-flood-risk/ . Phases 9 (optional ML) and 10 (write-up) are next.
 
 ## Requirements
 - Python 3.11. Exact versions are in `requirements.txt` (direct dependencies) and `requirements.lock` (all dependencies).

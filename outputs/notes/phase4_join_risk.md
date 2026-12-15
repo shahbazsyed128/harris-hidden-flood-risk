@@ -1,7 +1,5 @@
 # Phase 4 - tract-level claims and NRI joined to parcels
 
-> **PROVISIONAL** where FEMA zone classes are used (share of non-SFHA parcels per tract): the NFHL is the development fallback. Claims and NRI metrics do not depend on the NFHL.
-
 ## Claims assigned to 2020 tracts
 
 Harris County claims: 170,862. Assigned (sum of allocation weights): 169,941.0 (99.46%). Unassigned: 921. Building payments assigned: $6,796,073,549 of $6,804,530,704 (99.88%).

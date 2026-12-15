@@ -1,36 +1,34 @@
 # Phase 6 - sensitivity analysis
 
-> **PROVISIONAL.** FEMA zones come from the development fallback NFHL.
+Baseline: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')` -> **256,821** hidden-risk parcels (21.6% of 1,187,482 residential parcels).
 
-Baseline: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')` -> **254,389** hidden-risk parcels (21.4% of 1,187,482 residential parcels).
-
-Across all 21 variants the count ranges from **19,635** to **966,143** parcels (1.7%-81.4% of residential parcels). Each non-candidate variant changes one parameter of the baseline; 'candidate' rows are combined definitions for the paper.
+Across all 21 variants the count ranges from **19,642** to **969,860** parcels (1.7%-81.7% of residential parcels). Each non-candidate variant changes one parameter of the baseline; 'candidate' rows are combined definitions for the paper.
 
 Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (or accounts for option C), last column = share of all Harris NFIP claims in tracts where > 50% of residential parcels are outside the variant's SFHA.
 
 | group | variant | hidden_parcels | pct_of_residential | pct_of_non_sfha | hidden_per_sfha_parcel | pct_change_vs_baseline | claims_threshold | tracts_claims_trigger | tracts_nri_trigger | sfha_parcels | pct_claims_in_non_sfha_dominated_tracts |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | main definition | 254,389 | 21.42 | 23.41 | 2.52 | 0.00 | 203.42 | 255 | 73 | 100,983 | 77.73 |
-| claims | claims: top tercile (P66.7) | 311,599 | 26.24 | 28.68 | 3.09 | 22.49 | 158.57 | 339 | 73 | 100,983 | 77.73 |
-| claims | claims: top decile (P90) | 151,360 | 12.75 | 13.93 | 1.50 | -40.50 | 453.30 | 102 | 73 | 100,983 | 77.73 |
-| claims | claims: since 2000 only | 247,445 | 20.84 | 22.77 | 2.45 | -2.73 | 159.58 | 255 | 73 | 100,983 | 77.73 |
-| claims | claims: residential occupancy only | 262,765 | 22.13 | 24.18 | 2.60 | 3.29 | 188.72 | 255 | 73 | 100,983 | 77.73 |
-| small tracts | min. parcels: none (option B) | 229,176 | 19.30 | 21.09 | 2.27 | -9.91 | 245.58 | 278 | 73 | 100,983 | 77.73 |
-| small tracts | min. parcels: 25 | 250,540 | 21.10 | 23.06 | 2.48 | -1.51 | 205.25 | 258 | 73 | 100,983 | 77.73 |
-| small tracts | min. parcels: 100 | 257,310 | 21.67 | 23.68 | 2.55 | 1.15 | 199.41 | 248 | 73 | 100,983 | 77.73 |
-| small tracts | density per 1,000 res. accounts (option C) | 264,266 | 22.25 | 24.32 | 2.62 | 3.88 | 190.36 | 255 | 73 | 100,983 | 77.73 |
-| NRI | NRI threshold >= Relatively Moderate | 966,143 | 81.36 | 88.92 | 9.57 | 279.79 | 203.42 | 255 | 876 | 100,983 | 77.73 |
-| NRI | NRI threshold >= Relatively High (original brief) | 653,283 | 55.01 | 60.13 | 6.47 | 156.80 | 203.42 | 255 | 476 | 100,983 | 77.73 |
-| NRI | inland NRI rating only (no coastal) | 254,389 | 21.42 | 23.41 | 2.52 | 0.00 | 203.42 | 255 | 73 | 100,983 | 77.73 |
-| triggers | claims trigger only (no NRI) | 164,082 | 13.82 | 15.10 | 1.62 | -35.50 | 203.42 | 255 | 0 | 100,983 | 77.73 |
-| triggers | NRI trigger only (no claims) | 109,942 | 9.26 | 10.12 | 1.09 | -56.78 |  | 0 | 73 | 100,983 | 77.73 |
-| triggers | both triggers required (claims P75 AND NRI Very High) | 19,635 | 1.65 | 1.81 | 0.19 | -92.28 | 203.42 | 255 | 73 | 100,983 | 77.73 |
-| triggers | both triggers, NRI >= Relatively High | 102,016 | 8.59 | 9.39 | 1.01 | -59.90 | 203.42 | 255 | 476 | 100,983 | 77.73 |
-| SFHA | SFHA by area overlap >= 50% | 254,142 | 21.40 | 23.40 | 2.50 | -0.10 | 203.42 | 255 | 73 | 101,472 | 77.72 |
-| SFHA | SFHA by area overlap >= 1% (any) | 240,860 | 20.28 | 22.79 | 1.84 | -5.32 | 203.42 | 255 | 73 | 130,775 | 74.64 |
-| SFHA | SFHA by area overlap >= 75% | 256,482 | 21.60 | 23.52 | 2.65 | 0.82 | 203.42 | 255 | 73 | 96,883 | 77.79 |
-| candidate | claims P90 only (no NRI) | 52,116 | 4.39 | 4.80 | 0.52 | -79.51 | 453.30 | 102 | 0 | 100,983 | 77.73 |
-| candidate | original brief + area overlap >= 1% | 629,128 | 52.98 | 59.54 | 4.81 | 147.31 | 203.42 | 255 | 476 | 130,775 | 74.64 |
+| main | main definition | 256,821 | 21.63 | 23.56 | 2.64 | 0.00 | 203.42 | 255 | 73 | 97,259 | 77.73 |
+| claims | claims: top tercile (P66.7) | 314,036 | 26.45 | 28.80 | 3.23 | 22.28 | 158.57 | 339 | 73 | 97,259 | 77.73 |
+| claims | claims: top decile (P90) | 153,786 | 12.95 | 14.11 | 1.58 | -40.12 | 453.30 | 102 | 73 | 97,259 | 77.73 |
+| claims | claims: since 2000 only | 249,884 | 21.04 | 22.92 | 2.57 | -2.70 | 159.58 | 255 | 73 | 97,259 | 77.73 |
+| claims | claims: residential occupancy only | 265,197 | 22.33 | 24.33 | 2.73 | 3.26 | 188.72 | 255 | 73 | 97,259 | 77.73 |
+| small tracts | min. parcels: none (option B) | 231,608 | 19.50 | 21.24 | 2.38 | -9.82 | 245.58 | 278 | 73 | 97,259 | 77.73 |
+| small tracts | min. parcels: 25 | 252,973 | 21.30 | 23.20 | 2.60 | -1.50 | 205.25 | 258 | 73 | 97,259 | 77.73 |
+| small tracts | min. parcels: 100 | 259,740 | 21.87 | 23.82 | 2.67 | 1.14 | 199.41 | 248 | 73 | 97,259 | 77.73 |
+| small tracts | density per 1,000 res. accounts (option C) | 266,698 | 22.46 | 24.46 | 2.74 | 3.85 | 190.36 | 255 | 73 | 97,259 | 77.73 |
+| NRI | NRI threshold >= Relatively Moderate | 969,860 | 81.67 | 88.96 | 9.97 | 277.64 | 203.42 | 255 | 876 | 97,259 | 77.73 |
+| NRI | NRI threshold >= Relatively High (original brief) | 655,719 | 55.22 | 60.15 | 6.74 | 155.32 | 203.42 | 255 | 476 | 97,259 | 77.73 |
+| NRI | inland NRI rating only (no coastal) | 256,821 | 21.63 | 23.56 | 2.64 | 0.00 | 203.42 | 255 | 73 | 97,259 | 77.73 |
+| triggers | claims trigger only (no NRI) | 164,104 | 13.82 | 15.05 | 1.69 | -36.10 | 203.42 | 255 | 0 | 97,259 | 77.73 |
+| triggers | NRI trigger only (no claims) | 112,359 | 9.46 | 10.31 | 1.16 | -56.25 |  | 0 | 73 | 97,259 | 77.73 |
+| triggers | both triggers required (claims P75 AND NRI Very High) | 19,642 | 1.65 | 1.80 | 0.20 | -92.35 | 203.42 | 255 | 73 | 97,259 | 77.73 |
+| triggers | both triggers, NRI >= Relatively High | 102,041 | 8.59 | 9.36 | 1.05 | -60.27 | 203.42 | 255 | 476 | 97,259 | 77.73 |
+| SFHA | SFHA by area overlap >= 50% | 256,552 | 21.60 | 23.54 | 2.62 | -0.10 | 203.42 | 255 | 73 | 97,759 | 77.72 |
+| SFHA | SFHA by area overlap >= 1% (any) | 243,262 | 20.49 | 22.93 | 1.92 | -5.28 | 203.42 | 255 | 73 | 126,464 | 74.79 |
+| SFHA | SFHA by area overlap >= 75% | 258,887 | 21.80 | 23.66 | 2.78 | 0.80 | 203.42 | 255 | 73 | 93,191 | 77.79 |
+| candidate | claims P90 only (no NRI) | 52,129 | 4.39 | 4.78 | 0.54 | -79.70 | 453.30 | 102 | 0 | 97,259 | 77.73 |
+| candidate | original brief + area overlap >= 1% | 632,162 | 53.24 | 59.58 | 5.00 | 146.15 | 203.42 | 255 | 476 | 126,464 | 74.79 |
 
 ## Exact rules
 
