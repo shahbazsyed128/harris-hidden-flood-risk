@@ -2,9 +2,9 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download acs inspect prepare classify join analyze sensitivity renters figures webdata tiles web serve ml clean
+.PHONY: all setup download acs inspect prepare classify join analyze sensitivity renters figures facts webdata tiles web serve mldata ml clean
 
-all: download prepare analyze figures
+all: download prepare analyze figures facts
 
 setup:
 	$(PYTHON) -m pip install -r requirements.lock
@@ -44,6 +44,9 @@ figures:
 	$(PYTHON) src/07_figures.py
 	$(PYTHON) src/07_figures_renters.py
 
+facts:
+	$(PYTHON) src/10_facts.py
+
 webdata:
 	$(PYTHON) src/08_export.py
 
@@ -56,7 +59,10 @@ web: tiles
 serve:
 	$(PYTHON) src/serve.py
 
-ml:
+mldata:
+	$(PYTHON) src/01_download.py --only dem nhd nlcd
+
+ml: mldata
 	$(PYTHON) src/09_ml_optional.py
 
 clean:

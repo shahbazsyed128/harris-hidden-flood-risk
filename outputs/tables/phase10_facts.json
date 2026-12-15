@@ -1,0 +1,16 @@
+{
+  "nfhl_product_date": "20260517",
+  "firm_panels": 161,
+  "panel_effective_min": "2007-06-18",
+  "panel_effective_max": "2019-11-15",
+  "panel_effective_median": "2013-10-16",
+  "panels_by_year": {
+    "2007": 72,
+    "2013": 13,
+    "2014": 13,
+    "2017": 34,
+    "2019": 29
+  },
+  "claims_year_min": 1978,
+  "claims_year_max": 2026
+}

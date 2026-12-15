@@ -26,6 +26,16 @@ shows it next to the build ID (git commit).
   popups, a renter headline in *Key findings*, ACS source and a "Why renters" paragraph in *About the data*.
   `meta.json` records the ACS vintage, table and retrieval date. The tiles are unchanged.
 - `src/08_check_layout.mjs` and its report `outputs/notes/layout_check.md`: header layout check in three engines.
+- Phase 9 (optional) model estimate: `src/09_ml_optional.py` (USGS 3DEP DEM, USGS NHD, NLCD 2021 impervious; random
+  forest and logistic regression; spatial cross-validation; held-out AUC and permutation importance),
+  `data/derived/ml_estimate.csv`, `outputs/notes/phase9_ml.md`, figures `phase9_ml_*`. Downloads with
+  `python src/01_download.py --only dem nhd nlcd`; Make/tasks targets `mldata` and `ml`. rasterio 1.4.4 and
+  scipy 1.17.1 pinned.
+- Web map: layer *Model estimate (experimental)* (off by default, labelled as an estimate), with a popup row and
+  the held-out AUC in the legend (`meta.json` → `ml`).
+- Phase 10 write-up: `outputs/notes/methods.md`, `outputs/notes/limitations.md`, `src/10_facts.py`
+  (FEMA map panel effective dates, claims years; Make/tasks target `facts`, also part of `all`), and a
+  reproduce-from-scratch section in the README.
 
 ### Fixed
 - Header: the "About the data" button could be pushed off the right edge, and on phones the search row could run

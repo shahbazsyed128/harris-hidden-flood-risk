@@ -18,9 +18,11 @@ contact via [GitHub](https://github.com/shahbazsyed128)
 **Version:** 1.0.0 (see [CHANGELOG.md](CHANGELOG.md)). The web map shows its version and build ID (git commit) in
 *About the data*.
 
-> **Status:** Phases 1–8 are done (download, prepare, classification, risk join, analysis, sensitivity, figures, web map),
-> using the official FEMA NFHL for Harris County (NFHL_48201C). Live map:
-> https://shahbazsyed128.github.io/harris-hidden-flood-risk/ . Phases 9 (optional ML) and 10 (write-up) are next.
+> **Status:** all 10 phases are done: download, preparation, flood-zone classification, risk join, analysis,
+> sensitivity, figures, web map, an optional model estimate and the write-up, all using the official FEMA NFHL for
+> Harris County (NFHL_48201C). Live map: https://shahbazsyed128.github.io/harris-hidden-flood-risk/ .
+> Method and limitations: [outputs/notes/methods.md](outputs/notes/methods.md),
+> [outputs/notes/limitations.md](outputs/notes/limitations.md).
 
 ## Requirements
 - Python 3.11. Exact versions are in `requirements.txt` (direct dependencies) and `requirements.lock` (all dependencies).
@@ -28,22 +30,38 @@ contact via [GitHub](https://github.com/shahbazsyed128)
 - Phase 8 only: [tippecanoe](https://github.com/felt/tippecanoe), which runs on Linux or macOS. It has no Windows build, so on
   Windows use the provided GitHub Actions workflow, or WSL2.
 
-## Reproduce
+## Reproduce from scratch
 ```bash
+# 0. get the code
+git clone https://github.com/shahbazsyed128/harris-hidden-flood-risk.git
+cd harris-hidden-flood-risk
 # 1. environment (uv shown; plain venv + pip works too)
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.lock      # Windows: .venv\Scripts\python.exe
-# 2. pipeline (Linux/macOS with GNU make)
+source .venv/bin/activate                                           # Windows: .venv\Scripts\activate
+# 2. everything for the paper (Phases 1-7 and 10), Linux/macOS with GNU make
+make all
+# or step by step:
 make download           # Phase 1: about 1.3 GB of raw data, plus the inventory
 make prepare            # Phase 2: layers in EPSG:3081, written to data/interim/ (about 4 min)
 make classify           # Phase 3: FEMA zone class per parcel (about 1.5 min)
+make join               # Phase 4: claims and NRI per 2020 tract, joined to parcels
+make analyze            # Phases 5-6: headline results, 21 sensitivity variants, renter exposure
+make figures            # Phase 7: figures and Tables 1-3
+make facts              # Phase 10: FEMA map panel dates and other facts for the write-up
+# 3. optional model estimate (Phase 9): about 260 MB more data, about 16 min
+make ml
+# 4. web map data (Phase 8); tiles need tippecanoe (Linux/macOS), see "Web map" below
+make webdata
+make tiles
+make serve              # preview at http://localhost:8000
 ```
 
-On Windows, where `make` isn't installed, use `tasks.py`, which runs the same steps:
+On Windows, where `make` isn't installed, use `tasks.py`, which runs the same steps
+(`python tasks.py all`, `python tasks.py ml`, `python tasks.py webdata`, ...):
 ```powershell
-.venv\Scripts\python.exe tasks.py download --nfhl-fallback esri
-.venv\Scripts\python.exe tasks.py prepare
-.venv\Scripts\python.exe tasks.py classify
+.venv\Scripts\python.exe tasks.py all
+.venv\Scripts\python.exe tasks.py ml
 ```
 
 | Step | Writes | Report |
@@ -51,6 +69,17 @@ On Windows, where `make` isn't installed, use `tasks.py`, which runs the same st
 | download | `data/raw/`, `data/download_manifest.csv` (checksums and dates) | `outputs/notes/phase1_inventory.md` |
 | prepare | `data/interim/*.parquet` | `outputs/notes/phase2_prepare.md` |
 | classify | `data/processed/parcel_fema.parquet` | `outputs/notes/phase3_classify.md`, `outputs/tables/phase3_*.csv` |
+| join | `data/processed/parcels_risk.parquet`, `tracts_risk.parquet` | `outputs/notes/phase4_join_risk.md` |
+| analyze | `data/processed/parcels_hidden.parquet`, `outputs/key_findings.json`, `data/derived/renter_*` | `outputs/notes/phase5_summary.md`, `phase6_sensitivity.md`, `renter_exposure.md` |
+| figures | `outputs/figures/fig*.png/.svg`, `outputs/tables/table*.csv/.md` | `outputs/figures/captions.md` |
+| ml (optional) | `data/processed/ml_tracts.parquet`, `data/derived/ml_estimate.csv`, `outputs/tables/phase9_*`, `outputs/figures/phase9_*` | `outputs/notes/phase9_ml.md` |
+| facts | `outputs/tables/phase10_*` | used by `outputs/notes/limitations.md` |
+| webdata, tiles | `web/data/` (tracts.json, meta.json, flood.pmtiles) | `outputs/notes/phase8_web.md` |
+
+The full run needs about 8 GB of free disk. All random steps use fixed seeds, so the same raw files (checked
+against the SHA-256 values in `data/download_manifest.csv`) and the pinned packages should give the same tables.
+`methods.md` and `limitations.md` in `outputs/notes/` are written by hand from these outputs; every number in
+them can be traced to a generated table or report.
 
 Re-running `download` skips files whose checksum already matches the manifest.
 
@@ -160,16 +189,31 @@ available and a new build never breaks a page that is already open.
 Zenodo: sign in to Zenodo with GitHub, switch this repository on under *GitHub* in Zenodo, then publish a GitHub
 release. Attach `flood.pmtiles` (from the workflow's `build-outputs` artifact) to the Zenodo record.
 
+## Model estimate (Phase 9, optional)
+`src/09_ml_optional.py` tests whether public data can tell which tracts have a high flood-claims history (the
+claims trigger of the hidden-risk rule). It computes tract predictors from USGS 3DEP elevation, USGS NHD streams
+and NLCD 2021 impervious surface (downloaded by `python src/01_download.py --only dem nhd nlcd`), adds the FEMA
+map shares and optionally the NRI scores, and fits a random forest and a logistic regression. Validation is
+spatial: whole clusters of neighbouring tracts are held out. Held-out AUC (spatial CV, random forest): 0.762 with
+terrain, streams, impervious and FEMA map; 0.677 without the FEMA map; the SFHA share alone scores 0.757. Details:
+[outputs/notes/phase9_ml.md](outputs/notes/phase9_ml.md).
+
+The web map shows the out-of-fold estimate as **Model estimate (experimental)**, off by default and labelled as an
+estimate, not an official determination. The estimates are committed in `data/derived/ml_estimate.csv`, so the
+web build does not re-run the model.
+
 ## Repository layout
 ```
 data/raw/ interim/ processed/   data (git-ignored); data/download_manifest.csv is tracked
-data/derived/                   small derived results that are tracked (renter extension)
+data/derived/                   small derived results that are tracked (renter extension, model estimate)
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
 src/06_renter_exposure.py       renter extension: renter vs owner households in hidden-risk tracts
 src/07_figures_renters.py       renter extension: Figure 4
 src/02_prepare.py ... 09_*.py   Phases 2-9
+src/09_ml_optional.py           Phase 9: tract model estimate (spatial CV, AUC, permutation importance)
+src/10_facts.py                 Phase 10: facts for the write-up (FEMA map panel dates, claims years)
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)
 src/08_tile_stats.py            Phase 8: tile sizes per zoom and features dropped (PMTiles reader)
@@ -177,7 +221,7 @@ src/08_measure.mjs              Phase 8: load-time and tile-request measurement 
 src/08_check_layout.mjs         header layout check: 3 engines, 320-2560 px, text at 100/130/150% (Playwright)
 src/serve.py                    local preview server with HTTP range support
 web/                            static MapLibre GL JS site
-outputs/figures tables notes    paper outputs
+outputs/figures tables notes    paper outputs; outputs/notes/methods.md and limitations.md are the write-up
 ```
 
 ## How to cite

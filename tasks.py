@@ -1,7 +1,7 @@
 """Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
 
     python tasks.py download [--nfhl-fallback esri]
-    python tasks.py acs | prepare | classify | join | analyze | sensitivity | renters | figures | webdata | tiles | serve | ml | all
+    python tasks.py acs | prepare | classify | join | analyze | sensitivity | renters | figures | facts | webdata | tiles | serve | mldata | ml | all
 """
 from __future__ import annotations
 
@@ -26,10 +26,12 @@ TASKS: dict[str, list[list[str]]] = {
     "webdata": [[PY, "src/08_export.py"]],
     "tiles": [["bash", "src/08_tiles.sh"]],  # needs tippecanoe (Linux/macOS); built in CI
     "serve": [[PY, "src/serve.py"]],
-    "ml": [[PY, "src/09_ml_optional.py"]],
+    "facts": [[PY, "src/10_facts.py"]],
+    "mldata": [[PY, "src/01_download.py", "--only", "dem", "nhd", "nlcd"]],
+    "ml": [[PY, "src/01_download.py", "--only", "dem", "nhd", "nlcd"], [PY, "src/09_ml_optional.py"]],
 }
 TASKS["all"] = (TASKS["download"] + TASKS["prepare"] + TASKS["classify"] + TASKS["join"]
-                + TASKS["analyze"] + TASKS["figures"])
+                + TASKS["analyze"] + TASKS["figures"] + TASKS["facts"])
 
 
 def main() -> int:

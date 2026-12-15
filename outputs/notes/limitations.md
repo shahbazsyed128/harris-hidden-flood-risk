@@ -1,0 +1,81 @@
+# Limitations
+
+Draft limitations text for the paper. Numbers come from `outputs/notes/phase*.md`,
+`outputs/notes/renter_exposure.md` and `outputs/tables/phase10_facts.json` (written by `src/10_facts.py`).
+
+## 1. Claims and risk ratings are tract-level, not parcel-level
+
+The two signals behind the hidden-risk flag describe a **census tract**, not a home.
+
+- **NFIP claims** are published with a block-group ID and coordinates rounded to 0.1° (about 11 km north-south), for privacy.
+  They can only be placed in a tract, and this study aggregates them to 2020 tracts. A hidden-risk flag
+  therefore means "this home is outside the FEMA 100-year floodplain in a neighbourhood with a heavy claims
+  history". It does **not** mean that this home has flooded or will flood. Homes on high ground in a flagged
+  tract are flagged too; low homes in an unflagged tract are not. This is an ecological measure and must not be
+  read as a property-level finding.
+- **Claims reflect insurance as well as flooding.** A claim requires an NFIP policy. Policy take-up is much lower
+  outside the SFHA, where insurance is not required by lenders, so claims under-count flooding exactly where this
+  study looks for hidden risk. Tracts with few policies can look safe. The rate uses residential parcels, not
+  policies, as the denominator, because policy counts by tract are not part of the claims data.
+- **The claims history is long and mixed.** Years of loss run from 1978 to 2026. Some claimed homes have since
+  been elevated, bought out or rebuilt, and flood-control projects have changed some areas. The "since 2000"
+  variant changes the hidden-risk count by only -2.7%, but no variant can account for later mitigation.
+- **The crosswalk adds uncertainty.** The census vintage of the claims' `censusGeoid` is undocumented and the IDs
+  mix 2010 and 2020 tracts. 49,721 claims with 2010 IDs were split over 2020 tracts by residential-parcel shares,
+  and 921 claims (0.54%) could not be placed. Assignments of individual claims near changed tract boundaries may
+  be wrong; county totals are not affected.
+- **Small tracts.** Tracts with fewer than 50 residential parcels cannot meet the claims trigger, because a few
+  claims would give an extreme rate. Varying this minimum (none, 25, 100) changes the hidden-risk count by
+  -9.8% to +1.1%.
+
+## 2. The National Risk Index is a national, tract-level model
+
+- The NRI rates every census tract **relative to all US tracts**. Most Harris County tracts rate high
+  nationally: the brief's original trigger (*Relatively High* or above) would flag 55.2% of all residential
+  parcels, so the main rule uses *Very High* (73 tracts). The choice is a judgement, and Table 2 shows its effect.
+- The NRI is a **modelled** risk score (expected annual loss combined with social vulnerability and community
+  resilience), not observed flooding. In Phase 9 the NRI inland flood score alone separated high-claims tracts
+  from the rest only weakly (held-out AUC 0.566 ± 0.058, where 0.5 is chance), and adding it to the model did
+  not improve it. Of the 256,821 hidden-risk parcels, 92,717 (36.1%) are flagged by the NRI trigger alone.
+  Readers should treat the NRI-only flags as a different kind of evidence (modelled national risk) from the
+  claims flags (local loss history). The web map's popup says which trigger applies to each parcel.
+- In NRI v1.20 the former *Riverine Flooding* hazard is called *Inland Flooding*; the brief's "riverine
+  flooding" is implemented with the Inland Flooding fields.
+
+## 3. FEMA flood maps are old and incomplete
+
+- The NFHL product used is dated 2026-05-17, but its 161 FIRM panels took effect between **2007-06-18 and
+  2019-11-15**; 72 panels (44.7%) date from 2007 and 98 (60.9%) took effect before 2015. Much of the map is
+  therefore older than recent major floods and much of the county's recent development.
+- FEMA maps show riverine and coastal flooding from mapped sources. They do not show flooding from overwhelmed
+  street drainage or ponding, a common cause of flooding outside mapped floodplains. In the claims data,
+  53.7% of Harris County claims were on policies rated outside the SFHA.
+- Parcels are classed by one interior point. The area-overlap check agrees on 99.65% of parcels, and
+  counting any overlap with the SFHA as "inside" changes the hidden-risk count by -5.3%. A parcel's flood zone
+  is not the same as the zone of the building on it, and is not an official determination (see 5).
+
+## 4. Data and processing
+
+- **Parcels.** HCAD outlines are approximate and not a survey. Residential status comes from the HCAD state
+  class of linked accounts; parcels with mixed or mis-coded classes may be misclassified. One account with an
+  implausible state class was treated as non-residential.
+- **Development fallback.** During development the official FEMA product could not be downloaded from outside
+  the US. All published results use the official product (fetched on a US runner, checksum in the manifest);
+  an Esri redistribution was used only for development and is flagged in every output when used.
+- **Renter extension.** ACS tenure counts are survey estimates for whole tracts with margins of error. 200 of
+  1,115 tracts (48 of the 283 hidden-risk tracts) have unreliable renter-share estimates (coefficient of
+  variation above 30%). The result says where renter households live relative to hidden-risk tracts, not that
+  any renter is at risk.
+- **Model estimate (Phase 9).** The model predicts a tract's past claims history, so it inherits every claims
+  limitation above. Most of its skill comes from the FEMA map shares (SFHA share alone: AUC 0.757; full model
+  0.762), and physical predictors alone reach 0.677. Its terrain measure is a straight-line "height above
+  nearest stream", not a hydrologically conditioned HAND. It is shown on the map as an experimental estimate,
+  off by default.
+
+## 5. Not a substitute for an official flood determination
+
+This is a research product. The map and the hidden-risk flag are **not** an official flood zone determination,
+a flood insurance rating, or a substitute for professional advice. For a property decision, a buyer or renter
+should check the current FEMA flood map (Flood Map Service Center), ask for an elevation certificate and the
+seller's or landlord's flood disclosure, and get a flood-insurance quote. The web map states this in its About
+dialog, the legend of the model layer, and the footer of every popup.
