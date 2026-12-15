@@ -121,6 +121,10 @@ The hidden-risk definition and every earlier output are unchanged.
   panel adds the renter headline from `web/data/renter_exposure.json`. The layer reads `tracts.json` and matches
   tracts by GEOID, so the vector tiles are unchanged.
 
+### Keyboard use
+Tab to the map, then use the arrow keys to pan and + / − to zoom. Press Enter for the details of the place under the
+centre cross, and Escape to close them. A search result chosen with Enter opens the details for that address.
+
 ### Layout check
 With the preview server running, `node src/08_check_layout.mjs http://localhost:8765/` checks Chromium, Firefox and
 WebKit. It sweeps widths from 320 to 2560 px with header text at 100%, 130% and 150%, using a wide font to stand

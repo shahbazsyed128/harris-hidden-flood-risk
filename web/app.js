@@ -254,8 +254,8 @@ function explanation(p, t) {
   }
   if (p.h === 1) {
     const why = [];
-    if (t?.trig_claims) why.push(`its census tract has <strong>${fmt(t.per1k)}</strong> NFIP flood-insurance claims per 1,000 homes, in the top quarter of Harris County tracts (≥ ${fmt(threshold)})`);
-    if (t?.trig_nri) why.push(`FEMA's National Risk Index rates the tract's flood risk <strong>${esc(t.nri_flood)}</strong>`);
+    if (p.t & 1) why.push(`its census tract has <strong>${fmt(t.per1k)}</strong> NFIP flood-insurance claims per 1,000 homes, in the top quarter of Harris County tracts (≥ ${fmt(threshold)})`);
+    if (p.t & 2) why.push(`FEMA's National Risk Index rates the tract's flood risk <strong>${esc(t.nri_flood)}</strong>`);
     return "This parcel is <strong>outside</strong> FEMA's 100-year floodplain, so flood insurance is usually not required here. " +
       `But ${why.join(", and ")}. Homes like this can flood: about half of Harris County's flood-insurance claims were on properties rated outside the floodplain.`;
   }
@@ -265,7 +265,7 @@ function explanation(p, t) {
 
 function popupHtml(p, t) {
   const color = p.c === 0 ? COLORS.sfha : p.h === 1 ? COLORS.hidden : COLORS.other;
-  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Elevated tract-level flood history (outside FEMA 100-year floodplain)" : "Outside the floodplain";
+  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)" : "Outside the floodplain";
   const tractRows = t ? `
       <dt>Flood claims in tract</dt><dd>${fmt(t.claims)} since 1978 · ${fmt(t.claims_2000)} since 2000</dd>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
@@ -273,42 +273,86 @@ function popupHtml(p, t) {
       <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")})</dd>
       <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>${renterHtml(t)}`
     : `<dt>Tract data</dt><dd>not available</dd>`;
+  // which criterion made the parcel orange: tiles attribute t (0 none, 1 claims, 2 NRI, 3 both), written per parcel
+  // by src/08_export.py from the same rule as the analysis
+  const trig = p.c === 0 ? "Not applicable (inside the floodplain)"
+    : p.t === 3 ? `Both: claims rate ≥ ${fmt(threshold)} per 1,000 homes and NRI rating ${esc(meta?.nri_min ?? "Very High")}`
+    : p.t === 1 ? `Claims rate (≥ ${fmt(threshold)} per 1,000 homes)`
+    : p.t === 2 ? `NRI rating (${esc(meta?.nri_min ?? "Very High")})`
+    : "Neither (claims rate below threshold, NRI rating below " + esc(meta?.nri_min ?? "Very High") + ")";
   const small = t?.small ? `<p class="limits">This tract has fewer than ${meta?.min_parcels ?? 50} homes, so its claims rate is not used for the hidden-risk flag (too few homes for a stable rate).</p>` : "";
   return `<div class="pp">
     <h3><span class="sw" style="--c:${color}"></span>${head}</h3>
     <dl>
       <dt>FEMA flood zone</dt><dd>${zoneText(p)}</dd>
+      <dt>Hidden-risk trigger</dt><dd>${trig}</dd>
       ${tractRows}
       <dt>Census tract</dt><dd>${esc(p.g)}</dd>
     </dl>
     <p class="why">${explanation(p, t)}</p>
     ${small}${renterNote(t)}
-    <p class="limits">Tract figures describe the surrounding neighbourhood, not this property. Research estimate, not an official
-      flood determination: check FEMA's Flood Map Service Center, an elevation certificate and an insurance quote.</p>
+    <p class="limits">Tract-level figures describe the neighbourhood, not this property; not an official flood determination.</p>
   </div>`;
 }
 
 const popup = new maplibregl.Popup({ maxWidth: "380px", focusAfterOpen: false });
-map.on("click", (e) => {
-  const f = map.queryRenderedFeatures(e.point, { layers: ["parcels-fill"] })[0];
+const narrow = () => window.matchMedia("(max-width: 640px)").matches;
+// Opens the popup for what is drawn at a screen point. Returns true if something was found.
+// opts.focus: move keyboard focus into the popup (used when it was opened from the keyboard or from search).
+function openAt(point, lngLat, opts = {}) {
+  const f = map.queryRenderedFeatures(point, { layers: ["parcels-fill"].filter((id) => map.getLayer(id)) })[0];
+  let html = null;
   if (f) {
     const p = { ...f.properties, c: Number(f.properties.c), h: Number(f.properties.h), t: Number(f.properties.t) };
     map.getSource("sel").setData({ type: "Feature", geometry: f.geometry, properties: {} });
-    popup.setLngLat(e.lngLat).setHTML(popupHtml(p, tracts[p.g])).addTo(map);
-    return;
+    html = popupHtml(p, tracts[p.g]);
+  } else {
+    const tf = map.queryRenderedFeatures(point, { layers: ["renters-fill", "tracts-fill"].filter((id) => map.getLayer(id)) })[0];
+    if (tf) {
+      map.getSource("sel").setData({ type: "FeatureCollection", features: [] });
+      html = tractPopupHtml(tf.properties.g);
+    }
   }
-  const tf = map.queryRenderedFeatures(e.point, { layers: ["renters-fill", "tracts-fill"].filter((id) => map.getLayer(id)) })[0];
-  if (tf) {
-    const t = tracts[tf.properties.g];
-    map.getSource("sel").setData({ type: "FeatureCollection", features: [] });
-    popup.setLngLat(e.lngLat).setHTML(`<div class="pp"><h3>Census tract ${esc(tf.properties.g)}</h3><dl>
+  if (!html) return false;
+  popup.setLngLat(lngLat).setHTML(html).addTo(map);
+  const el = popup.getElement();
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", f ? "Parcel details" : "Tract details");
+  // small screens: move the map so the popup has room above the point
+  if (narrow()) map.easeTo({ center: lngLat, offset: [0, map.getContainer().clientHeight * 0.22], duration: 300 });
+  if (opts.focus) el.querySelector(".maplibregl-popup-close-button")?.focus();
+  return true;
+}
+function tractPopupHtml(g) {
+  const t = tracts[g];
+  return `<div class="pp"><h3>Census tract ${esc(g)}</h3><dl>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t?.per1k)} (${fmt(t?.claims)} claims since 1978)</dd>
       <dt>FEMA NRI flood rating</dt><dd>${esc(t?.nri_flood ?? "n/a")}</dd>
       <dt>Residential parcels</dt><dd>${fmt(t?.parcels)}</dd>${renterHtml(t)}</dl>${renterNote(t)}
-      <p class="limits">Zoom in to see individual parcels.</p></div>`).addTo(map);
+      <p class="limits">Zoom in to see individual parcels.</p></div>`;
+}
+map.on("click", (e) => openAt(e.point, e.lngLat));
+popup.on("close", () => map.getSource("sel")?.setData({ type: "FeatureCollection", features: [] }));
+
+// keyboard: the map canvas is focusable (MapLibre: arrows pan, +/- zoom). Enter or Space opens the details for
+// what is under the centre cross (shown while the map has keyboard focus); Escape closes the popup and
+// returns focus to the map.
+const canvas = map.getCanvas();
+canvas.setAttribute("aria-describedby", "map-help");
+canvas.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  const c = map.getContainer();
+  const pt = [c.clientWidth / 2, c.clientHeight / 2];
+  if (!openAt(pt, map.unproject(pt), { focus: true })) {
+    $("#map-status").textContent = map.getZoom() < 12
+      ? "Nothing to show here at this zoom. Zoom in with the plus key to see parcels."
+      : "No residential parcel under the centre cross.";
   }
 });
-popup.on("close", () => map.getSource("sel")?.setData({ type: "FeatureCollection", features: [] }));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && popup.isOpen()) { popup.remove(); canvas.focus(); }
+});
 for (const id of ["parcels-fill", "tracts-fill", "renters-fill"]) {
   map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
@@ -347,9 +391,20 @@ form.addEventListener("submit", async (ev) => {
         marker?.remove();
         marker = new maplibregl.Marker({ color: "#191919" }).setLngLat([lon, lat]).addTo(map);
         map.flyTo({ center: [lon, lat], zoom: 16.5, essential: true });
+        // once the parcels at the address are drawn, open their details (focus moves in for keyboard users)
+        // (triggerRepaint: if the map is already idle at moveend, "idle" would otherwise not fire again)
+        map.once("moveend", () => { map.once("idle", () => {
+          if (!openAt(map.project([lon, lat]), { lng: lon, lat }, { focus: keyboard })) {
+            // e.g. the result is a street or a place rather than a house: hand the keyboard to the map
+            $("#map-status").textContent = "No residential parcel exactly at this result (it may be a street or a place). " +
+              "Click a parcel, or use the arrow keys and Enter on the map.";
+            if (keyboard) canvas.focus();
+          }
+        }); map.triggerRepaint(); });
       };
-      li.addEventListener("click", go);
-      li.addEventListener("keydown", (e) => e.key === "Enter" && go());
+      let keyboard = false;
+      li.addEventListener("click", () => { keyboard = false; go(); });
+      li.addEventListener("keydown", (e) => { if (e.key === "Enter") { keyboard = true; go(); } });
     });
   } catch (err) {
     showResults('<li class="msg">Search is unavailable right now (the open geocoder did not respond). You can still pan and zoom the map.</li>');

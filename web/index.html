@@ -30,6 +30,10 @@
   <div id="banner" class="banner" hidden></div>
   <div class="stage">
     <main id="map" aria-label="Map of residential parcels and flood risk"></main>
+    <div class="crosshair" aria-hidden="true"></div>
+    <p id="map-help" class="visually-hidden">Arrow keys pan the map, plus and minus zoom. Press Enter to show the
+      details for the place under the centre cross; Escape closes them.</p>
+    <p id="map-status" class="visually-hidden" role="status" aria-live="polite"></p>
     <details id="findings" class="findings" hidden>
       <summary>Key findings</summary>
       <div class="kf-body">
@@ -51,7 +55,7 @@
       <p class="lg-title">Parcels (zoom in)</p>
       <ul class="keys">
         <li><span class="sw" style="--c:var(--sfha)"></span>Inside FEMA 100-year floodplain</li>
-        <li><span class="sw" style="--c:var(--hidden)"></span>Elevated tract-level flood history (outside FEMA 100-year floodplain)</li>
+        <li><span class="sw" style="--c:var(--hidden)"></span>Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)</li>
         <li><span class="sw" style="--c:var(--other)"></span>Outside, no tract-level signal</li>
       </ul>
       <p class="lg-note">Grey parcels appear when you zoom in further.</p>
@@ -91,7 +95,7 @@
       has NFIP flood-insurance claims per 1,000 homes in the county's top quarter (among tracts with at least
       <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>)
       or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating. On the map these parcels
-      are orange, labelled "Elevated tract-level flood history (outside FEMA 100-year floodplain)".</p>
+      are orange, labelled "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)".</p>
     <p><strong>Limitations.</strong></p>
     <ul>
       <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighbourhood, not the

@@ -38,11 +38,25 @@ shows it next to the build ID (git commit).
 - Legend and layers (Task 5): the parcel note now reads "Grey parcels appear when you zoom in further." (grey
   parcels are in the tiles from zoom 14). The *Tract claims* layer is off by default and its colour scale shows
   only while it is on; parcels stay on. The orange class on the map (legend and popup heading) is now labelled
-  "Elevated tract-level flood history (outside FEMA 100-year floodplain)"; the method text keeps "hidden risk", and
-  the About dialog links the two.
+  "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)"; the method text keeps "hidden risk", and
+  the About dialog links the two. "or risk rating" was added after review, because 36% of these parcels
+  (92,717 of 256,821, `phase5_headline.csv`) are flagged by the NRI rating alone, which is modelled risk, not history.
 - Tract choropleth: new violet ramp with even lightness steps (OKLCH L 0.86 to 0.38). At county zoom on the light
   basemap, adjacent classes now differ by OKLab dE >= 9.3 (was 6.6) and the lowest class is visible (contrast 1.29:1
   vs 1.03:1). Opacity runs 0.8 at zoom 9 to 0.2 at zoom 14, plus thin dark tract outlines (shown only with the layer).
+- Parcel popups (Task 6):
+  - A new *Hidden-risk trigger* row: claims rate, NRI rating, both, neither, or not applicable inside the SFHA.
+    It reads the parcel's own trigger code from the tiles (`t`), and the explanation sentence now uses the same code.
+  - The limitation is now one line: "Tract-level figures describe the neighbourhood, not this property; not an
+    official flood determination."
+  - Checked in the browser for all five cases (SFHA, claims only, NRI only, both, neither).
+- Keyboard access: with the map focused (Tab), the arrow keys pan and +/- zoom (MapLibre). A centre cross appears,
+  and Enter or Space opens the details for what is under it. Focus moves to the popup's close button, and Escape
+  closes the popup and returns focus to the map. Choosing a search result opens the details for that address, or
+  announces that there is no parcel there and moves focus to the map. Popups have `role="dialog"`, and status
+  messages are announced through a live region.
+- Mobile popups: height capped (55% of the screen) with scrolling inside, a 44 px close button, the popup drawn
+  above the map controls (they used to cover its close button), and the map moves so the popup has room.
 - The map now sits inside a positioned `.stage` wrapper, so panels can overlay it without being placed in
   MapLibre's container. `git_commit()` moved into `src/common.py`.
 
