@@ -6,6 +6,11 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
+Nothing yet.
+
+## [1.0.0] - 2026-12-15
+First release, archived on Zenodo. Everything below, from Phase 1 onward, is part of it.
+
 ### Added
 - `outputs/key_findings.json`, written by `src/05_analysis.py`. It holds seven headline measures, each with a
   `how` field explaining its computation, plus the rule, version and build ID. `src/08_export.py` copies it to
@@ -117,13 +122,7 @@ shows it next to the build ID (git commit).
 - The map now sits inside a positioned `.stage` wrapper, so panels can overlay it without being placed in
   MapLibre's container. `git_commit()` moved into `src/common.py`.
 
-### Still planned
-Before the v1.0.0 release and Zenodo archive: popup checks, extended sensitivity analysis, Hurricane Harvey validation, paper figures and tables,
-performance and accessibility notes, and updated methods and limitations.
-
-## [1.0.0] - not yet tagged
-Version 1.0.0 is set in the files. The git tag and GitHub release (which trigger the Zenodo DOI) will be created
-once the items under *Unreleased* are done.
+### Earlier work in 1.0.0
 
 ### Added
 - Author, ORCID and contact details, plus a "How to cite" block (map and code, with version and build ID) in the
