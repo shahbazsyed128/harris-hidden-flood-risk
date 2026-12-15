@@ -88,6 +88,17 @@ development network.
 | Required notice | "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau." (when the API is used) |
 | Suggested citation | U.S. Census Bureau (2026). *American Community Survey 2020-2024 5-Year Estimates, Table B25003: Tenure.* Retrieved [retrieval date] from https://data.census.gov/ |
 
+## 7. Phase 9 (optional model) predictors: USGS 3DEP DEM, USGS NHD, NLCD 2021 impervious
+Downloaded with `python src/01_download.py --only dem nhd nlcd` (not part of the default download). URLs checked and files downloaded 2026-12-15; sizes and SHA-256 in `data/download_manifest.csv`.
+
+| Item | Value |
+|---|---|
+| Elevation | USGS 3D Elevation Program (3DEP), 1 arc-second (~30 m) DEM, GeoTIFF, NAD83 / NAVD88 metres. Four 1°×1° tiles covering Harris County: `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/{n30w095,n30w096,n31w095,n31w096}/USGS_1_{tile}_20260623.tif`. The dated `historical/` copies are fixed; the `current/` copies are replaced in place. Found through the TNM Access API (https://tnmaccess.nationalmap.gov/api/v1/products). |
+| Hydrography | USGS National Hydrography Dataset (NHD), high resolution, HU4 1204 *Galveston Bay-San Jacinto*, File Geodatabase: https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU4/GDB/NHD_H_1204_HU4_GDB.zip . Layers used: `NHDFlowline` (`ftype` 460 StreamRiver, 558 ArtificialPath, 336 CanalDitch, 468 Drainageway, 334 Connector) and `WBDHU4` (to check coverage: HU4 1204 covers 99.9999% of the county's tract area). The NHD is no longer updated by USGS; this is its final edition. |
+| Impervious surface | MRLC National Land Cover Database (NLCD) 2021, percent developed imperviousness (0-100), 30 m, CONUS Albers (EPSG:5070). Harris County window cut on the native grid by the MRLC WCS 2.0.1 service: `https://www.mrlc.gov/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&coverageId=mrlc_download__NLCD_2021_Impervious_L48&subset=X(-2985,114615)&subset=Y(705375,795255)&format=image/geotiff` (3,920 × 2,996 cells). Product page: https://www.mrlc.gov/data |
+| License | All three are U.S. Government works, public domain. |
+| Suggested citations | U.S. Geological Survey (2026). *1 Arc-second Digital Elevation Models (DEMs), USGS National Map 3DEP.* Retrieved 2026-12-15 from https://apps.nationalmap.gov/downloader/ · U.S. Geological Survey (2023). *National Hydrography Dataset (NHD), HU4 1204, File Geodatabase.* Retrieved 2026-12-15 from https://www.usgs.gov/national-hydrography · Dewitz, J. (2023). *National Land Cover Database (NLCD) 2021 Products* (ver. 2.0, June 2026). U.S. Geological Survey data release, https://doi.org/10.5066/P9JZ7AO3 (DOI checked 2026-12-15). Retrieved 2026-12-15 via the MRLC WCS (the service does not state which release version it serves). |
+
 ## Required attribution
 Use these credit lines wherever the map, figures or derived tables are shown. They follow the terms recorded above.
 
@@ -99,6 +110,7 @@ Use these credit lines wherever the map, figures or derived tables are shown. Th
 | OpenFEMA NFIP claims | Flood claims: OpenFEMA FIMA NFIP Redacted Claims v3. "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s)." |
 | Census TIGER/Line | Census tracts: U.S. Census Bureau, TIGER/Line Shapefiles 2020. |
 | Census ACS | Renter and owner households: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, table B25003. This product uses Census Bureau data but is not endorsed or certified by the Census Bureau. |
+| USGS 3DEP, NHD; NLCD (model estimate only) | Model predictors: USGS 3DEP 1 arc-second DEM; USGS National Hydrography Dataset; NLCD 2021 percent impervious (MRLC). |
 | Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |
 | Libraries (web map only) | MapLibre GL JS and PMTiles, both BSD-3-Clause (notices in `web/vendor/`). |
 

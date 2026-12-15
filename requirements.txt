@@ -9,3 +9,6 @@ matplotlib==3.11.2
 requests==2.34.2
 numpy==2.4.6
 scikit-learn==1.9.1
+# Phase 9 (optional model) only. rasterio 1.4.4 is the newest release with Python 3.11 wheels.
+rasterio==1.4.4
+scipy==1.17.1

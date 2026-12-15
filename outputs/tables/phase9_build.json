@@ -1,0 +1,10 @@
+{
+  "grid_cols": 3629,
+  "grid_rows": 2678,
+  "cell_m": 30.0,
+  "nhd_flowlines": 10284,
+  "stream_cells_share": 0.03252325316495552,
+  "dem_cells_missing_in_county": 0.0,
+  "imperv_cells_missing_in_county": 0.0,
+  "hu4_1204_county_share": 0.9999986023641321
+}

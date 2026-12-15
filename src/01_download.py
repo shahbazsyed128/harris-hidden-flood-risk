@@ -5,6 +5,7 @@ Usage:
     python src/01_download.py --only nri nfip # download a subset
     python src/01_download.py --force         # re-download even if present
     python src/01_download.py --nfhl-fallback esri   # see NFHL note below
+    python src/01_download.py --only dem nhd nlcd    # Phase 9 (optional model) predictors
 
 Every file is written to data/raw/<dataset>/ and logged to data/download_manifest.csv
 (tracked in git) with URL, UTC download time, byte size, SHA-256 and server Last-Modified.
@@ -62,7 +63,30 @@ SOURCES: dict[str, list[dict]] = {
         {"url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_natl.txt",
          "file": "tab20_tract20_tract10_natl.txt"},
     ],
+    # ---- Phase 9 (optional model) predictors. URLs checked 2026-12-15.
+    # USGS 3DEP 1 arc-second DEM, the four 1x1 degree tiles covering Harris County (29-31 N, 94-96 W).
+    # Dated file names under historical/ are fixed snapshots (the current/ copies are replaced in place).
+    "dem": [
+        {"url": f"https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/{t}/USGS_1_{t}_20260623.tif",
+         "file": f"USGS_1_{t}_20260623.tif"}
+        for t in ("n30w095", "n30w096", "n31w095", "n31w096")
+    ],
+    # USGS National Hydrography Dataset, HU4 1204 (Galveston Bay-San Jacinto) file geodatabase.
+    "nhd": [
+        {"url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU4/GDB/NHD_H_1204_HU4_GDB.zip",
+         "file": "NHD_H_1204_HU4_GDB.zip"},
+    ],
+    # NLCD 2021 percent developed imperviousness (30 m, EPSG:5070), Harris County window cut by the
+    # MRLC WCS 2.0.1 service (native grid, no resampling: the subset edges sit on pixel edges).
+    "nlcd": [
+        {"url": "https://www.mrlc.gov/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage"
+                "&coverageId=mrlc_download__NLCD_2021_Impervious_L48"
+                "&subset=X(-2985,114615)&subset=Y(705375,795255)&format=image/geotiff",
+         "file": "NLCD_2021_Impervious_Harris.tif"},
+    ],
 }
+# Optional datasets are only downloaded when named with --only (the core pipeline does not need them).
+OPTIONAL = {"dem", "nhd", "nlcd"}
 
 ESRI_NFHL_LAYER = ("https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/"
                    "USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0")
@@ -156,6 +180,10 @@ def check_payload(dest: Path) -> None:
             tail = f.read(4)
         if head != b"PAR1" or tail != b"PAR1":
             raise ValueError(f"{dest.name} is not a valid parquet file")
+    elif dest.suffix == ".tif":
+        with dest.open("rb") as f:
+            if f.read(4) not in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):
+                raise ValueError(f"{dest.name} is not a TIFF (server may have returned an error page)")
 
 
 # ---------------------------------------------------------------------------- NFHL fallback
@@ -205,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
 
     manifest = load_manifest()
     failures = []
-    for dataset in args.only or SOURCES:
+    for dataset in args.only or [d for d in SOURCES if d not in OPTIONAL]:
         outdir = RAW / dataset
         outdir.mkdir(parents=True, exist_ok=True)
         for item in SOURCES[dataset]:
