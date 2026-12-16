@@ -1,6 +1,6 @@
 """Assemble the section drafts in outputs/notes/ into one paper draft.
 
-Reads abstract, introduction, methods, results, discussion, limitations, conclusion and the AI disclosure,
+Reads abstract, introduction, paper_methods, results, discussion, paper_limitations, conclusion and the AI disclosure,
 plus the figure captions, Tables 1-4 and S1 and the data citations in DATA_SOURCES.md, and writes
 outputs/paper_draft.md. The section files stay the source: edit them and rerun this script.
 
@@ -67,7 +67,7 @@ def renumber(text: str, prefix: str, level: str) -> str:
 
 
 def methods() -> str:
-    text = drop_preamble((NOTES / "methods.md").read_text(encoding="utf-8"))
+    text = drop_preamble((NOTES / "paper_methods.md").read_text(encoding="utf-8"))
     return "## 2. Materials and Methods\n\n" + renumber(shift_sub(text), "2", "###") + "\n\n" + ai_block("Methods")
 
 
@@ -86,7 +86,7 @@ def discussion() -> tuple[str, str]:
 
 
 def limitations() -> str:
-    text = drop_preamble((NOTES / "limitations.md").read_text(encoding="utf-8"))
+    text = drop_preamble((NOTES / "paper_limitations.md").read_text(encoding="utf-8"))
     return "### 4.8 Limitations\n\n" + renumber(shift_sub(shift_sub(text)), "4.8", "####")
 
 
