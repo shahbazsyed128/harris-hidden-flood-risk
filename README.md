@@ -266,6 +266,15 @@ Each deployment: Actions → **Build data, tiles and site** → *Run workflow* (
 requests in the run summary). The tiles are uploaded under `v/<commit>/flood.pmtiles`, so old versions stay
 available and a new build never breaks a page that is already open.
 
+**Input check.** Some sources are published at undated URLs (HCAD's account table, the OpenFEMA claims file), so a
+fresh download can bring a newer file and shift a few counts. After the downloads, the build runs
+`src/01_verify_inputs.py`, which compares every raw file with the checksums in the committed
+`data/download_manifest.csv` and **stops the build** if one differs, naming the file. To publish with the newer file
+anyway, tick *allow changed inputs* when starting the run (the map's numbers may then differ from the paper); to
+adopt it properly, download it locally (`python src/01_download.py --only <dataset> --force`), rerun the pipeline,
+update the paper and commit the new manifest. The build downloads afresh only when its cache is empty (after a
+change to `src/01_download.py`, or when GitHub drops a cache unused for 7 days).
+
 Zenodo: sign in to Zenodo with GitHub, switch this repository on under *GitHub* in Zenodo, then publish a GitHub
 release. Attach `flood.pmtiles` (from the workflow's `build-outputs` artifact) to the Zenodo record.
 
@@ -289,6 +298,7 @@ data/derived/                   small derived results that are tracked (renter e
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
+src/01_verify_inputs.py         Phase 1: checks raw files against the committed manifest checksums (used by the site build)
 src/06_buyouts.py               HCFCD buyout lots among the parcels; results without them (optional)
 src/06_policies.py              claims per insured home: NFIP policies, take-up, Harvey claims per policy (optional)
 src/06_validation_harvey.py     Hurricane Harvey validation: pre-2017 trigger vs Harvey claims (Figure 4, Table 3)

@@ -16,6 +16,10 @@ on:
         description: "Measure the deployed site with headless Chromium"
         type: boolean
         default: true
+      allow_changed_inputs:
+        description: "Continue even if a downloaded source file differs from the committed manifest (numbers may then differ from the paper)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -75,6 +79,11 @@ jobs:
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}   # optional; without it the ACS summary file is used
         run: python src/01_download_acs.py
+      - name: Check raw inputs against the committed manifest (stops if a source file changed)
+        run: |
+          git show HEAD:data/download_manifest.csv > "$RUNNER_TEMP/manifest_committed.csv"
+          python src/01_verify_inputs.py --reference "$RUNNER_TEMP/manifest_committed.csv" \
+            ${{ inputs.allow_changed_inputs && '--warn-only' || '' }}
       - name: Phase 2 - prepare
         run: python src/02_prepare.py
       - name: Phase 3 - classify
