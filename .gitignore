@@ -20,3 +20,17 @@ Thumbs.db
 
 # Generated manuscripts (rebuild: python src/11_paper.py && python src/12_paper_docx.py)
 outputs/paper/
+
+# Paper drafts stay local until the paper is published (journal submission)
+outputs/paper_draft.md
+outputs/notes/abstract.md
+outputs/notes/introduction.md
+outputs/notes/results.md
+outputs/notes/discussion.md
+outputs/notes/conclusion.md
+outputs/notes/references.md
+outputs/notes/back_matter.md
+outputs/notes/ai_disclosure.md
+outputs/notes/cover_letter.md
+outputs/notes/reviewer_brief.md
+outputs/notes/journal_ijgi.md
