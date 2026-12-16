@@ -322,10 +322,11 @@ def tables(src: dict) -> None:
     md = ["# Table 1. Key findings for residential parcels in Harris County, Texas", ""]
     if not src["official"]:
         md += ["*Provisional: development copy of the FEMA NFHL.*", ""]
-    md += ["Hidden-risk parcels lie outside the FEMA 100-year floodplain (Special Flood Hazard Area, SFHA) in a 2020 "
-           f"census tract with at least {thr:.1f} NFIP claims per 1,000 residential parcels (the top quarter of "
-           "tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. "
-           "Parcels are placed in flood zones by an interior point. "
+    md += ["Hidden-risk parcels lie outside the Federal Emergency Management Agency (FEMA) 100-year floodplain "
+           "(Special Flood Hazard Area, SFHA) in a 2020 census tract with at least "
+           f"{thr:.1f} National Flood Insurance Program (NFIP) claims per 1,000 residential parcels (the top quarter "
+           "of tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. "
+           "Parcels are placed in flood zones by an interior point. HCAD, Harris Central Appraisal District. "
            f"Source: `outputs/key_findings.json` (build {kf['commit']}).", ""]
     md += md_table(t1)
     (TABLES / "table1_key_findings.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -417,7 +418,10 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
          f"{int(tab.get('hidden', pd.Series(dtype=int)).sum()):,} parcels.{prov}", "",
          "**Figure 3.** Architecture of the reproducible pipeline and the open web map: public data are "
          "downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarised for the paper and "
-         "exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site.", "",
+         "exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site. "
+         "HCAD, Harris Central Appraisal District; FEMA, Federal Emergency Management Agency; NFHL, National "
+         "Flood Hazard Layer; NFIP, National Flood Insurance Program; NRI, National Risk Index; ACS, American "
+         "Community Survey; TIGER, Topologically Integrated Geographic Encoding and Referencing.", "",
          "**Figure 4.** Hurricane Harvey validation. The hidden-risk flag was rebuilt from NFIP claims before 2017 "
          "only and compared with the claims tagged \"Hurricane Harvey\". (a) Harvey claims per 1,000 residential "
          "parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by "

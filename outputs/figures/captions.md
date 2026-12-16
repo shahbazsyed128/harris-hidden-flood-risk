@@ -4,7 +4,7 @@
 
 **Figure 2.** Residential parcels by FEMA flood-zone class (interior-point method). Bars outside the SFHA are split into hidden-risk parcels and parcels not flagged. Hidden-risk: 256,821 parcels.
 
-**Figure 3.** Architecture of the reproducible pipeline and the open web map: public data are downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarised for the paper and exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site.
+**Figure 3.** Architecture of the reproducible pipeline and the open web map: public data are downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarised for the paper and exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site. HCAD, Harris Central Appraisal District; FEMA, Federal Emergency Management Agency; NFHL, National Flood Hazard Layer; NFIP, National Flood Insurance Program; NRI, National Risk Index; ACS, American Community Survey; TIGER, Topologically Integrated Geographic Encoding and Referencing.
 
 **Figure 4.** Hurricane Harvey validation. The hidden-risk flag was rebuilt from NFIP claims before 2017 only and compared with the claims tagged "Hurricane Harvey". (a) Harvey claims per 1,000 residential parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by their current flood zone and 2020 tract). (b) Rate ratio, hidden-risk vs not flagged, for the primary classification (3.72) and robustness variants; grey: the all-years trigger used on the map, which includes Harvey (circular, for reference). Whiskers: 95% intervals from a cluster bootstrap over tracts.
 

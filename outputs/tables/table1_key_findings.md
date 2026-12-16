@@ -1,6 +1,6 @@
 # Table 1. Key findings for residential parcels in Harris County, Texas
 
-Hidden-risk parcels lie outside the FEMA 100-year floodplain (Special Flood Hazard Area, SFHA) in a 2020 census tract with at least 203.4 NFIP claims per 1,000 residential parcels (the top quarter of tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. Parcels are placed in flood zones by an interior point. Source: `outputs/key_findings.json` (build 99ddcb4).
+Hidden-risk parcels lie outside the Federal Emergency Management Agency (FEMA) 100-year floodplain (Special Flood Hazard Area, SFHA) in a 2020 census tract with at least 203.4 National Flood Insurance Program (NFIP) claims per 1,000 residential parcels (the top quarter of tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. Parcels are placed in flood zones by an interior point. HCAD, Harris Central Appraisal District. Source: `outputs/key_findings.json` (build 99ddcb4).
 
 | Measure | Value | Share | Definition |
 |---|---|---|---|
