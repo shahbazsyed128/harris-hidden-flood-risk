@@ -39,6 +39,7 @@ REPLACE = [
     ("Model estimate (Phase 9).", "Model estimate."),
     ("In Phase 9 the", "In the model analysis (Section 3.7) the"),
     ("as Phase 4", "as the main claims assignment"),
+    ("NFIP policies file (section 3)", "NFIP policies file (Section 5.8.3)"),
 ]
 
 
