@@ -15,8 +15,9 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   read as a property-level finding.
 - **Claims reflect insurance as well as flooding.** A claim requires an NFIP policy. Policy take-up is much lower
   outside the SFHA, where insurance is not required by lenders, so claims under-count flooding exactly where this
-  study looks for hidden risk. Tracts with few policies can look safe. The rate uses residential parcels, not
-  policies, as the denominator, because policy counts by tract are not part of the claims data.
+  study looks for hidden risk. Tracts with few policies can look safe. The rule's rate uses residential parcels, not
+  policies, as the denominator, because policies are available only from 2009 while claims start in 1978. The
+  Harvey test measures the effect of insurance take-up separately with the NFIP policies file (section 3).
 - **The claims history is long and mixed.** Years of loss run from 1978 to 2026. Some claimed homes have since
   been elevated, bought out or rebuilt, and flood-control projects have changed some areas. The "since 2000"
   variant changes the hidden-risk count by only -2.7%. Buyouts are checked with the HCFCD buyout lots
