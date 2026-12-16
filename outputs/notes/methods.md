@@ -12,15 +12,15 @@ Only public data is used:
 
 | Data | Version used | Role |
 |---|---|---|
-| HCAD parcels and appraisal accounts | October 2026 parcels; tax-year 2026 accounts | residential parcels |
-| FEMA National Flood Hazard Layer (NFHL), DFIRM 48201C | Map Service Center product dated 2026-05-17 (161 FIRM panels, effective 2007-06-18 to 2019-11-15) | 100-year (SFHA) and 500-year flood zones |
-| OpenFEMA FIMA NFIP Redacted Claims v3 | Harris County claims, years of loss 1978-2026 (170,862 claims) | flood-claims history |
-| FEMA National Risk Index (NRI) | v1.20 (December 2025), census tracts | modelled flood risk rating |
-| Census TIGER/Line tracts and 2020-2010 tract relationship file | 2020 and 2010 | analysis units; claims crosswalk |
-| ACS 5-year, table B25003 (renter extension) | 2020-2024 | renter and owner households |
-| Copernicus EMS Rapid Mapping EMSR229, AOI01 Houston, delineation v2 | radar imagery of 2017-08-28 | Harvey flood extent (validation only) |
-| USGS Harvey inundation polygon, San Jacinto basin (doi:10.5066/F7VH5N3N); USGS STN high-water marks, event 180 | 2017-08-25 to 2017-09-01; 586 Harris marks | Harvey flood extent from water levels (validation only) |
-| USGS 3DEP 1 arc-second DEM, USGS NHD (HU4 1204), NLCD 2021 impervious (Phase 9 only) | downloaded 2026-12-15 | predictors for the model estimate |
+| HCAD parcels and appraisal accounts [@hcad] | October 2026 parcels; tax-year 2026 accounts | residential parcels |
+| FEMA National Flood Hazard Layer (NFHL), DFIRM 48201C [@nfhl] | Map Service Center product dated 2026-05-17 (161 FIRM panels, effective 2007-06-18 to 2019-11-15) | 100-year (SFHA) and 500-year flood zones |
+| OpenFEMA FIMA NFIP Redacted Claims v3 [@nfip_claims] | Harris County claims, years of loss 1978-2026 (170,862 claims) | flood-claims history |
+| FEMA National Risk Index (NRI) [@nri] | v1.20 (December 2025), census tracts | modelled flood risk rating |
+| Census TIGER/Line tracts and 2020-2010 tract relationship file [@tiger] | 2020 and 2010 | analysis units; claims crosswalk |
+| ACS 5-year, table B25003 (renter extension) [@acs] | 2020-2024 | renter and owner households |
+| Copernicus EMS Rapid Mapping EMSR229, AOI01 Houston, delineation v2 [@copernicus] | radar imagery of 2017-08-28 | Harvey flood extent (validation only) |
+| USGS Harvey inundation polygon, San Jacinto basin [@usgs_harvey]; USGS STN high-water marks, event 180 [@usgs_stn] | 2017-08-25 to 2017-09-01; 586 Harris marks | Harvey flood extent from water levels (validation only) |
+| USGS 3DEP 1 arc-second DEM [@dem], USGS NHD (HU4 1204) [@nhd], NLCD 2021 impervious [@nlcd] (Phase 9 only) | downloaded 2026-12-15 | predictors for the model estimate |
 
 All layers are projected to NAD83 / Texas State Mapping System (EPSG:3081) for analysis. Web outputs are in
 WGS 84 (EPSG:4326).
@@ -116,7 +116,7 @@ claims only, thresholds P66.7 and P90, adding the NRI trigger, and only tracts w
 on FIRM panels effective before Harvey. A tract-level version that uses no claim flood zone gives 4.78. The
 all-years trigger shown on the map gives 4.97, but it includes Harvey and is reported only to size that circularity.
 
-**Claims per insured home.** `src/06_policies.py` (optional, OpenFEMA NFIP Redacted Policies v3, 4,952,201 Harris
+**Claims per insured home.** `src/06_policies.py` (optional, OpenFEMA NFIP Redacted Policies v3 [@nfip_policies], 4,952,201 Harris
 records from 2009) counts residential policies in force (`policyCount`, effective date ≤ day < termination date)
 on 25 August 2017, placed in 2020 tracts with the same functions as the claims. Outside the SFHA, flagged tracts had
 270 residential policies per 1,000 parcels and other tracts 137. Harvey claims per 1,000 policies in force were 198
@@ -140,7 +140,7 @@ the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels
 share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
 (1.98-6.53); within 500 m, 2.79 (1.80-4.18).
 
-**Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots to the residential parcels by HCAD account and
+**Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots [@hcfcd] to the residential parcels by HCAD account and
 by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them
 leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 256,820 (published
 256,821). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718

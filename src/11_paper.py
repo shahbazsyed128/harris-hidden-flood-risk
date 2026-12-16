@@ -130,8 +130,51 @@ def back_matter() -> str:
     return text.replace("{AI_ACKNOWLEDGMENT}", ai_block("Acknowledgments"))
 
 
+def load_references() -> dict[str, str]:
+    """Entries of references.md: lines '- **key**: text'."""
+    text = (NOTES / "references.md").read_text(encoding="utf-8")
+    return dict(re.findall(r"^- \*\*([\w-]+)\*\*: (.+)$", text, flags=re.M))
+
+
+def cite_label(nums: list[int]) -> str:
+    """[1], [1,3], [1–3]: consecutive runs of three or more become ranges."""
+    nums = sorted(set(nums))
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(f"{nums[i]}–{nums[j]}" if j - i >= 2 else ",".join(map(str, nums[i:j + 1])))
+        i = j + 1
+    return "[" + ",".join(out) + "]"
+
+
+def number_citations(text: str) -> str:
+    """Replace [@key; @key2] with numbers in order of first citation and fill {REFERENCES}."""
+    refs = load_references()
+    order: dict[str, int] = {}
+    pattern = re.compile(r"\[@([^\]]+)\]")
+
+    def repl(m: re.Match) -> str:
+        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+        missing = [k for k in keys if k not in refs]
+        if missing:
+            raise SystemExit(f"cited but not in references.md: {missing}")
+        for k in keys:
+            order.setdefault(k, len(order) + 1)
+        return cite_label([order[k] for k in keys])
+
+    text = pattern.sub(repl, text)
+    unused = sorted(set(refs) - set(order))
+    if unused:
+        print(f"note: in references.md but not cited: {unused}")
+    lines = [f"{n}. {refs[k]}" for k, n in sorted(order.items(), key=lambda kv: kv[1])]
+    print(f"{len(order)} references cited")
+    return text.replace("{REFERENCES}", "## References\n\n" + "\n".join(lines))
+
+
 def main() -> None:
-    disc, disc_refs = discussion()
+    disc, _ = discussion()
     parts = [
         f"# {TITLE}",
         AUTHOR,
@@ -145,8 +188,7 @@ def main() -> None:
         limitations(),
         body("conclusion.md"),
         back_matter(),
-        "## References\n\n*To convert to numbered ACS style ([1], [2], ...) before or at revision.*\n\n"
-        "### Literature and statutes\n\n" + disc_refs + "\n\n### Data\n\n" + data_citations(),
+        "{REFERENCES}",
         "## Figure captions\n\n" + captions(),
         "## Tables\n\n" + "\n\n".join(table(f"table{i}" + n) for i, n in
                                       [(1, "_key_findings.md"), (2, "_sensitivity.md"),
@@ -156,6 +198,7 @@ def main() -> None:
     text = "\n\n".join(p.strip() for p in parts) + "\n"
     for old, new in REPLACE:
         text = text.replace(old, new)
+    text = number_citations(text)
     OUT.write_text(text, encoding="utf-8")
     words = len(re.findall(r"\b\w+\b", text.split("## Supplementary Materials")[0]))
     print(f"wrote {OUT.relative_to(ROOT)} ({words:,} words of main text, abstract to conclusions)")
