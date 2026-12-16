@@ -97,13 +97,50 @@ def ai_block(name: str) -> str:
     return re.split(r"^## ", block, maxsplit=1, flags=re.M)[0].strip()
 
 
+FIG_FILES = {1: "fig1_map_sfha_vs_hidden", 2: "fig2_parcels_by_class", 3: "fig3_architecture",
+             4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden", 6: "phase9_ml_importance",
+             7: "phase9_ml_estimate_map"}
+
+
 def captions() -> str:
+    """Captions with the figure file in a trailing comment, e.g. '<!-- file: fig3_architecture -->'."""
     out = []
     for name in ("captions.md", "captions_renters.md"):
         for line in (FIGS / name).read_text(encoding="utf-8").splitlines():
             if line.startswith("**Figure"):
                 out.append(line)
-    return "\n\n".join(out + MODEL_CAPTIONS)
+    out += MODEL_CAPTIONS
+    tagged = []
+    for c in out:
+        n = int(re.match(r"\*\*Figure (\d+)", c).group(1))
+        tagged.append(f"{c} <!-- file: {FIG_FILES[n]} -->")
+    return "\n\n".join(tagged)
+
+
+FIG_REF = re.compile(r"\b(Figures?) (\d+(?:[a-z]\b)?(?:(?:, | and | or |–|-)\d+(?:[a-z]\b)?)*)")
+
+
+def renumber_figures(text: str) -> str:
+    """MDPI numbers figures in order of first citation in the main text: renumber every 'Figure N' to match."""
+    main = text.split("## Supplementary Materials")[0]
+    order: dict[int, int] = {}
+    for m in FIG_REF.finditer(main):
+        for n in re.findall(r"\d+", m.group(2)):
+            order.setdefault(int(n), len(order) + 1)
+    for n in FIG_FILES:  # figures never cited keep their place at the end
+        order.setdefault(n, len(order) + 1)
+    if any(k != v for k, v in order.items()):
+        print("figure numbers (files -> paper): " + ", ".join(f"{k}->{v}" for k, v in sorted(order.items())))
+
+    def repl(m: re.Match) -> str:
+        return m.group(1) + " " + re.sub(r"\d+", lambda d: str(order[int(d.group(0))]), m.group(2))
+
+    text = FIG_REF.sub(repl, text)
+    # captions in paper order
+    head, _, rest = text.partition("## Figure captions\n\n")
+    caps, sep, tail = rest.partition("\n\n## Tables")
+    items = sorted(caps.strip().split("\n\n"), key=lambda c: int(re.match(r"\*\*Figure (\d+)", c).group(1)))
+    return head + "## Figure captions\n\n" + "\n\n".join(items) + sep + tail
 
 
 def table(name: str) -> str:
@@ -199,6 +236,7 @@ def main() -> None:
     for old, new in REPLACE:
         text = text.replace(old, new)
     text = number_citations(text)
+    text = renumber_figures(text)
     OUT.write_text(text, encoding="utf-8")
     words = len(re.findall(r"\b\w+\b", text.split("## Supplementary Materials")[0]))
     print(f"wrote {OUT.relative_to(ROOT)} ({words:,} words of main text, abstract to conclusions)")

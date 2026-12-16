@@ -17,3 +17,6 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# Generated manuscripts (rebuild: python src/11_paper.py && python src/12_paper_docx.py)
+outputs/paper/

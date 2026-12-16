@@ -180,6 +180,7 @@ Brier score and permutation importance are computed on held-out folds.
 
 ## 9. Reproducibility
 
-Every step is a script; there are no manual GIS steps. Package versions are pinned (Python 3.11). `src/01_download.py`
+Figure 3 shows the pipeline from public downloads to the web map. Every step is a script; there are no
+manual GIS steps. Package versions are pinned (Python 3.11). `src/01_download.py`
 records the URL, time, size and SHA-256 checksum of each raw file. `make all` (or `python tasks.py all` on Windows)
 rebuilds every table and figure, and a GitHub Actions workflow rebuilds the web map from scratch.

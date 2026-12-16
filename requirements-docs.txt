@@ -1,0 +1,4 @@
+# Optional: tools for the Word manuscript (src/12_paper_docx.py). Not needed for the analysis.
+pypandoc_binary==1.17
+python-docx==1.2.0
+lxml==6.2.1
