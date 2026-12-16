@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the web map, please cite it as below. Please also credit the data publishers listed in DATA_SOURCES.md."
-title: "Hidden Flood Risk Outside the Floodplain: Harris County, Texas"
+title: "Hidden Flood Risk Outside the Floodplain: A Reproducible Tract-Based Flag and Open Parcel Web Map for Harris County, Texas"
 abstract: >-
   Research code and open web map that identify residential parcels in Harris County, Texas that lie outside
   the FEMA 100-year floodplain (Special Flood Hazard Area) but in census tracts with a significant NFIP
