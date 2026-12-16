@@ -21,4 +21,5 @@ All scripts are in the code archive (https://doi.org/10.5281/zenodo.25237213). `
 | 07_figures.py, 07_figures_renters.py, 07_tables_paper.py | Figures and tables | outputs/figures/, outputs/tables/ |
 | 08_export.py, 08_tiles.sh | Web export and PMTiles vector tiles | web/data/ |
 | 09_ml_optional.py | Model estimate with spatial cross-validation | outputs/tables/phase9_*.csv |
+| 09_ml_harvey.py | Harvey test of the model estimate (trained on pre-2017 claims) | outputs/ml_harvey_summary.json |
 | 10_facts.py | Facts quoted in the limitations | outputs/tables/phase10_facts.json |

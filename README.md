@@ -287,6 +287,10 @@ spatial: whole clusters of neighbouring tracts are held out. Held-out AUC (spati
 terrain, streams, impervious and FEMA map; 0.677 without the FEMA map; the SFHA share alone scores 0.757. Details:
 [outputs/notes/phase9_ml.md](outputs/notes/phase9_ml.md).
 
+`src/09_ml_harvey.py` gives the model the flag's Harvey test: trained on the pre-2017 claims trigger, its top quarter
+of tracts had 1.71 times as many Harvey claims per home outside the SFHA as the other tracts (95% CI 1.24-2.32),
+against 3.72 for the pre-2017 claims flag. Details: [outputs/notes/phase9_ml_harvey.md](outputs/notes/phase9_ml_harvey.md).
+
 The web map shows the out-of-fold estimate as **Model estimate (experimental)**, off by default and labelled as an
 estimate, not an official determination. The estimates are committed in `data/derived/ml_estimate.csv`, so the
 web build does not re-run the model.
@@ -306,6 +310,7 @@ src/06_renter_exposure.py       renter extension: renter vs owner households in 
 src/07_figures_renters.py       renter extension: Figure 5
 src/02_prepare.py ... 09_*.py   Phases 2-9
 src/09_ml_optional.py           Phase 9: tract model estimate (spatial CV, AUC, permutation importance)
+src/09_ml_harvey.py             Phase 9: Harvey test of the model estimate (trained on pre-2017 claims)
 src/10_facts.py                 Phase 10: facts for the write-up (FEMA map panel dates, claims years)
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)

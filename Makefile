@@ -71,6 +71,7 @@ mldata:
 
 ml: mldata
 	$(PYTHON) src/09_ml_optional.py
+	$(PYTHON) src/09_ml_harvey.py
 
 policies:
 	$(PYTHON) src/01_download.py --only nfip_policies

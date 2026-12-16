@@ -1,0 +1,31 @@
+variant,group,harvey_claims,pct_of_harvey_claims,residential_parcels,claims_per_1000_parcels,ci95_low,ci95_high
+pre-2017 claims flag (the paper's primary test),SFHA,25328.000000,51.714070,97258.000000,260.420737,225.074577,298.281704
+pre-2017 claims flag (the paper's primary test),hidden risk,9090.193614,18.560127,162803.000000,55.835541,45.502669,67.481565
+pre-2017 claims flag (the paper's primary test),neither,13927.806386,28.437443,927411.000000,15.017944,13.150363,17.053744
+pre-2017 claims flag (the paper's primary test),zone unknown,631.000000,1.288360,,,,
+pre-2017 claims flag (the paper's primary test),ratio hidden / neither,,,,3.717922,2.953524,4.690315
+"top quarter by model, physical predictors (set P)",SFHA,25328.000000,51.714070,97258.000000,260.420737,225.565929,298.151448
+"top quarter by model, physical predictors (set P)",hidden risk,5904.964898,12.056608,207519.000000,28.455057,20.990756,37.615886
+"top quarter by model, physical predictors (set P)",neither,17113.035102,34.940962,882695.000000,19.387257,17.036649,22.016478
+"top quarter by model, physical predictors (set P)",zone unknown,631.000000,1.288360,,,,
+"top quarter by model, physical predictors (set P)",ratio hidden / neither,,,,1.467720,1.050234,1.993915
+"top quarter by model, physical predictors + FEMA zone shares (set A)",SFHA,25328.000000,51.714070,97258.000000,260.420737,226.438277,297.778026
+"top quarter by model, physical predictors + FEMA zone shares (set A)",hidden risk,5047.299882,10.305449,153814.000000,32.814307,24.653044,43.179385
+"top quarter by model, physical predictors + FEMA zone shares (set A)",neither,17970.700118,36.692121,936400.000000,19.191265,16.723763,21.860579
+"top quarter by model, physical predictors + FEMA zone shares (set A)",zone unknown,631.000000,1.288360,,,,
+"top quarter by model, physical predictors + FEMA zone shares (set A)",ratio hidden / neither,,,,1.709856,1.238757,2.322533
+top quarter by SFHA share alone (no model),SFHA,25328.000000,51.714070,97258.000000,260.420737,224.953036,298.904710
+top quarter by SFHA share alone (no model),hidden risk,5549.426572,11.330679,185061.000000,29.987013,21.902824,40.021160
+top quarter by SFHA share alone (no model),neither,17468.573428,35.666891,905153.000000,19.299028,16.934110,22.049801
+top quarter by SFHA share alone (no model),zone unknown,631.000000,1.288360,,,,
+top quarter by SFHA share alone (no model),ratio hidden / neither,,,,1.553809,1.096278,2.140915
+"top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",SFHA,7426.981337,34.617863,42793.000000,173.555987,139.739329,210.851753
+"top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",hidden risk,2019.002957,9.410764,90273.000000,22.365524,14.218422,33.302150
+"top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",neither,11804.533740,55.022049,836261.000000,14.115849,12.235541,16.134449
+"top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",zone unknown,203.669743,0.949324,,,,
+"top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",ratio hidden / neither,,,,1.584426,0.994409,2.443082
+"top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",SFHA,7426.981337,34.617863,42793.000000,173.555987,141.304271,209.847239
+"top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",hidden risk,2581.577891,12.032979,157242.000000,16.417865,12.439116,21.898116
+"top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",neither,11241.958806,52.399834,769292.000000,14.613383,12.444924,16.778196
+"top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",zone unknown,203.669743,0.949324,,,,
+"top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",ratio hidden / neither,,,,1.123481,0.816350,1.576586
