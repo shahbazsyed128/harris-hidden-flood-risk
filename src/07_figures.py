@@ -1,4 +1,4 @@
-"""Phase 7 - paper figures (300 dpi PNG + SVG) and Tables 1-3.
+"""Phase 7 - paper figures (600 dpi PNG + SVG) and Tables 1-3.
 
   outputs/figures/fig1_map_sfha_vs_hidden.{png,svg}   hexbin maps, SFHA vs hidden-risk parcels, with a parcel-level
                                                       inset of northeast Houston (panel c)
@@ -42,7 +42,7 @@ INSET_LONLAT = (-95.36, 29.78, -95.18, 29.92)
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": AXIS, "svg.fonttype": "none",
-    "savefig.dpi": 300, "figure.dpi": 100,
+    "savefig.dpi": 600, "figure.dpi": 100,
     "svg.hashsalt": "harris-hidden-flood-risk",  # fixed SVG element IDs, so reruns give identical files
 })
 

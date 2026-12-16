@@ -1,4 +1,4 @@
-"""Renter exposure - paper figure (300 dpi PNG + SVG). Run after src/06_renter_exposure.py.
+"""Renter exposure - paper figure (600 dpi PNG + SVG). Run after src/06_renter_exposure.py.
 
   outputs/figures/fig5_renter_share_hidden.{png,svg}   renter share of households in hidden-risk tracts
   outputs/figures/captions_renters.md                  caption for Figure 5 (Table 4: outputs/tables/table4_*)
@@ -30,7 +30,7 @@ INK, INK2, AXIS, OTHER = "#191919", "#666666", "#c2c2c2", "#e9e9e9"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
-    "axes.edgecolor": AXIS, "svg.fonttype": "none", "savefig.dpi": 300, "figure.dpi": 100,
+    "axes.edgecolor": AXIS, "svg.fonttype": "none", "savefig.dpi": 600, "figure.dpi": 100,
     "hatch.color": "#ffffff", "hatch.linewidth": 0.7,
     "svg.hashsalt": "harris-hidden-flood-risk",  # fixed SVG element IDs, so reruns give identical files
 })

@@ -105,7 +105,7 @@ BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": AXIS, "svg.fonttype": "none",
-    "savefig.dpi": 300, "figure.dpi": 100,
+    "savefig.dpi": 600, "figure.dpi": 100,
 })
 
 
@@ -294,8 +294,8 @@ def save(fig, name: str) -> None:
     print(f"wrote outputs/figures/{name}.png/.svg")
 
 
-def fig_importance(imp: pd.DataFrame, auc: pd.DataFrame) -> None:
-    s = imp.groupby(["features", "feature"]).auc_drop.agg(["mean", "std"]).reset_index()
+def fig_importance(s: pd.DataFrame, auc: pd.DataFrame) -> None:
+    """s: importance summary with columns features, feature, mean, std (as in phase9_importance.csv)."""
     order = (s[s.features == "B"].sort_values("mean").feature.tolist())
     fig, ax = plt.subplots(figsize=(6.6, 5.2))
     yy = np.arange(len(order))
@@ -351,7 +351,18 @@ def fig_map(tracts: gpd.GeoDataFrame, ml: pd.DataFrame) -> None:
 
 
 # ---------------------------------------------------------------------------- main
+def redraw_figures() -> int:
+    """Redraw the two figures from the saved outputs, without rerunning the model."""
+    tracts = gpd.read_parquet(PROCESSED / "tracts_risk.parquet").to_crs(CRS).reset_index(drop=True)
+    ml = pd.read_csv(ROOT / "data" / "derived" / "ml_estimate.csv", dtype={"GEOID": str})
+    fig_importance(pd.read_csv(TABLES / "phase9_importance.csv"), pd.read_csv(TABLES / "phase9_auc.csv"))
+    fig_map(tracts, ml)
+    return 0
+
+
 def main() -> int:
+    if "--figures" in sys.argv[1:]:
+        return redraw_figures()
     rule = HiddenRiskRule()
     tracts = gpd.read_parquet(PROCESSED / "tracts_risk.parquet").to_crs(CRS).reset_index(drop=True)
     thr = claims_threshold(tracts, rule)
@@ -421,7 +432,7 @@ def main() -> int:
     imp.to_csv(TABLES / "phase9_importance.csv", index=False, float_format="%.6g")
     coefs.to_csv(TABLES / "phase9_logit_coef.csv", index=False, float_format="%.6g")
 
-    fig_importance(imps, auc)
+    fig_importance(imp, auc)
     fig_map(tracts, ml)
 
     # how the estimate relates to the rule's tracts (descriptive)
