@@ -115,13 +115,18 @@ def table_blocks(text: str) -> dict[str, str]:
 def place_after_first_citation(body: list[str], kind: str, items: dict[int, str]) -> list[str]:
     """Insert each figure/table after the first block (paragraph, list or table) that cites it."""
     body = list(body)
+    placed: set[int] = set()  # ids of inserted items: a later item cited in the same paragraph goes after them
     for n in sorted(items):
         pat = re.compile(rf"\b{kind}s? (?:\d+[a-z]?(?:,| and| or|–|-) ?)*{n}\b(?!\.\d)")
         for i, b in enumerate(body):
-            if b.startswith("#"):
+            if b.startswith("#") or id(b) in placed:
                 continue
             if pat.search(b):
-                body.insert(i + 1, items[n])
+                j = i + 1
+                while j < len(body) and id(body[j]) in placed:
+                    j += 1
+                body.insert(j, items[n])
+                placed.add(id(items[n]))
                 break
         else:
             print(f"warning: {kind} {n} is not cited in the text; appended at the end of Results")
@@ -184,6 +189,9 @@ def restyle(doc: Document) -> None:
     for p in doc.paragraphs:
         pstyle = p._p.pPr.pStyle.val if p._p.pPr is not None and p._p.pPr.pStyle is not None else ""
         if pstyle.startswith("MDPI"):
+            if "tablecaption" in pstyle.replace("_", ""):  # style ID, e.g. MDPI41tablecaption: caption stays with its table
+                p.paragraph_format.keep_with_next = True
+                p.paragraph_format.keep_together = True
             continue
         h = re.fullmatch(r"Heading(\d)", pstyle)
         if h:  # the template has no Word heading styles; pandoc's "## " is Heading2
@@ -198,6 +206,10 @@ def restyle(doc: Document) -> None:
             p.style = doc.styles[STYLE_MAP[name]]
     for t in doc.tables:
         t.style = doc.styles["MDPI_4.1_three_line_table"]
+        for row in t.rows[:2]:  # header row stays with the first data row (and so with the caption)
+            for cell in row.cells:
+                for q in cell.paragraphs:
+                    q.paragraph_format.keep_with_next = True
         for row in t.rows:
             for cell in row.cells:
                 for p in cell.paragraphs:

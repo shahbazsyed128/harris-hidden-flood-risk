@@ -24,6 +24,7 @@ outputs/paper/
 # Paper drafts stay local until the paper is published (journal submission)
 outputs/paper_draft.md
 outputs/paper_draft_model_supplement.md
+outputs/paper_draft_model_main.md
 outputs/notes/abstract.md
 outputs/notes/introduction.md
 outputs/notes/results.md

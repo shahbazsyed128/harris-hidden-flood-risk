@@ -4,7 +4,9 @@ Reads abstract, introduction, paper_methods, results, discussion, paper_limitati
 plus the figure captions, Tables 1-4 and S1 and the data citations in DATA_SOURCES.md, and writes
 outputs/paper_draft.md. The section files stay the source: edit them and rerun this script.
 
-    python src/11_paper.py
+    python src/11_paper.py                    # model estimate in the supplement (Text S1, Table S3): the submitted version
+    python src/11_paper.py --model-in-main    # model estimate in the main text (Sections 2.8, 3.7, Table 6)
+                                              #   -> outputs/paper_draft_model_main.md
 """
 from __future__ import annotations
 
@@ -184,16 +186,33 @@ MODEL_ALT = re.compile(r"<!-- model:alt (.*?) -->", flags=re.S)
 
 
 def model_to_supplement(text: str) -> tuple[str, str]:
-    """B19 variant: cut the model blocks (marked in the drafts) out of the main text, return them for the supplement."""
+    """B19: cut the model blocks (marked in the drafts) out of the main text and return them as Supplementary Text S1.
+
+    Subsections after the removed ones are renumbered, and every "Section X.Y" reference follows: references to a
+    removed subsection point to Text S1. The model table (Table 6 in the main-text version) becomes Table S3."""
+    head = re.compile(r"^### ([23])\.(\d+) ", flags=re.M)
+    removed = {f"{m.group(1)}.{m.group(2)}" for b in MODEL_BLOCK.finditer(text) for m in head.finditer(b.group(1))}
     moved = [m.group(1).strip() for m in MODEL_BLOCK.finditer(text)]
     text = MODEL_BLOCK.sub("", text)
     text = MODEL_ALT.sub(lambda m: m.group(1).strip(), text)
-    for prefix, level in (("2", "###"), ("3", "###")):  # renumber subsections after the removed ones
-        counter = iter(range(1, 100))
-        text = re.sub(rf"^{level} {prefix}\.\d+ ", lambda m: f"{level} {prefix}.{next(counter)} ", text, flags=re.M)
-    supp = "### Supplementary Text S1. Model estimate\n\n" + "\n\n".join(
-        re.sub(r"^#+ .*$", "", b, flags=re.M).strip() for b in moved)
-    return text, supp
+    old = [f"{m.group(1)}.{m.group(2)}" for m in head.finditer(text)]
+    new, count = {}, {}
+    for o in old:
+        sec = o.split(".")[0]
+        count[sec] = count.get(sec, 0) + 1
+        new[o] = f"{sec}.{count[sec]}"
+    text = head.sub(lambda m: f"### {new[m.group(1) + '.' + m.group(2)]} ", text)
+    ref = re.compile(r"Section (\d+\.\d+)")
+    text = ref.sub(lambda m: "Supplementary Text S1" if m.group(1) in removed
+                   else f"Section {new.get(m.group(1), m.group(1))}", text)
+    labels = ["", "**Results.** ", "**Interpretation.** "]
+    blocks = [re.sub(r"^#+ .*$", "", b, flags=re.M).strip() for b in moved]
+    blocks = [(labels[i] if i < len(labels) else "") + re.sub(r"^Second, (\w)", lambda m: m.group(1).upper(), b)
+              for i, b in enumerate(blocks)]
+    supp = "### Supplementary Text S1. Model estimate\n\n" + "\n\n".join(blocks)
+    supp = ref.sub(lambda m: f"Section {new.get(m.group(1), m.group(1))}" if m.group(1) not in removed
+                   else f"Section {m.group(1)}", supp)
+    return text.replace("(Table 6)", "(Table S3)"), supp.replace("Table 6", "Table S3")
 
 
 def data_citations() -> str:
@@ -282,13 +301,21 @@ def main() -> None:
     ]
     text = "\n\n".join(p.strip() for p in parts) + "\n"
     out = OUT
-    if "--model-in-supplement" in sys.argv:
+    if "--model-in-main" not in sys.argv:
         text, supp = model_to_supplement(text)
+        # the model table moves from the main tables (Table 6) to the end of the supplementary tables (Table S3)
+        k = text.index("### Table 6.")
+        table6 = text[k:text.index("## Supplementary material")].strip()
+        text = text[:k].rstrip() + "\n\n" + text[text.index("## Supplementary material"):]
         text = text.replace("## Supplementary material\n\n", "## Supplementary material\n\n" + supp + "\n\n")
-        out = OUT.with_name("paper_draft_model_supplement.md")
+        text = text.rstrip() + "\n\n" + table6.replace("### Table 6.", "### Table S3.") + "\n"
     else:
         text = MODEL_BLOCK.sub(lambda m: m.group(1), text)
         text = MODEL_ALT.sub("", text)
+        text = re.sub(r"Text S1: Model estimate; ", "", text)
+        text = re.sub(r"; Table S3: Held-out performance of the model estimate", "", text)
+        text = re.sub(r" References \[[^\]]+\] are cited in the Supplementary Materials\.", "", text)
+        out = OUT.with_name("paper_draft_model_main.md")
     for old, new in REPLACE:
         text = text.replace(old, new)
     text = number_citations(text)
