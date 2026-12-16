@@ -1,6 +1,6 @@
-"""Extra paper tables built from saved outputs (no recomputation).
+"""Extra paper tables built from saved outputs (the trigger table re-applies the shared rule to the parcels).
 
-  outputs/tables/table_triggers.{csv,md}      hidden-risk parcels by trigger and FEMA class (phase5_hidden_by_trigger.csv)
+  outputs/tables/table_triggers.{csv,md}      hidden-risk parcels by FEMA class, and what an NRI trigger would add
   outputs/tables/table_model_auc.{csv,md}     held-out AUC and Brier score by model (phase9_auc.csv)
   outputs/tables/tableS2_scripts.md           scripts and the outputs they write (supplementary Table S2)
 
@@ -29,25 +29,36 @@ def md_table(df: pd.DataFrame) -> list[str]:
 
 
 def triggers() -> None:
-    t = pd.read_csv(TABLES / "phase5_hidden_by_trigger.csv")
-    order = {"claims only": "Claims only", "NRI only": "NRI only", "claims + NRI": "Both"}
-    total = t.parcels.sum()
+    """Main definition (claims trigger) by FEMA class, and the parcels an NRI 'Very High' trigger would add
+    (the definition used before December 2026), both from the shared rule engine (src/common.py)."""
+    import sys
+    from dataclasses import replace
+    sys.path.insert(0, str(ROOT / "src"))
+    from common import PROCESSED, HiddenRiskRule, apply_rule
+    parcels = pd.read_parquet(PROCESSED / "parcels_risk.parquet")
+    tracts = pd.read_parquet(PROCESSED / "tracts_risk.parquet").drop(columns="geometry")
+    main_rule = HiddenRiskRule()
+    old_rule = replace(main_rule, use_nri=True)
+    a, b = apply_rule(parcels, tracts, main_rule), apply_rule(parcels, tracts, old_rule)
+    thr = a.attrs["claims_threshold"]
+    groups = [("Main definition: claims trigger", a.hidden_risk),
+              ("Added by an NRI Very High trigger (not flagged)", b.hidden_risk & ~a.hidden_risk),
+              ("Claims OR NRI Very High (definition before December 2026)", b.hidden_risk)]
     rows = []
-    for key, label in order.items():
-        s = t[t.trigger == key]
-        n = int(s.parcels.sum())
-        rows.append({"Trigger": label, "Parcels": f"{n:,}", "Share of flagged (%)": r(100 * n / total, 1),
-                     "Minimal-hazard area": f"{int(s[s.class_point == 'MINIMAL'].parcels.sum()):,}",
-                     "500-year zone": f"{int(s[s.class_point == 'ZONE_500YR'].parcels.sum()):,}"})
-    rows.append({"Trigger": "All hidden-risk parcels", "Parcels": f"{int(total):,}", "Share of flagged (%)": "100.0",
-                 "Minimal-hazard area": f"{int(t[t.class_point == 'MINIMAL'].parcels.sum()):,}",
-                 "500-year zone": f"{int(t[t.class_point == 'ZONE_500YR'].parcels.sum()):,}"})
+    for label, m in groups:
+        cls = a.loc[m, "class_point"]
+        rows.append({"Parcels outside the SFHA": label, "Parcels": f"{int(m.sum()):,}",
+                     "% of residential": r(100 * m.sum() / len(a), 1),
+                     "Tracts": f"{a.loc[m, 'GEOID'].nunique():,}",
+                     "Minimal-hazard area": f"{int((cls == 'MINIMAL').sum()):,}",
+                     "500-year zone": f"{int((cls == 'ZONE_500YR').sum()):,}"})
     df = pd.DataFrame(rows)
     df.to_csv(TABLES / "table_triggers.csv", index=False)
-    md = ["# Table. Hidden-risk parcels by trigger and FEMA flood-zone class", "",
-          "Claims: the tract has at least 203.4 NFIP claims per 1,000 residential parcels (top quarter of tracts with "
-          "at least 50 residential parcels). NRI: the tract's National Risk Index flood rating is Very High. FEMA "
-          "class by the parcel's interior point; all parcels are outside the SFHA.", ""]
+    md = ["# Table. Hidden-risk parcels by FEMA flood-zone class, and the parcels an NRI trigger would add", "",
+          f"Claims trigger: the tract has at least {thr:.1f} NFIP claims per 1,000 residential parcels (top quarter "
+          "of tracts with at least 50 residential parcels). NRI: the tract's National Risk Index flood rating (higher "
+          "of inland and coastal) is Very High; it is not part of the main definition. FEMA class by the parcel's "
+          "interior point; all parcels are outside the SFHA. Tracts: tracts containing at least one such parcel.", ""]
     (TABLES / "table_triggers.md").write_text("\n".join(md + md_table(df)) + "\n", encoding="utf-8")
 
 
@@ -85,7 +96,7 @@ SCRIPTS = [
     ("04_join_risk.py", "Claims crosswalk to 2020 tracts; claims per 1,000 parcels; NRI ratings",
      "outputs/tables/phase4_*.csv"),
     ("common.py", "The hidden-risk rule (one implementation used by every step)", "-"),
-    ("05_analysis.py", "Hidden-risk counts by trigger and class; where claims fall", "outputs/key_findings.json"),
+    ("05_analysis.py", "Hidden-risk counts by FEMA class; where claims fall", "outputs/key_findings.json"),
     ("06_sensitivity.py, 06_sensitivity_grid.py", "One-parameter variants; 12-run grid",
      "outputs/tables/phase6_sensitivity.csv, sensitivity.csv"),
     ("06_validation_harvey.py", "Hurricane Harvey test: claims, Copernicus, USGS", "outputs/validation_summary.json"),

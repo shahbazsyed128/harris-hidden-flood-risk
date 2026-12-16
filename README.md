@@ -7,8 +7,9 @@
 This repository holds the research code for a peer-reviewed GIS paper. The paper asks:
 
 1. How many residential parcels in Harris County lie **outside** the FEMA 100-year floodplain (SFHA) but in census
-   tracts with a significant NFIP claims history or a high FEMA National Risk Index flood rating ("hidden-risk"
-   parcels)?
+   tracts with a heavy NFIP claims history ("hidden-risk" parcels)? FEMA's National Risk Index flood rating is
+   shown for information and tested as a sensitivity variant, but is not part of the definition (since December
+   2026).
 2. Can this risk be delivered to home buyers through a fast, explainable, open web map?
 
 Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
@@ -137,7 +138,7 @@ unchanged until the variable is set.
 `src/05_analysis.py` writes [`outputs/key_findings.json`](outputs/key_findings.json): residential parcels, parcels
 in the SFHA, parcels in the 500-year zone, hidden-risk parcels (count and % of residential parcels outside the
 SFHA), the share of NFIP claims in tracts where more than 50% of residential parcels are outside the SFHA, and the
-number of tracts meeting the claims and NRI thresholds. Each entry carries a `how` field that states its
+number of tracts meeting the claims threshold (and, for information, rated NRI *Very High*). Each entry carries a `how` field that states its
 computation, and the file records the rule, version and build ID. `src/08_export.py` copies the file to
 `web/data/key_findings.json`, and the map's *Key findings* panel renders it. No numbers are typed into the page,
 so the panel always matches the build. If the file is missing, the panel stays hidden.
@@ -186,7 +187,7 @@ per-parcel signal is insurance, and flagged areas also flooded more per insured 
 District's right-of-way layer (4,559 lots, `PROGRAM` LIKE 'BUYOUT%'; only the account, program, deed date and lot
 outline are requested) and runs `src/06_buyouts.py`. Bought-out lots barely touch the results: 4,459 of them are now
 exempt (HCAD state class X1) and so are not residential parcels. Only 21 residential parcels match a lot (20 in the
-SFHA, 1 hidden risk). Without them the main rule flags 256,820 parcels instead of 256,821, with the same threshold
+SFHA, 1 hidden risk). Without them the main rule flags 164,103 parcels instead of 164,104, with the same threshold
 and triggered tracts. Adding the 1,238 lots bought out after Harvey back to the Harvey denominators moves the
 hidden / neither ratio from 3.718 to 3.717. The layer is used only to identify lots and is not redistributed (HCFCD
 states no licence). Details: [outputs/notes/buyouts.md](outputs/notes/buyouts.md).
@@ -202,18 +203,18 @@ The hidden-risk definition and every earlier output are unchanged.
   90% margin of error (Census proportion formula) and flags estimates with a coefficient of variation over 30% as low
   reliability. A **hidden-risk tract** is a 2020 tract containing at least one hidden-risk residential parcel; a
   stricter "majority" version (>= 50% of residential parcels hidden risk) is reported alongside. For the main
-  definition and all 21 sensitivity variants it writes the renter and owner households in hidden-risk tracts, the
+  definition and all 18 sensitivity variants it writes the renter and owner households in hidden-risk tracts, the
   share of all county renters and owners living there, and their ratio:
   [`data/derived/renter_exposure.json`](data/derived/renter_exposure.json),
   [`data/derived/renter_tracts.csv`](data/derived/renter_tracts.csv),
   [Table 4](outputs/tables/table4_renter_exposure.md) and the note
   [`outputs/notes/renter_exposure.md`](outputs/notes/renter_exposure.md).
 - `src/07_figures_renters.py` draws Figure 5 (`outputs/figures/fig5_renter_share_hidden.*`).
-- Result (main definition): 26.4% (±0.4) of the county's
-  renter households live in the 283 hidden-risk tracts, vs 27.5%
-  (±0.3) of owner households (ratio 0.96). Renters are therefore **not**
+- Result (main definition): 21.9% (±0.4) of the county's
+  renter households live in the 243 hidden-risk tracts, vs 19.5%
+  (±0.3) of owner households (ratio 1.13). Renters are therefore slightly
   over-represented under the main definition; across the variants the ratio runs from
-  0.62 to 1.20.
+  0.62 to 1.54.
 - The results are tract-level (ecological): they show where renter households live, not the flood risk of any
   individual renter or home.
 - Web map: the layer *Renters in hidden-risk tracts* (off by default) colours hidden-risk tracts by renter share and

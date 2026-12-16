@@ -28,11 +28,14 @@ NRI_ORDER = ["Very Low", "Relatively Low", "Relatively Moderate", "Relatively Hi
 
 @dataclass(frozen=True)
 class HiddenRiskRule:
-    """HIDDEN_RISK = parcel outside SFHA_100YR AND (claims trigger OR NRI trigger).
+    """HIDDEN_RISK = parcel outside SFHA_100YR AND claims trigger (main definition, December 2026).
 
     claims trigger: tract has >= min_parcels residential parcels AND density_col >= the claims_quantile
                     of density_col across tracts with >= min_parcels residential parcels.
-    NRI trigger:    tract nri_col rating is at or above nri_min.
+    NRI trigger:    tract nri_col rating is at or above nri_min. Used only by variants (use_nri=True): the
+                    definition before December 2026 was claims OR NRI 'Very High'. It was dropped from the main
+                    definition because the NRI inland score barely separates high-claims tracts (held-out AUC
+                    0.566) and the Harvey test and insurance adjustment already used the claims trigger alone.
     """
     name: str = "main definition"
     class_col: str = "class_point"            # or class_overlap50, or an overlap-share threshold (see below)
@@ -41,11 +44,11 @@ class HiddenRiskRule:
     claims_quantile: float = 0.75             # top quartile
     min_parcels: int = 50
     nri_col: str = "nri_flood_rating"
-    # Main definition chosen after Phase 6: NRI "Very High" (the initial ">= Relatively High" threshold flagged
+    # NRI threshold for the variants that use it: "Very High" (the initial ">= Relatively High" threshold flagged
     # 55% of residential parcels because most Harris tracts rate high nationally; kept as a Phase 6 variant).
     nri_min: str = "Very High"
     use_claims: bool = True
-    use_nri: bool = True
+    use_nri: bool = False                     # main definition: claims trigger only
     combine: str = "or"                       # "or": either trigger; "and": both triggers required
     notes: str = field(default="", compare=False)
 

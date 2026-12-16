@@ -7,6 +7,17 @@ shows it next to the build ID (git commit).
 
 ## [Unreleased]
 
+### Changed
+- Main hidden-risk definition is now the claims trigger only (outside the SFHA AND tract claims per 1,000
+  residential parcels >= P75 = 203.4). The NRI *Very High* trigger is no longer part of the flag: it barely
+  separates high-claims tracts (AUC 0.566), would add 92,717 parcels on that evidence, lowers the Harvey ratio
+  (3.14 vs 3.72) and cannot be rebuilt as of 2016. Hidden-risk parcels 256,821 -> 164,104 (15.1% of homes outside
+  the SFHA); renter / owner ratio 0.96 -> 1.13. `HiddenRiskRule.use_nri` defaults to False; claims OR NRI variants
+  are in `06_sensitivity.py` and the grid's NRI dimension is now none / OR *Very High*. Table of triggers rebuilt
+  (main, parcels an NRI trigger would add, old definition).
+- Web map: legend and popup describe the claims history only; the NRI rating is shown "for information, not part
+  of the flag", and a new optional layer outlines NRI *Very High* tracts. `meta.json` records `nri_in_definition`.
+
 ## [1.1.0] - 2026-12-16
 Claims per insured home, USGS Harvey checks and a buyout check. The headline results are unchanged.
 

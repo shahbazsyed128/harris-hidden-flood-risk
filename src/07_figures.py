@@ -137,8 +137,8 @@ def fig1(src: dict) -> dict:
     nx, ny = extent[1] - 5000, extent[3] - 9000
     ax.annotate("N", xy=(nx, ny + 6000), xytext=(nx, ny), ha="center", fontsize=8, color=INK,
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=1))
-    footnote(fig, src, "Projection EPSG:3081. Data: HCAD 2026 parcels, FEMA NFHL, OpenFEMA NFIP claims v3, "
-             "FEMA NRI v1.20.", y=-0.01)
+    footnote(fig, src, "Projection EPSG:3081. Data: HCAD 2026 parcels, FEMA NFHL, OpenFEMA NFIP claims v3.",
+             y=-0.01)
     save(fig, "fig1_map_sfha_vs_hidden")
     return {"hex_vmax": vmax, "gridsize": gridsize, "inset_parcels": int(m_in.sum())}
 
@@ -226,7 +226,7 @@ def fig3() -> None:
     box(27, 17, 72, 15, "5  Browser (home buyer)", [
         "Static site: MapLibre GL JS + pmtiles.js; no server or database.",
         "Parcels colored by FEMA class and hidden-risk flag; tract layer with claims density.",
-        "Popup (click or keyboard): FEMA zone, which trigger applies, tract claims, NRI rating, limits.",
+        "Popup (click or keyboard): FEMA zone, why flagged, tract claims, NRI rating (information), limits.",
         "Open basemap (no API key); open geocoder for address search."], accent=True)
     arrow(24.4, 51, 26.6, 51)
     arrow(50.4, 57, 52.6, 57)
@@ -304,12 +304,11 @@ def tables(src: dict) -> None:
         "residential_parcels": "HCAD parcels with a residential state class",
         "sfha_parcels": "Interior point in an A or V flood zone",
         "zone500_parcels": "Interior point in a 0.2% annual-chance flood zone",
-        "hidden_risk_parcels": "Outside the SFHA; tract meets the claims or NRI trigger",
+        "hidden_risk_parcels": "Outside the SFHA; tract meets the claims trigger",
         "claims_share_non_sfha_tracts": "Share of all Harris County claims, in tracts where more than half "
                                         "of residential parcels lie outside the SFHA",
         "tracts_claims_trigger": f"At least {thr:.1f} claims per 1,000 residential parcels "
                                  "(tracts with at least 50 parcels)",
-        "tracts_nri_trigger": "Higher of the inland and coastal NRI flood ratings is Very High",
     }
     missing = [f["id"] for f in kf["findings"] if f["id"] not in short]
     if missing:
@@ -325,7 +324,7 @@ def tables(src: dict) -> None:
     md += ["Hidden-risk parcels lie outside the Federal Emergency Management Agency (FEMA) 100-year floodplain "
            "(Special Flood Hazard Area, SFHA) in a 2020 census tract with at least "
            f"{thr:.1f} National Flood Insurance Program (NFIP) claims per 1,000 residential parcels (the top quarter "
-           "of tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. "
+           "of tracts with at least 50 residential parcels). "
            "Parcels are placed in flood zones by an interior point. HCAD, Harris Central Appraisal District. "
            f"Source: `outputs/key_findings.json` (build {kf['commit']}).", ""]
     md += md_table(t1)
@@ -334,14 +333,15 @@ def tables(src: dict) -> None:
     g = pd.read_csv(TABLES / "sensitivity.csv")
     t2g = pd.DataFrame({
         "Claims threshold": g.claims_threshold_choice + np.where(g.is_main, " (main)", ""),
-        "NRI threshold": g.nri_choice, "SFHA test": g.sfha_choice, "Hidden-risk parcels": g.hidden_parcels,
+        "NRI trigger": g.nri_choice, "SFHA test": g.sfha_choice, "Hidden-risk parcels": g.hidden_parcels,
         "% of residential": g.pct_of_residential.round(1), "% of non-SFHA": g.pct_of_non_sfha.round(1),
         "Change vs main (%)": g.pct_change_vs_main.round(1), "Agreement with main (Jaccard)": g.jaccard_with_main.round(3),
         "Claims threshold (per 1,000)": g.claims_threshold_per1k.round(1), "Tracts: claims trigger": g.tracts_claims_trigger,
         "Tracts: NRI trigger": g.tracts_nri_trigger})
     t2g.to_csv(TABLES / "table2_sensitivity.csv", index=False)
     md = ["# Table 2. Sensitivity of the hidden-risk count (12-run grid)", "",
-          "Every combination of claims threshold, NRI threshold and SFHA test; all else as in the main definition. "
+          "Every combination of claims threshold, NRI trigger (none in the main definition, or OR NRI Very High as "
+          "before December 2026) and SFHA test; all else as in the main definition. "
           "Source: `outputs/tables/sensitivity.csv` (src/06_sensitivity_grid.py). One-parameter variants: Table S1.", ""]
     md += md_table(t2g)
     (TABLES / "table2_sensitivity.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -408,8 +408,7 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
          f"**Figure 1.** Residential parcels in Harris County, Texas, (a) inside the FEMA 100-year floodplain "
          f"(Special Flood Hazard Area, SFHA) and (b) outside the SFHA but classified as hidden-risk: located in "
          f"a census tract whose NFIP claims per 1,000 residential parcels are in the top quartile (among tracts "
-         f"with at least {rule.min_parcels} residential parcels) or whose FEMA National Risk Index flood rating is "
-         f"'{rule.nri_min}'. Parcels (interior points) are aggregated to hexagons 1 km across "
+         f"with at least {rule.min_parcels} residential parcels). Parcels (interior points) are aggregated to hexagons 1 km across "
          f"(~{hex_km2:.2f} km²); both panels share one color scale (capped at the 99th percentile of hexagon "
          f"counts, {f1['hex_vmax']:.0f} parcels). (c) Parcel-level detail for northeast Houston (box c in a and b; "
          f"{f1['inset_parcels']:,} residential parcels, each drawn at its interior point). Projection EPSG:3081.{prov}", "",

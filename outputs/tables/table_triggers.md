@@ -1,10 +1,9 @@
-# Table. Hidden-risk parcels by trigger and FEMA flood-zone class
+# Table. Hidden-risk parcels by FEMA flood-zone class, and the parcels an NRI trigger would add
 
-Claims: the tract has at least 203.4 NFIP claims per 1,000 residential parcels (top quarter of tracts with at least 50 residential parcels). NRI: the tract's National Risk Index flood rating is Very High. FEMA class by the parcel's interior point; all parcels are outside the SFHA.
+Claims trigger: the tract has at least 203.4 NFIP claims per 1,000 residential parcels (top quarter of tracts with at least 50 residential parcels). NRI: the tract's National Risk Index flood rating (higher of inland and coastal) is Very High; it is not part of the main definition. FEMA class by the parcel's interior point; all parcels are outside the SFHA. Tracts: tracts containing at least one such parcel.
 
-| Trigger | Parcels | Share of flagged (%) | Minimal-hazard area | 500-year zone |
-|---|---|---|---|---|
-| Claims only | 144,462 | 56.3 | 107,739 | 36,723 |
-| NRI only | 92,717 | 36.1 | 72,741 | 19,976 |
-| Both | 19,642 | 7.6 | 11,687 | 7,955 |
-| All hidden-risk parcels | 256,821 | 100.0 | 192,167 | 64,654 |
+| Parcels outside the SFHA | Parcels | % of residential | Tracts | Minimal-hazard area | 500-year zone |
+|---|---|---|---|---|---|
+| Main definition: claims trigger | 164,104 | 13.8 | 243 | 119,426 | 44,678 |
+| Added by an NRI Very High trigger (not flagged) | 92,717 | 7.8 | 40 | 72,741 | 19,976 |
+| Claims OR NRI Very High (definition before December 2026) | 256,821 | 21.6 | 283 | 192,167 | 64,654 |

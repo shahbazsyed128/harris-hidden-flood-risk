@@ -10,7 +10,7 @@ All scripts are in the code archive (https://doi.org/10.5281/zenodo.25237213). `
 | 03_classify.py | FEMA flood-zone class of each parcel (interior point and area overlap) | outputs/tables/phase3_*.csv |
 | 04_join_risk.py | Claims crosswalk to 2020 tracts; claims per 1,000 parcels; NRI ratings | outputs/tables/phase4_*.csv |
 | common.py | The hidden-risk rule (one implementation used by every step) | - |
-| 05_analysis.py | Hidden-risk counts by trigger and class; where claims fall | outputs/key_findings.json |
+| 05_analysis.py | Hidden-risk counts by FEMA class; where claims fall | outputs/key_findings.json |
 | 06_sensitivity.py, 06_sensitivity_grid.py | One-parameter variants; 12-run grid | outputs/tables/phase6_sensitivity.csv, sensitivity.csv |
 | 06_validation_harvey.py | Hurricane Harvey test: claims, Copernicus, USGS | outputs/validation_summary.json |
 | 06_policies.py | Policies in force at landfall; claims per insured home | outputs/tables/policies.csv |

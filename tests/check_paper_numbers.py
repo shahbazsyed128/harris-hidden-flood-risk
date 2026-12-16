@@ -191,8 +191,17 @@ def checks() -> list[tuple[str, str]]:
         (_r(facts["harvey_insurance_split"]["policies_per_home_ratio"], 2), "insurance split policies per home"),
     ]
     ss = _j("outputs", "sensitivity_summary.json")
-    out.append((f"{_r(ss['nri_very_high_min_pct'], 1)}% to {_r(ss['nri_very_high_max_pct'], 1)}%",
-                "sensitivity grid range at NRI Very High (Table 3 minimum incl. area-overlap rows)"))
+    out.append((f"{_r(ss['claims_only_min_pct'], 1)}% to {_r(ss['claims_only_max_pct'], 1)}%",
+                "sensitivity grid range, claims trigger alone (main definition, B11)"))
+    out.append((f"{_r(ss['with_nri_min_pct'], 1)}% to {_r(ss['with_nri_max_pct'], 1)}%",
+                "sensitivity grid range with the NRI Very High trigger added (Table 3 minimum incl. area-overlap rows)"))
+    out.append((_r(kf["hidden_risk_parcels"]["pct"], 1) + "% of homes",
+                "key_findings hidden_risk_parcels pct of non-SFHA (abstract)"))
+    rx = _j("data", "derived", "renter_exposure.json")
+    rf = rx["finding"]
+    out.append((f"{_r(rf['value'], 1)}% (±{_r(rf['moe'], 1)})", "renter_exposure renter share (Results 3.6)"))
+    out.append((f"{_r(rf['compare_value'], 1)}% (±{_r(rf['compare_moe'], 1)})", "renter_exposure owner share"))
+    out.append((f"ratio of {_r(rf['ratio'], 2)}", "renter_exposure ratio"))
     s1 = {r["variant"]: r for r in csv.DictReader(open(ROOT / "outputs" / "tables" / "phase6_sensitivity.csv",
                                                       encoding="utf-8"))}
     p90 = s1["claims: top decile (P90)"]
@@ -207,7 +216,10 @@ def checks() -> list[tuple[str, str]]:
     return out
 
 
-STALE = ["26.4% to 12.9%", "(56.2%)", "1.80-4.17", "far west Harris"]  # values corrected in the December 2026 revision
+STALE = ["26.4% to 12.9%", "(56.2%)", "1.80-4.17", "far west Harris",  # values corrected in the December 2026 revision
+         # B11: definition before the switch to the claims trigger alone
+         "256,821 residential parcels lie", "256,821 lie outside", "23.6% of homes", "2.6 such homes",
+         "2.6 homes for every", "ratio of 0.96 (±0.02)", "or a *Very High* NRI"]
 
 
 def main() -> int:

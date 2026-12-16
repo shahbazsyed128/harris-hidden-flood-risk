@@ -3,7 +3,7 @@
   data/processed/web/parcels.fgb   residential parcel polygons with compact codes (no IDs, owners or addresses)
       c  FEMA class (interior point): 0 SFHA_100YR, 1 ZONE_500YR, 2 MINIMAL
       h  hidden-risk flag (main definition): 0/1
-      t  hidden-risk trigger: 0 none, 1 claims, 2 NRI, 3 claims + NRI
+      t  hidden-risk trigger: 0 none, 1 claims (2 NRI, 3 claims + NRI only if a rule with use_nri is exported)
       z  mapped FEMA zone at the interior point (e.g. AE, X, or "" when unmapped)
       g  2020 census tract GEOID (key into tracts.json)
   data/processed/web/tracts.fgb    2020 tracts with claims density and NRI rating (for the tract layer)
@@ -168,6 +168,7 @@ def main() -> None:
         "version": version, "parcel_geometry": PARCEL_GEOMETRY,
         "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "commit": commit,
         "rule": rule.describe(), "claims_threshold_per1k": round(thr, 1), "min_parcels": rule.min_parcels,
+        "nri_in_definition": rule.use_nri,  # False since December 2026: the NRI is shown for information only
         "nri_min": rule.nri_min, "nfhl_source": src["source"], "nfhl_official": src["official"],
         "parcels": int(len(out)), "hidden": int(out.h.sum()), "sfha": int((out.c == 0).sum()),
         "density_breaks": [round(float(dens.quantile(q)), 1) for q in (0.25, 0.5, 0.75, 0.9)],

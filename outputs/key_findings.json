@@ -1,11 +1,11 @@
 {
- "version": "1.0.0",
- "commit": "99ddcb4",
- "built_utc": "2026-12-15T09:10:03+00:00",
+ "version": "1.1.0",
+ "commit": "afde532",
+ "built_utc": "2026-12-16T15:00:38+00:00",
  "nfhl_source": "FEMA MSC NFHL_48201C (official)",
  "nfhl_official": true,
- "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')",
- "definition": "A residential parcel is counted as hidden risk when its interior point is outside FEMA's 100-year floodplain (SFHA) and its 2020 census tract either has NFIP claims per 1,000 residential parcels at or above the 75% quantile (203.4) among tracts with at least 50 residential parcels, or a FEMA National Risk Index flood rating of 'Very High' (higher of Inland and Coastal Flooding).",
+ "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels)",
+ "definition": "A residential parcel is counted as hidden risk when its interior point is outside FEMA's 100-year floodplain (SFHA) and its 2020 census tract has NFIP claims per 1,000 residential parcels at or above the 75% quantile (203.4) among tracts with at least 50 residential parcels. The FEMA National Risk Index flood rating is shown for information but is not part of the definition.",
  "findings": [
   {
    "id": "residential_parcels",
@@ -35,12 +35,12 @@
   {
    "id": "hidden_risk_parcels",
    "label": "Hidden-risk parcels",
-   "value": 256821,
+   "value": 164104,
    "unit": "parcels",
-   "pct": 23.56,
+   "pct": 15.05,
    "pct_of": "residential parcels outside the SFHA",
-   "pct_all": 21.63,
-   "how": "Parcels outside the SFHA meeting the rule above (256,821 of 1,090,223 outside the SFHA)."
+   "pct_all": 13.82,
+   "how": "Parcels outside the SFHA meeting the rule above (164,104 of 1,090,223 outside the SFHA)."
   },
   {
    "id": "claims_share_non_sfha_tracts",
@@ -57,13 +57,6 @@
    "value": 255,
    "unit": "tracts",
    "how": "Tracts with at least 50 residential parcels and 203.4 or more NFIP claims per 1,000 residential parcels (all years)."
-  },
-  {
-   "id": "tracts_nri_trigger",
-   "label": "Tracts meeting the NRI threshold",
-   "value": 73,
-   "unit": "tracts",
-   "how": "Tracts whose NRI flood rating (higher of Inland and Coastal) is 'Very High' or above."
   }
  ],
  "claims_threshold_per1k": 203.4,

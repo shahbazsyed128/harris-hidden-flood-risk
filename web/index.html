@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidden Flood Risk Outside the Floodplain: A Tract-Based Flag and Open Parcel Map · Harris County, TX</title>
-  <meta name="description" content="Open research map of residential parcels in Harris County, Texas that are outside the FEMA 100-year floodplain but in neighbourhoods with a significant flood-insurance claims history or a Very High FEMA flood risk rating.">
+  <meta name="description" content="Open research map of residential parcels in Harris County, Texas that are outside the FEMA 100-year floodplain but in neighborhoods with a heavy flood-insurance claims history.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/maplibre-gl-6.22.0/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
@@ -55,10 +55,10 @@
       <p class="lg-title">Parcels (zoom in)</p>
       <ul class="keys">
         <li><span class="sw" style="--c:var(--sfha)"></span>Inside FEMA 100-year floodplain</li>
-        <li><span class="sw" style="--c:var(--hidden)"></span>Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)</li>
+        <li><span class="sw" style="--c:var(--hidden)"></span>Heavy tract-level flood-claims history (outside FEMA 100-year floodplain)</li>
         <li><span class="sw" style="--c:var(--other)"></span>Outside, no tract-level signal</li>
       </ul>
-      <p class="lg-note">Grey parcels appear when you zoom in further.</p>
+      <p class="lg-note">Gray parcels appear when you zoom in further.</p>
       <div id="tract-legend" hidden>
         <p class="lg-title">Tracts: flood claims per 1,000 homes</p>
         <div id="tract-ramp" class="ramp"></div>
@@ -82,11 +82,16 @@
           flood-claims rate is in the county's top quarter. Tested on areas it did not see: AUC
           <span id="model-auc">n/a</span> (0.5 = chance, 1 = perfect).</p>
       </div>
+      <div id="nri-legend" hidden>
+        <ul class="keys"><li><span class="sw nri-key"></span>Tract rated 'Very High' for flood risk by FEMA's National Risk Index</li></ul>
+        <p class="lg-note">For information only: a national, relative rating, not part of the hidden-risk flag.</p>
+      </div>
       <fieldset class="layers">
         <legend class="visually-hidden">Layers</legend>
         <label><input type="checkbox" id="lyr-parcels" checked> Parcels</label>
         <label><input type="checkbox" id="lyr-tracts"> Tract claims</label>
         <label><input type="checkbox" id="lyr-renters"> Renters in hidden-risk tracts</label>
+        <label><input type="checkbox" id="lyr-nri"> NRI 'Very High' tracts</label>
         <label><input type="checkbox" id="lyr-model"> Model estimate (experimental)</label>
       </fieldset>
     </div>
@@ -101,26 +106,27 @@
       Version <span data-meta="version">n/a</span>, build <span data-meta="commit">n/a</span></p>
     <p class="byline">Companion map to the paper <em>Hidden Flood Risk Outside the Floodplain: A Reproducible
       Tract-Based Flag and Open Parcel Web Map for Harris County, Texas</em> (in preparation).</p>
-    <p><strong>What it shows.</strong> Residential parcels in Harris County, Texas, coloured by whether they lie inside
+    <p><strong>What it shows.</strong> Residential parcels in Harris County, Texas, colored by whether they lie inside
       FEMA's 100-year floodplain (Special Flood Hazard Area, SFHA), or outside it but in a census tract with a
-      significant flood history. A parcel is <em>hidden risk</em> when it is outside the SFHA and its tract either
-      has NFIP flood-insurance claims per 1,000 homes in the county's top quarter (among tracts with at least
-      <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>)
-      or a <span data-meta="nri_min">Very High</span> FEMA National Risk Index flood rating. On the map these parcels
-      are orange, labelled "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)".</p>
+      heavy flood-claims history. A parcel is <em>hidden risk</em> when it is outside the SFHA and its tract has
+      NFIP flood-insurance claims per 1,000 homes in the county's top quarter (among tracts with at least
+      <span data-meta="min_parcels">50</span> homes; threshold <span data-meta="claims_threshold_per1k">203</span>).
+      On the map these parcels are orange, labeled "Heavy tract-level flood-claims history (outside FEMA 100-year
+      floodplain)". FEMA's National Risk Index flood rating is shown in each popup and as an optional layer, for
+      information; it is not part of the flag.</p>
     <p id="sens-note" hidden><strong>Sensitivity.</strong> The count depends on the thresholds chosen. Across
-      <span data-sens="runs"></span> combinations of the claims threshold (top third, quarter or tenth of tracts), the
-      NRI threshold ('Very High', or 'Relatively High' and above) and the SFHA test (parcel's interior point, or at
+      <span data-sens="runs"></span> combinations of the claims threshold (top third, quarter or tenth of tracts),
+      an added NRI trigger (none, or a 'Very High' rating) and the SFHA test (parcel's interior point, or at
       least half its area), hidden-risk parcels range from <span data-sens="min_pct"></span>% to
       <span data-sens="max_pct"></span>% of residential parcels; this map uses the main definition
-      (<span data-sens="main_pct"></span>%). With the NRI
-      threshold kept at 'Very High' the range is <span data-sens="nri_very_high_min_pct"></span>% to
-      <span data-sens="nri_very_high_max_pct"></span>%; lowering it to 'Relatively High' gives the largest increase.
+      (<span data-sens="main_pct"></span>%). With the claims trigger alone the range is
+      <span data-sens="claims_only_min_pct"></span>% to <span data-sens="claims_only_max_pct"></span>%; adding the
+      NRI trigger gives <span data-sens="with_nri_min_pct"></span>% to <span data-sens="with_nri_max_pct"></span>%.
       The SFHA test barely matters (<span data-sens="sfha_overlap_change"></span> parcels).
       <a href="https://github.com/shahbazsyed128/harris-hidden-flood-risk/blob/main/outputs/tables/sensitivity.md" rel="noopener">Full table</a>.</p>
     <p><strong>Limitations.</strong></p>
     <ul>
-      <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighbourhood, not the
+      <li>Claims and risk ratings are <strong>tract-level</strong>: they describe the surrounding neighborhood, not the
         individual property. Claim locations are published only at census block-group level.</li>
       <li>FEMA flood maps can be years old and do not show all flooding (for example street flooding or overwhelmed
         drainage). The National Risk Index is a national, relative rating.</li>

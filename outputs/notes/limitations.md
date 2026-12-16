@@ -20,7 +20,7 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   Harvey test measures the effect of insurance take-up separately with the NFIP policies file (section 3).
 - **The claims history is long and mixed.** Years of loss run from 1978 to 2026. Some claimed homes have since
   been elevated, bought out or rebuilt, and flood-control projects have changed some areas. The "since 2000"
-  variant changes the hidden-risk count by only -2.7%. Buyouts are checked with the HCFCD buyout lots
+  variant changes the hidden-risk count by only -1.4%. Buyouts are checked with the HCFCD buyout lots
   (`outputs/notes/buyouts.md`): almost all bought-out lots are now exempt and so are not residential parcels; only 21
   residential parcels match a lot, and removing them changes the hidden-risk count by 1. Elevation and other
   mitigation of individual homes cannot be checked with public data.
@@ -30,20 +30,24 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   be wrong; county totals are not affected.
 - **Small tracts.** Tracts with fewer than 50 residential parcels cannot meet the claims trigger, because a few
   claims would give an extreme rate. Varying this minimum (none, 25, 100) changes the hidden-risk count by
-  -9.8% to +1.1%.
+  -16.8% to +1.8%.
 
 ## 2. The National Risk Index is a national, tract-level model
 
+Since December 2026 the NRI is not part of the main definition (claims trigger only); it is shown on the map for
+information and tested as a sensitivity variant. The reasons:
+
 - The NRI rates every census tract **relative to all US tracts**. 42.9% of Harris County tracts with residential
   parcels, holding 55.8% of residential parcels, rate *Relatively High* or above: the brief's original trigger would flag 55.2% of all
-  residential parcels, so the main rule uses *Very High* (73 tracts). The choice is a judgement; Table 2 shows its
-  effect (12.9% to 26.4% of parcels flagged with *Very High*, 51.5% to 57.7% with *Relatively High*).
+  residential parcels. Even a *Very High* trigger (73 tracts) would raise the count by 56.5% (12.9% to 26.4% of
+  parcels across the sensitivity grid, against 4.4% to 19.6% with the claims trigger alone).
 - The NRI is a **modelled** risk score (expected annual loss combined with social vulnerability and community
   resilience), not observed flooding. In Phase 9 the NRI inland flood score alone separated high-claims tracts
   from the rest only weakly (held-out AUC 0.566 ± 0.058, where 0.5 is chance), and adding it to the model did
-  not improve it. Of the 256,821 hidden-risk parcels, 92,717 (36.1%) are flagged by the NRI trigger alone.
-  Readers should treat the NRI-only flags as a different kind of evidence (modelled national risk) from the
-  claims flags (local loss history). The web map's popup says which trigger applies to each parcel.
+  not improve it. Under claims OR *Very High*, 92,717 of 256,821 parcels (36.1%) would be flagged by the NRI
+  alone, on modelled national risk rather than local loss history, and the Harvey ratio would fall from 3.72 to 3.14.
+  Leaving the NRI out means the flag cannot point to tracts rated risky by a model but without a claims history;
+  the map's optional NRI layer shows them.
 - In NRI v1.20 the former *Riverine Flooding* hazard is called *Inland Flooding*; the brief's "riverine
   flooding" is implemented with the Inland Flooding fields.
 
@@ -82,7 +86,7 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   street drainage or ponding, a common cause of flooding outside mapped floodplains. In the claims data,
   53.7% of Harris County claims were on policies rated outside the SFHA.
 - Parcels are classed by one interior point. The area-overlap check agrees on 99.65% of parcels, and
-  counting any overlap with the SFHA as "inside" changes the hidden-risk count by -5.3%. A parcel's flood zone
+  counting any overlap with the SFHA as "inside" changes the hidden-risk count by -7.1%. A parcel's flood zone
   is not the same as the zone of the building on it, and is not an official determination (see 6).
 
 ## 5. Data and processing
@@ -94,7 +98,7 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   the US. All published results use the official product (fetched on a US runner, checksum in the manifest);
   an Esri redistribution was used only for development and is flagged in every output when used.
 - **Renter extension.** ACS tenure counts are survey estimates for whole tracts with margins of error. 200 of
-  1,115 tracts (48 of the 283 hidden-risk tracts) have unreliable renter-share estimates (coefficient of
+  1,115 tracts (35 of the 243 hidden-risk tracts) have unreliable renter-share estimates (coefficient of
   variation above 30%). The result says where renter households live relative to hidden-risk tracts, not that
   any renter is at risk.
 - **Model estimate (Phase 9).** The model predicts a tract's past claims history, so it inherits every claims

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="541.125pt" height="217.034031pt" viewBox="0 0 541.125 217.034031" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="634.398473pt" height="217.034031pt" viewBox="0 0 634.398473 217.034031" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 217.034031 
-L 541.125 217.034031 
-L 541.125 -0 
+L 634.398473 217.034031 
+L 634.398473 -0 
 L 0 -0 
 z
 " style="fill: #ffffff"/>
@@ -153,33 +153,33 @@ z
    </g>
    <g id="patch_4">
     <path d="M 132.165 119.91403 
-L 158.416917 119.91403 
-L 158.416917 86.51922 
+L 150.305922 119.91403 
+L 150.305922 86.51922 
 L 132.165 86.51922 
 z
 " clip-path="url(#p9bc7de33c0)" style="fill: #c94a10; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 158.416917 119.91403 
+    <path d="M 150.305922 119.91403 
 L 192.207317 119.91403 
 L 192.207317 86.51922 
-L 158.416917 86.51922 
+L 150.305922 86.51922 
 z
 " clip-path="url(#p9bc7de33c0)" style="fill: #d6d6d6; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 132.165 173.776625 
-L 210.191914 173.776625 
-L 210.191914 140.381816 
+L 180.656376 173.776625 
+L 180.656376 140.381816 
 L 132.165 140.381816 
 z
 " clip-path="url(#p9bc7de33c0)" style="fill: #c94a10; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 210.191914 173.776625 
+    <path d="M 180.656376 173.776625 
 L 514.793571 173.776625 
 L 514.793571 140.381816 
-L 210.191914 140.381816 
+L 180.656376 140.381816 
 z
 " clip-path="url(#p9bc7de33c0)" style="fill: #d6d6d6; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
@@ -192,16 +192,12 @@ L 533.925 180.832625
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="175.716124" y="51.302272" transform="rotate(-0 175.716124 51.302272)">97,259 (8.2%)</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.267687 100.664135)">hidden-risk 64,654 (5.4%)</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.267687 109.666186)">not flagged 83,220 (7.0%)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.267687 100.664135)">hidden-risk 44,678 (3.8%)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(196.267687 109.666186)">not flagged 103,196 (8.7%)</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(155.671035 154.52673)">192,167</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(156.33959 163.528195)">(16.2%)</text>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(346.985321 154.52673)">750,182</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(347.653876 163.528195)">(63.2%)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(518.853942 154.52673)">hidden-risk 119,426 (10.1%)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(518.853942 163.528781)">not flagged 822,923 (69.3%)</text>
    </g>
    <g id="legend_1">
     <g id="patch_9">
@@ -212,7 +208,7 @@ L 139.365 10.87875
 z
 " style="fill: #257de0; stroke: #257de0; stroke-linejoin: miter"/>
     </g>
-    <g id="text_14">
+    <g id="text_13">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="161.765" y="16.47875" transform="rotate(-0 161.765 16.47875)">Inside SFHA</text>
     </g>
     <g id="patch_10">
@@ -223,7 +219,7 @@ L 225.2975 10.87875
 z
 " style="fill: #c94a10; stroke: #c94a10; stroke-linejoin: miter"/>
     </g>
-    <g id="text_15">
+    <g id="text_14">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="247.6975" y="16.47875" transform="rotate(-0 247.6975 16.47875)">Hidden-risk</text>
     </g>
     <g id="patch_11">
@@ -234,7 +230,7 @@ L 309.28375 10.87875
 z
 " style="fill: #d6d6d6; stroke: #c2c2c2; stroke-linejoin: miter"/>
     </g>
-    <g id="text_16">
+    <g id="text_15">
      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="331.68375" y="16.47875" transform="rotate(-0 331.68375 16.47875)">Outside SFHA, not flagged</text>
     </g>
    </g>

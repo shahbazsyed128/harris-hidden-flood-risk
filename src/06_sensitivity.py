@@ -36,23 +36,22 @@ VARIANTS: list[tuple[str, HiddenRiskRule]] = [
     ("small tracts", replace(BASE, name="min. parcels: 100", min_parcels=100)),
     ("small tracts", replace(BASE, name="density per 1,000 res. accounts (option C)",
                              density_col="claims_all_per1k_acct")),
-    # NRI threshold / triggers
-    ("NRI", replace(BASE, name="NRI threshold >= Relatively Moderate", nri_min="Relatively Moderate")),
-    ("NRI", replace(BASE, name="NRI threshold >= Relatively High (initial threshold)", nri_min="Relatively High")),
-    ("NRI", replace(BASE, name="inland NRI rating only (no coastal)", nri_col="IFLD_RISKR")),
-    ("triggers", replace(BASE, name="claims trigger only (no NRI)", use_nri=False)),
-    ("triggers", replace(BASE, name="NRI trigger only (no claims)", use_claims=False)),
-    ("triggers", replace(BASE, name="both triggers required (claims P75 AND NRI Very High)", combine="and")),
-    ("triggers", replace(BASE, name="both triggers, NRI >= Relatively High", combine="and",
-                         nri_min="Relatively High")),
+    # NRI trigger (not part of the main definition since December 2026; variants add it back)
+    ("NRI", replace(BASE, name="claims OR NRI Very High (definition before December 2026)", use_nri=True)),
+    ("NRI", replace(BASE, name="claims OR NRI >= Relatively High (initial threshold)", use_nri=True,
+                    nri_min="Relatively High")),
+    ("NRI", replace(BASE, name="claims OR NRI >= Relatively Moderate", use_nri=True, nri_min="Relatively Moderate")),
+    ("NRI", replace(BASE, name="claims OR inland NRI rating Very High (no coastal)", use_nri=True,
+                    nri_col="IFLD_RISKR")),
+    ("NRI", replace(BASE, name="NRI Very High only (no claims trigger)", use_nri=True, use_claims=False)),
+    ("NRI", replace(BASE, name="claims AND NRI Very High (both required)", use_nri=True, combine="and")),
     # SFHA definition
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 50%", class_col="class_overlap50")),
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 1% (any)", sfha_share_min=0.01)),
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 75%", sfha_share_min=0.75)),
-    # combined candidate definitions (more than one parameter changed)
-    ("candidate", replace(BASE, name="claims P90 only (no NRI)", claims_quantile=0.90, use_nri=False)),
-    ("candidate", replace(BASE, name="initial NRI threshold (>= Relatively High) + area overlap >= 1%", nri_min="Relatively High",
-                          sfha_share_min=0.01)),
+    # combined candidate definition (more than one parameter changed)
+    ("candidate", replace(BASE, name="claims OR NRI >= Relatively High + area overlap >= 1%", use_nri=True,
+                          nri_min="Relatively High", sfha_share_min=0.01)),
 ]
 
 

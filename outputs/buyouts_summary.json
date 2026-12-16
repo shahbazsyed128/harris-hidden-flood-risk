@@ -1,6 +1,6 @@
 {
- "version": "1.0.1",
- "commit": "0edef30",
+ "version": "1.1.0",
+ "commit": "afde532",
  "lots": 4559,
  "lots_post_harvey": 1255,
  "buyout_parcels": 21,
@@ -17,12 +17,12 @@
    1187461.0
   ],
   "hidden_risk_parcels": [
-   256821.0,
-   256820.0
+   164104.0,
+   164103.0
   ],
   "pct_hidden": [
-   21.627359404184652,
-   21.627657666230725
+   13.81949368495691,
+   13.819653866526984
   ],
   "claims_threshold_per1k": [
    203.42037848948473,
@@ -43,20 +43,20 @@
    "rate_with_lots": 257.2911693298524
   },
   "hidden risk": {
-   "harvey_claims": 9090.1936,
+   "harvey_claims": 9090.193614,
    "parcels": 162804.0,
    "added_lots": 43,
-   "rate_published": 55.83519815237955,
-   "rate_with_lots": 55.82045478271015
+   "rate_published": 55.83519823837252,
+   "rate_with_lots": 55.82045486868042
   },
   "neither": {
-   "harvey_claims": 13927.8064,
+   "harvey_claims": 13927.806386,
    "parcels": 927419.0,
    "added_lots": 13,
-   "rate_published": 15.017814385946375,
-   "rate_with_lots": 15.017603878235818
+   "rate_published": 15.017814370850715,
+   "rate_with_lots": 15.017603863140371
   }
  },
- "harvey_ratio_published": 3.7179310329357884,
- "harvey_ratio_with_lots": 3.7170014094996637
+ "harvey_ratio_published": 3.717931042399056,
+ "harvey_ratio_with_lots": 3.717001418960565
 }

@@ -7,8 +7,9 @@ Design (out-of-time; avoids using Harvey to predict Harvey)
   2. Baseline: claims with yearOfLoss < 2017 only -> pre-2017 claims per 1,000 residential parcels per tract ->
      claims trigger = tract has >= 50 residential parcels and a density >= the 75th percentile of such tracts
      (same rule as the main definition, src/common.py).
-     Classification A (primary, no Harvey information): hidden risk = outside the SFHA AND pre-2017 claims trigger.
-     Classification B: as A, OR the NRI flood rating is 'Very High' (the full main rule). NRI v1.20 is a 2025
+     Classification A (primary, no Harvey information): hidden risk = outside the SFHA AND pre-2017 claims trigger
+     (the main definition, claims only, rebuilt from pre-2017 claims).
+     Classification B: as A, OR the NRI flood rating is 'Very High' (the definition used before December 2026). NRI v1.20 is a 2025
      product whose loss history may include Harvey, so B is not fully out-of-time and is reported second.
   3. Outcome: NFIP claims with floodEvent == "Hurricane Harvey" (OpenFEMA field, "Name given to a flooding
      catastrophe"), allocated to tracts with the same weights.
@@ -407,7 +408,7 @@ def main() -> None:
          f"{MIN_PARCELS} residential parcels and pre-{BASE_YEAR} claims per 1,000 residential parcels at or above the "
          f"75th percentile of such tracts (**{thr_pre:.1f}**; the all-years threshold used on the map is {thr_all:.1f}).",
          "- **Classification A (primary):** hidden risk = outside the SFHA and the pre-2017 claims trigger. "
-         f"**Classification B:** A or NRI flood rating '{NRI_MIN}' (NRI v1.20 may include Harvey in its loss history, "
+         f"**Classification B:** A or NRI flood rating '{NRI_MIN}' (the definition used before December 2026; NRI v1.20 may include Harvey in its loss history, "
          "so B is not fully out-of-time).",
          f"- **Outcome:** {n_harvey_all:,} Harris County NFIP claims with `floodEvent` = \"{HARVEY}\" "
          f"({hv.w.sum():,.1f} allocated to a tract; {unassigned:,.1f} without a usable tract ID).",

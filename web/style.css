@@ -97,6 +97,7 @@ body { display: flex; flex-direction: column; background: var(--plane); }
 .keys li { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
 .sw { width: 14px; height: 14px; border-radius: 3px; background: var(--c); flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .sw.hatch { background: repeating-linear-gradient(135deg, #2fb091 0 3px, #ffffff 3px 4.5px); }
+.sw.nri-key { background: transparent; box-shadow: inset 0 0 0 2px #3a3a8c; }
 .lg-note { margin: 4px 0 0; color: var(--ink2); font-size: 11px; line-height: 1.4; max-width: 260px; }
 .ramp { display: flex; height: 10px; border-radius: 3px; overflow: hidden; gap: 1px; }
 .ramp span { flex: 1; }

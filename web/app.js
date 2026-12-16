@@ -153,7 +153,7 @@ map.on("load", async () => {
     layout: { visibility: "none" }, // off by default (legend checkbox "Tract claims")
   }, firstSymbol);
   map.addLayer({
-    // thin dark outlines so neighbouring tracts in the same class stay distinguishable
+    // thin dark outlines so neighboring tracts in the same class stay distinguishable
     id: "tracts-line", type: "line", source: "flood", "source-layer": "tracts",
     paint: { "line-color": TRACT_LINE, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.3, 13, 1], "line-opacity": 0.55 },
     layout: { visibility: "none" },
@@ -189,6 +189,13 @@ map.on("load", async () => {
     $("#lyr-tracts").checked = true; setTracts(true); // tracts only: show the tract layer by default
   }
   const beforeParcels = map.getLayer("parcels-fill") ? "parcels-fill" : firstSymbol;
+  // FEMA National Risk Index 'Very High' tracts: information only, not part of the hidden-risk flag (off by default)
+  map.addLayer({
+    id: "nri-line", type: "line", source: "flood", "source-layer": "tracts", filter: ["==", ["get", "r"], "Very High"],
+    layout: { visibility: "none" },
+    paint: { "line-color": "#3a3a8c", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1, 13, 2.5] },
+  }, firstSymbol);
+  if ($("#lyr-nri").checked) setNri(true);
   // renter share in hidden-risk tracts (off by default); hatch over low-reliability estimates
   const inIds = (ids) => ["in", ["to-string", ["get", "g"]], ["literal", ids]];
   map.addImage("hatch", hatchImage(), { pixelRatio: 2 });
@@ -242,6 +249,8 @@ function setTracts(on) { setVis(["tracts-fill", "tracts-line"], on); $("#tract-l
 $("#lyr-tracts").addEventListener("change", (e) => setTracts(e.target.checked));
 function setRenters(on) { setVis(["renters-fill", "renters-hatch", "renters-line"], on); $("#renter-legend").hidden = !on; }
 $("#lyr-renters").addEventListener("change", (e) => setRenters(e.target.checked));
+function setNri(on) { setVis(["nri-line"], on); $("#nri-legend").hidden = !on; }
+$("#lyr-nri").addEventListener("change", (e) => setNri(e.target.checked));
 function setModel(on) { setVis(["model-fill", "model-line"], on); $("#model-legend").hidden = !on; }
 $("#lyr-model").addEventListener("change", (e) => setModel(e.target.checked));
 $("#legend-toggle").addEventListener("click", (e) => {
@@ -312,7 +321,6 @@ function explanation(p, t) {
   if (p.h === 1) {
     const why = [];
     if (p.t & 1) why.push(`its census tract has <strong>${fmt(t.per1k)}</strong> NFIP flood-insurance claims per 1,000 homes, in the top quarter of Harris County tracts (≥ ${fmt(threshold)})`);
-    if (p.t & 2) why.push(`FEMA's National Risk Index rates the tract's flood risk <strong>${esc(t.nri_flood)}</strong>`);
     return "This parcel is <strong>outside</strong> FEMA's 100-year floodplain, so flood insurance is usually not required here. " +
       `But ${why.join(", and ")}. Homes like this can flood: about half of Harris County's flood-insurance claims were on properties rated outside the floodplain.`;
   }
@@ -322,21 +330,19 @@ function explanation(p, t) {
 
 function popupHtml(p, t) {
   const color = p.c === 0 ? COLORS.sfha : p.h === 1 ? COLORS.hidden : COLORS.other;
-  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Elevated tract-level flood history or risk rating (outside FEMA 100-year floodplain)" : "Outside the floodplain";
+  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Heavy tract-level flood-claims history (outside FEMA 100-year floodplain)" : "Outside the floodplain";
   const tractRows = t ? `
       <dt>Flood claims in tract</dt><dd>${fmt(t.claims)} since 1978 · ${fmt(t.claims_2000)} since 2000</dd>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
       <dt>Median building payment</dt><dd>${money(t.paid_median)} per paid claim</dd>
-      <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")})</dd>
+      <dt>FEMA NRI flood rating</dt><dd>${esc(t.nri_flood ?? "n/a")} (inland: ${esc(t.nri_inland ?? "n/a")}; coastal: ${esc(t.nri_coastal ?? "n/a")}); for information, not part of the flag</dd>
       <dt>Homes in tract</dt><dd>${fmt(t.parcels)} residential parcels, ${fmt(t.sfha_parcels)} inside the SFHA</dd>${renterHtml(t)}${modelHtml(t)}`
     : `<dt>Tract data</dt><dd>not available</dd>`;
-  // which criterion made the parcel orange: tiles attribute t (0 none, 1 claims, 2 NRI, 3 both), written per parcel
-  // by src/08_export.py from the same rule as the analysis
+  // why the parcel is (not) orange: tiles attribute t (0 none, 1 claims trigger), written per parcel by
+  // src/08_export.py from the same rule as the analysis (the NRI is not part of the flag since December 2026)
   const trig = p.c === 0 ? "Not applicable (inside the floodplain)"
-    : p.t === 3 ? `Both: claims rate ≥ ${fmt(threshold)} per 1,000 homes and NRI rating ${esc(meta?.nri_min ?? "Very High")}`
-    : p.t === 1 ? `Claims rate (≥ ${fmt(threshold)} per 1,000 homes)`
-    : p.t === 2 ? `NRI rating (${esc(meta?.nri_min ?? "Very High")})`
-    : "Neither (claims rate below threshold, NRI rating below " + esc(meta?.nri_min ?? "Very High") + ")";
+    : p.t & 1 ? `Claims rate (≥ ${fmt(threshold)} per 1,000 homes)`
+    : `None (claims rate below ${fmt(threshold)} per 1,000 homes)`;
   const small = t?.small ? `<p class="limits">This tract has fewer than ${meta?.min_parcels ?? 50} homes, so its claims rate is not used for the hidden-risk flag (too few homes for a stable rate).</p>` : "";
   return `<div class="pp">
     <h3><span class="sw" style="--c:${color}"></span>${head}</h3>
@@ -348,7 +354,7 @@ function popupHtml(p, t) {
     </dl>
     <p class="why">${explanation(p, t)}</p>
     ${small}${renterNote(t)}
-    <p class="limits">Tract-level figures describe the neighbourhood, not this property; not an official flood determination.</p>
+    <p class="limits">Tract-level figures describe the neighborhood, not this property; not an official flood determination.</p>
   </div>`;
 }
 

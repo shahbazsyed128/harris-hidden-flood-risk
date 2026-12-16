@@ -65,38 +65,39 @@ v1.20) and *Coastal Flooding* (`CFLD_RISKR`) ratings. 73 tracts rate *Very High*
 
 A residential parcel is **hidden risk** when
 
-> its interior point is **outside** the SFHA, **and** its 2020 tract either
-> (a) has claims per 1,000 residential parcels at or above the 75th percentile of tracts with at least 50
-> residential parcels (**203.4**), or
-> (b) has an NRI flood rating of **Very High**.
+> its interior point is **outside** the SFHA, **and** its 2020 tract has claims per 1,000 residential parcels at
+> or above the 75th percentile of tracts with at least 50 residential parcels (**203.4**).
 
 The 50-parcel minimum keeps tracts with tiny denominators (for example industrial or park tracts) from setting
-or meeting the threshold; such tracts can still meet the NRI trigger. 255 tracts meet the claims trigger and 73
-the NRI trigger. The rule is implemented once (`HiddenRiskRule` in `src/common.py`) and reused by the analysis,
+or meeting the threshold. 255 tracts meet the claims trigger. The rule is implemented once (`HiddenRiskRule` in `src/common.py`) and reused by the analysis,
 the sensitivity runs and the web export, so the map and the paper cannot disagree.
 
-The NRI threshold was set at *Very High* after the sensitivity analysis: the brief's original threshold
-(*Relatively High* or above) flags 55.2% of all residential parcels. 42.9% of tracts with residential parcels, holding 55.8% of
-residential parcels, rate *Relatively High* or above on the national scale (`outputs/sensitivity_summary.json`), so that threshold
-does little to separate neighbourhoods within the county.
+The brief also had a second trigger, an NRI flood rating of *Relatively High* or above, later narrowed to *Very
+High*. Since December 2026 the NRI is no longer part of the main definition; it is shown on the map for information
+and tested as a sensitivity variant. At *Relatively High* or above it flags 55.2% of all residential parcels:
+42.9% of tracts with residential parcels, holding 55.8% of residential parcels, rate that high on the national
+scale (`outputs/sensitivity_summary.json`). Even at *Very High*, the NRI inland score barely separates high-claims
+tracts (Phase 9, AUC 0.566); claims OR *Very High* would add 92,717 parcels (+56.5%) and lowers the Harvey ratio
+(3.14 vs 3.72); and the NRI cannot be rebuilt as of 2016 for the Harvey test.
 
 ## 6. Analysis and sensitivity
 
-`src/05_analysis.py` counts hidden-risk parcels and accounts by trigger and FEMA class, and measures how NFIP
+`src/05_analysis.py` counts hidden-risk parcels and accounts by FEMA class (and the parcels an NRI trigger would add), and measures how NFIP
 claims split between tracts where most residential parcels are outside the SFHA and the rest. As an independent,
 claim-level check it also tabulates the flood zone each claimed policy was rated in (`ratedFloodZone`).
 
-`src/06_sensitivity.py` reruns the rule 21 times, changing one parameter at a time: the claims percentile (P66.7,
+`src/06_sensitivity.py` reruns the rule 18 times, changing one parameter at a time: the claims percentile (P66.7,
 P90), the claims measure (since 2000, residential occupancy, per account), the minimum tract size (none, 25, 100),
-the NRI threshold, which triggers are used (claims only, NRI only, both required), and the SFHA test (area overlap
-of ≥ 1%, ≥ 50%, ≥ 75% instead of the interior point).
+an added NRI trigger (claims OR *Very High*, *Relatively High* or above, *Relatively Moderate* or above, or the
+inland rating alone at *Very High*), the NRI alone, both triggers required, and the SFHA test (area overlap of ≥ 1%,
+≥ 50%, ≥ 75% instead of the interior point).
 
 `src/06_sensitivity_grid.py` crosses the three choices that matter most: claims threshold (P66.7, P75, P90) × NRI
-threshold (*Very High*; *Relatively High* or above) × SFHA test (interior point; ≥ 50% area overlap), 12 runs. The
+trigger (none; OR *Very High*) × SFHA test (interior point; ≥ 50% area overlap), 12 runs. The
 script checks that the runs changing a single choice equal the matching rows of the one-at-a-time analysis and stops
-if they differ. The hidden-risk share of residential parcels ranges from 12.9% to 57.7% across the grid, and from
-12.9% to 26.4% when the NRI threshold is *Very High*. The SFHA test hardly matters (≥ 50% overlap instead of the
-interior point: -269 parcels, Jaccard agreement 0.996). Tracts meeting the claims trigger hold 77.7% of the county's
+if they differ. The hidden-risk share of residential parcels ranges from 4.4% to 19.6% with the claims trigger alone, and
+from 12.9% to 26.4% with the NRI *Very High* trigger added. The SFHA test hardly matters (≥ 50% overlap instead of
+the interior point: -264 parcels, Jaccard agreement 0.995). Tracts meeting the claims trigger hold 77.7% of the county's
 assigned claims in every run (Table 2).
 
 **Hurricane Harvey validation.** `src/06_validation_harvey.py` asks whether the flag would have pointed to the
@@ -142,8 +143,8 @@ share of residential parcels within 250 m of one of the 586 USGS STN Harvey high
 
 **Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots to the residential parcels by HCAD account and
 by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them
-leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 256,820 (published
-256,821). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
+leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 164,103 (published
+164,104). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
 to 3.717 (`outputs/notes/buyouts.md`).
 
 **Renter extension.** `src/06_renter_exposure.py` joins ACS 2020-2024 table B25003 to the 2020 tracts and compares
@@ -172,11 +173,10 @@ Chromium on a US runner). Median first load of the first deployed build: map rea
 7.6 s, set mostly by bytes (MapLibre and the basemap); details and accessibility checks (axe-core, keyboard, colour
 contrast) are in `outputs/notes/performance.md`.
 
-On the map the hidden-risk class is labelled "Elevated tract-level flood history or risk rating (outside FEMA
-100-year floodplain)", because the flag describes the tract and 36.1% of flagged parcels are flagged by the NRI
-rating alone. The parcel layer is on by default; the tract claims, renter and model layers are off. Each parcel popup
-states the FEMA zone, the hidden-risk trigger (claims history, NRI rating, or both), the tract's claims, payments
-and NRI rating, and a plain-language explanation, with the note that tract figures describe the neighbourhood and
+On the map the hidden-risk class is labelled "Heavy tract-level flood-claims history (outside FEMA 100-year
+floodplain)", because the flag describes the tract. The parcel layer is on by default; the tract claims, renter and model layers are off. Each parcel popup
+states the FEMA zone, whether the tract meets the claims trigger, the tract's claims, payments and NRI rating
+(for information, not part of the flag), and a plain-language explanation, with the note that tract figures describe the neighbourhood and
 are not an official flood determination. Popups open by click, by keyboard (Enter on the parcel under the centre
 crosshair) and from address search.
 

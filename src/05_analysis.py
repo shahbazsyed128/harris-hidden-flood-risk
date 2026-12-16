@@ -93,6 +93,7 @@ def main() -> None:
 
     # ---- headline
     trig_tr = p.drop_duplicates("GEOID")[["GEOID", "trig_claims", "trig_nri"]]
+    nri_vh = tracts[RULE.nri_col].eq("Very High")  # information only: the NRI is not part of the main definition
     head = pd.DataFrame([
         ("Residential parcels (Harris County)", n, ""),
         ("Inside SFHA_100YR (interior point)", n_sfha, f"{100 * n_sfha / n:.2f}% of residential parcels"),
@@ -103,13 +104,10 @@ def main() -> None:
         ("HIDDEN_RISK parcels per SFHA parcel", round(n_hid / n_sfha, 2), "ratio"),
         ("  of which in ZONE_500YR", int((hid.class_point == "ZONE_500YR").sum()), ""),
         ("  of which MINIMAL", int((hid.class_point == "MINIMAL").sum()), ""),
-        ("  triggered by claims only", int(tr_tot.get("claims only", 0)), ""),
-        ("  triggered by NRI only", int(tr_tot.get("NRI only", 0)), ""),
-        ("  triggered by both", int(tr_tot.get("claims + NRI", 0)), ""),
         ("Claims-density threshold (claims per 1,000 res. parcels, P75)", round(thr, 1),
          f"over tracts with >= {RULE.min_parcels} residential parcels"),
         ("Tracts meeting the claims trigger", int(trig_tr.trig_claims.sum()), ""),
-        ("Tracts meeting the NRI trigger", int(trig_tr.trig_nri.sum()), ""),
+        ("Tracts rated NRI 'Very High' (not part of the definition)", int(nri_vh.sum()), "see Phase 6 variants"),
         ("Share of all Harris NFIP claims in non-SFHA-dominated tracts (%)", round(share_dom, 2),
          f"{int(ct.iloc[0].tracts)} tracts; > {DOMINATED_MIN:.0%} of res. parcels outside SFHA"),
         ("Share of Harris NFIP claims on policies rated outside the SFHA (B/C/X) (%)", round(out_rated, 2),
@@ -128,10 +126,10 @@ def main() -> None:
         "rule": RULE.describe(),
         "definition": (
             "A residential parcel is counted as hidden risk when its interior point is outside FEMA's 100-year "
-            "floodplain (SFHA) and its 2020 census tract either has NFIP claims per 1,000 residential parcels "
+            "floodplain (SFHA) and its 2020 census tract has NFIP claims per 1,000 residential parcels "
             f"at or above the {RULE.claims_quantile:.0%} quantile ({thr:.1f}) among tracts with at least "
-            f"{RULE.min_parcels} residential parcels, or a FEMA National Risk Index flood rating of "
-            f"'{RULE.nri_min}' (higher of Inland and Coastal Flooding)."),
+            f"{RULE.min_parcels} residential parcels. The FEMA National Risk Index flood rating is shown for "
+            "information but is not part of the definition."),
         "findings": [
             {"id": "residential_parcels", "label": "Residential parcels", "value": n, "unit": "parcels",
              "how": "Count of HCAD residential parcels (data/processed/parcels_risk.parquet)."},
@@ -160,9 +158,6 @@ def main() -> None:
              "value": int(trig_tr.trig_claims.sum()), "unit": "tracts",
              "how": (f"Tracts with at least {RULE.min_parcels} residential parcels and {thr:.1f} or more NFIP "
                      "claims per 1,000 residential parcels (all years).")},
-            {"id": "tracts_nri_trigger", "label": "Tracts meeting the NRI threshold",
-             "value": int(trig_tr.trig_nri.sum()), "unit": "tracts",
-             "how": f"Tracts whose NRI flood rating (higher of Inland and Coastal) is '{RULE.nri_min}' or above."},
         ],
         "claims_threshold_per1k": round(thr, 1),
         "method_url": METHOD_URL,
@@ -180,9 +175,9 @@ def main() -> None:
           "residential parcels.",
           f"- Threshold: the {RULE.claims_quantile:.0%} quantile among tracts with at least {RULE.min_parcels} "
           f"residential parcels = **{thr:.1f}**. Tracts with fewer parcels cannot meet the claims trigger "
-          "(unstable denominators) but can meet the NRI trigger.",
-          f"- NRI: `{RULE.nri_col}` = the higher of the Inland (IFLD_RISKR) and Coastal (CFLD_RISKR) ratings, "
-          f"triggered at '{RULE.nri_min}' or 'Very High'.",
+          "(unstable denominators).",
+          f"- NRI: not part of the main definition (since December 2026). `{RULE.nri_col}` (the higher of the Inland "
+          "and Coastal ratings) is kept for information and for the Phase 6 variants that add it back.",
           "- SFHA: interior point in FLD_ZONE A, AE, AH, AO, AR, A99, V or VE.", "",
           "## Headline", ""] + md_table(head)
     L += ["## Hidden-risk parcels by trigger and FEMA class", ""] + md_table(bt)
@@ -193,11 +188,11 @@ def main() -> None:
           "in force then, not today's map.", ""] + md_table(rz)
     L += ["## Reading the results", "",
           f"- {n_hid:,} residential parcels ({100 * n_hid / n_out:.1f}% of those outside the 100-year floodplain) "
-          f"sit in tracts with a top-quartile claims history or a high NRI flood rating. That is "
+          f"sit in tracts with a top-quartile claims history. That is "
           f"{n_hid / n_sfha:.2f} hidden-risk parcels for every parcel inside the SFHA.",
           f"- {share_dom:.1f}% of all Harris County NFIP claims occurred in tracts where most residential parcels "
           f"are outside the SFHA, and {out_rated:.1f}% of claims were on policies rated outside the SFHA.",
-          "- Tract-level measures describe the neighbourhood, not the individual parcel: a hidden-risk flag means "
+          "- Tract-level measures describe the neighborhood, not the individual parcel: a hidden-risk flag means "
           "the surrounding tract has a significant flood history or modelled risk, not that the parcel itself "
           "has flooded.", ""]
     (NOTES / "phase5_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")

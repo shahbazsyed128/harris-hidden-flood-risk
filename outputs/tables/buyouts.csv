@@ -33,10 +33,10 @@ buyout parcels by state_class,A2,2.0000
 buyout parcels by state_class,Z4,1.0000
 main rule,residential_parcels: published,1187482.0000
 main rule,residential_parcels: without buyout parcels,1187461.0000
-main rule,hidden_risk_parcels: published,256821.0000
-main rule,hidden_risk_parcels: without buyout parcels,256820.0000
-main rule,pct_hidden: published,21.6274
-main rule,pct_hidden: without buyout parcels,21.6277
+main rule,hidden_risk_parcels: published,164104.0000
+main rule,hidden_risk_parcels: without buyout parcels,164103.0000
+main rule,pct_hidden: published,13.8195
+main rule,pct_hidden: without buyout parcels,13.8197
 main rule,claims_threshold_per1k: published,203.4204
 main rule,claims_threshold_per1k: without buyout parcels,203.4204
 main rule,tracts_claims_trigger: published,255.0000
