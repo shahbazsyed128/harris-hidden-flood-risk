@@ -2,7 +2,7 @@
 PYTHON ?= python
 NFHL_FALLBACK ?= none
 
-.PHONY: all setup download acs inspect prepare classify join analyze sensitivity validation renters figures facts webdata tiles web serve mldata ml policies buyouts clean
+.PHONY: all setup download acs inspect prepare classify join analyze sensitivity validation renters figures facts webdata tiles web serve mldata ml policies buyouts reservoirs clean
 
 all: download prepare analyze figures facts
 
@@ -49,6 +49,7 @@ renters:
 figures:
 	$(PYTHON) src/07_figures.py
 	$(PYTHON) src/07_figures_renters.py
+	$(PYTHON) src/07_tables_paper.py
 
 facts:
 	$(PYTHON) src/10_facts.py
@@ -78,6 +79,10 @@ policies:
 buyouts:
 	$(PYTHON) src/01_download.py --only hcfcd_buyouts
 	$(PYTHON) src/06_buyouts.py
+
+reservoirs:
+	$(PYTHON) src/01_download.py --only reservoirs
+	$(PYTHON) src/06_reservoirs.py
 
 clean:
 	rm -rf data/interim/* data/processed/* outputs/tables/* outputs/figures/*

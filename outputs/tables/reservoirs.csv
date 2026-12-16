@@ -1,0 +1,7 @@
+tract,parcels_in_radar_extent,improved_after_2017,in_harvey_pool,within_500m_of_pool,in_government_owned_land,centroid_lon,centroid_lat,min_km_to_government_owned_land
+48201543005,7181,6919,0,0,0,-95.765,29.913,7.9
+48201542902,5823,5502,0,0,0,-95.802,29.857,6.7
+48201253102,1486,1467,0,0,0,-94.991,29.834,55.4
+48201543100,963,927,0,0,0,-95.834,29.886,12.9
+48201543004,893,749,0,0,0,-95.742,29.933,10.9
+other tracts,1803,875,0,0,0,-95.526,29.894,4.9

@@ -135,8 +135,9 @@ Downloaded with `python src/01_download.py --only dem nhd nlcd` (not part of the
 | License | U.S. Government work (public domain). Metadata access and use constraints: none, with the standard USGS no-warranty statement. |
 | Suggested citation | as under Data release; STN: U.S. Geological Survey (2026). *Short-Term Network (STN) high-water marks, Hurricane Harvey (event 180), Harris County, Texas.* Retrieved [download date] from https://api.waterdata.usgs.gov/stnservices/ |
 
-Reviewed and not used for the validation: FEMA Harvey 3 m flood-depth grid (about 39 GB, original FEMA host gone, available only
-from third-party mirrors); PRIMo hindcast (doi:10.7280/D1NX1W; calibrated against NFIP claims, so circular here).
+Reviewed and not used for the validation: modeled Harvey depth grids, including the 3 m PRIMo hindcast for Harris County
+(doi:10.7280/D1NX1W), whose forecasts were evaluated against FEMA damage claims (Schubert et al. 2022,
+doi:10.1029/2021WR031279), so it is not fully independent of the claims record.
 
 ## 10. Harris County Flood Control District (HCFCD) buyout lots (optional, `src/06_buyouts.py`)
 
@@ -151,6 +152,16 @@ from third-party mirrors); PRIMo hindcast (doi:10.7280/D1NX1W; calibrated agains
 | Not used | OpenFEMA "HMA Mitigated Properties" (retired); its replacement `HmaSubapplicationsProjectSiteInventories` gives ZIP codes only. |
 | Suggested citation | Harris County Flood Control District. *HCFCD_All_ROW* (right-of-way, buyout lots). Retrieved [download date] from https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_All_ROW/FeatureServer/0 |
 
+## 11. Addicks and Barker reservoirs (optional, `src/06_reservoirs.py`, Copernicus check)
+
+| Item | Value |
+|---|---|
+| Layers | HCFCD `HCFCD_FWS_Boundary` layer 1 (`GovernmentOwnedLand`, fields `OBJECTID,NAME`): https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_FWS_Boundary/FeatureServer/1. USACE Galveston District "BBTRS - Buffalo Bayou and Tributaries Resiliency Study - Study Area (20200820)", layers 5 (Addicks watershed) and 4 (Barker watershed): https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/BBTRS_Study_Area_Map/FeatureServer |
+| Gauges | USGS NWIS instantaneous values, 26 Aug-10 Sep 2017: 08073000 "Addicks Res nr Addicks, TX" and 08072500 "Barker Res nr Addicks, TX" (reservoir elevation, ft NAVD88), https://waterservices.usgs.gov/nwis/iv/ |
+| Use | Harvey pools approximated as DEM cells at or below each gauge's peak, inside the reservoir watershed and connected to the government-owned land; parcels inside the Copernicus extent are tested against the pools. Only counts are published. |
+| License | USGS and USACE: U.S. Government works (public domain). HCFCD: none stated (publicly accessible service). Not redistributed. |
+| Suggested citation | U.S. Geological Survey. National Water Information System, sites 08073000 and 08072500. Retrieved [download date] from https://waterservices.usgs.gov/nwis/iv/ |
+
 ## Required attribution
 Use these credit lines wherever the map, figures or derived tables are shown. They follow the terms recorded above.
 
@@ -164,6 +175,7 @@ Use these credit lines wherever the map, figures or derived tables are shown. Th
 | Census ACS | Renter and owner households: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, table B25003. This product uses Census Bureau data but is not endorsed or certified by the Census Bureau. |
 | Copernicus EMS (Harvey validation only) | Harvey flood extent: Copernicus Emergency Management Service (© 2017 European Union), EMSR229. |
 | HCFCD (buyout check only) | Buyout lots: Harris County Flood Control District right-of-way layer. |
+| Reservoir check (supplement only) | Addicks and Barker reservoirs: HCFCD government-owned land; USACE Galveston District watersheds; USGS gauges 08073000 and 08072500. |
 | USGS Harvey data (Harvey validation only) | Harvey inundation and high-water marks: U.S. Geological Survey (doi:10.5066/F7VH5N3N; Short-Term Network). |
 | USGS 3DEP, NHD; NLCD (model estimate only) | Model predictors: USGS 3DEP 1 arc-second DEM; USGS National Hydrography Dataset; NLCD 2021 percent impervious (MRLC). |
 | Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |

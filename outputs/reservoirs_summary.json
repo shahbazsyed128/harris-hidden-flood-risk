@@ -1,0 +1,39 @@
+{
+ "version": "1.1.0",
+ "commit": "4a748ba",
+ "method": "Harvey pool = DEM cells <= gauge peak, inside the reservoir watershed, connected to its government-owned land (level-pool approximation, 1 arc-second DEM)",
+ "pools": {
+  "Addicks Reservoir": {
+   "peak_ft_navd88": 109.09,
+   "time": "2017-08-30 07:00 CDT",
+   "status": "A",
+   "level_m_navd88": 33.251
+  },
+  "Barker Reservoir": {
+   "peak_ft_navd88": 101.59,
+   "time": "2017-08-30 04:50 CDT",
+   "status": "A",
+   "level_m_navd88": 30.965
+  },
+  "Addicks Reservoir_area_km2": 69.0,
+  "Barker Reservoir_area_km2": 60.7
+ },
+ "parcels_in_radar_extent": 18149,
+ "pct_in_extent_improved_after_2017": 90.6,
+ "tracts_holding_90pct": [
+  "48201543005",
+  "48201542902",
+  "48201253102",
+  "48201543100",
+  "48201543004"
+ ],
+ "parcels_in_extent_in_top_tracts": 16346,
+ "parcels_in_extent_in_harvey_pool": 0,
+ "pct_in_extent_in_harvey_pool": 0.0,
+ "pct_in_extent_within_500m_of_pool": 0.0,
+ "pct_in_extent_in_government_owned_land": 0.0,
+ "pct_in_pool_improved_after_2017": 0.0,
+ "residential_parcels_in_harvey_pool_all": 7747,
+ "residential_parcels_in_harvey_pool_improved_after_2017": 44,
+ "residential_parcels_in_government_owned_land": 18
+}

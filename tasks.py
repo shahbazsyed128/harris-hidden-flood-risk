@@ -1,7 +1,7 @@
 """Cross-platform task runner mirroring the Makefile (for Windows, where GNU make is not installed).
 
     python tasks.py download [--nfhl-fallback esri]
-    python tasks.py acs | prepare | classify | join | analyze | sensitivity | validation | renters | figures | facts | webdata | tiles | serve | mldata | ml | policies | buyouts | all
+    python tasks.py acs | prepare | classify | join | analyze | sensitivity | validation | renters | figures | facts | webdata | tiles | serve | mldata | ml | policies | buyouts | reservoirs | all
 """
 from __future__ import annotations
 
@@ -24,7 +24,8 @@ TASKS: dict[str, list[list[str]]] = {
     "sensitivity": [[PY, "src/06_sensitivity.py"], [PY, "src/06_sensitivity_grid.py"]],
     "validation": [[PY, "src/06_validation_harvey.py"]],
     "renters": [[PY, "src/06_renter_exposure.py"]],
-    "figures": [[PY, "src/07_figures.py"], [PY, "src/07_figures_renters.py"]],
+    "figures": [[PY, "src/07_figures.py"], [PY, "src/07_figures_renters.py"],
+                [PY, "src/07_tables_paper.py"]],
     "webdata": [[PY, "src/08_export.py"]],
     "tiles": [["bash", "src/08_tiles.sh"]],  # needs tippecanoe (Linux/macOS); built in CI
     "serve": [[PY, "src/serve.py"]],
@@ -33,6 +34,7 @@ TASKS: dict[str, list[list[str]]] = {
     "ml": [[PY, "src/01_download.py", "--only", "dem", "nhd", "nlcd"], [PY, "src/09_ml_optional.py"]],
     "policies": [[PY, "src/01_download.py", "--only", "nfip_policies"], [PY, "src/06_policies.py"]],
     "buyouts": [[PY, "src/01_download.py", "--only", "hcfcd_buyouts"], [PY, "src/06_buyouts.py"]],
+    "reservoirs": [[PY, "src/01_download.py", "--only", "reservoirs"], [PY, "src/06_reservoirs.py"]],
 }
 TASKS["all"] = (TASKS["download"] + TASKS["prepare"] + TASKS["classify"] + TASKS["join"]
                 + TASKS["analyze"] + TASKS["figures"] + TASKS["facts"])

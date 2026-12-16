@@ -100,6 +100,28 @@ SOURCES: dict[str, list[dict]] = {
          "arcgis": {"where": "PROGRAM LIKE 'BUYOUT%'",
                     "fields": "OBJECTID,PROGRAM,TAXIDNO,DATE_EXE,ACQUIRED,HISTORICAL"}},
     ],
+    # Addicks and Barker reservoirs (optional; src/06_reservoirs.py checks whether the parcels inside the Copernicus
+    # radar extent lie in the reservoir flood pools). HCFCD "Addicks and Barker Reservoirs Government Owned Land
+    # Boundaries" (HCFCD_FWS_Boundary layer 1; "Available for Distribution - No Constraints"), and the USGS gauge
+    # records of reservoir water-surface elevation (parameter 62615, feet above NAVD88) for the Harvey period.
+    # Checked 2026-12-16.
+    "reservoirs": [
+        {"url": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_FWS_Boundary/FeatureServer/1",
+         "file": "addicks_barker_government_owned_land.geojson",
+         "arcgis": {"where": "1=1", "fields": "OBJECTID,NAME"}},
+        {"url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=08073000"
+                "&startDT=2017-08-26&endDT=2017-09-10&siteStatus=all",
+         "file": "usgs_08073000_addicks_pool_2017.rdb"},
+        {"url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=08072500"
+                "&startDT=2017-08-26&endDT=2017-09-10&siteStatus=all",
+         "file": "usgs_08072500_barker_pool_2017.rdb"},
+        # USACE Galveston District, Buffalo Bayou and Tributaries Resiliency Study: reservoir watersheds (used to keep
+        # the DEM-derived Harvey pools upstream of the dams). Public layers, USACE no-warranty disclaimer.
+        {"url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/BBTRS_Study_Area_Map/FeatureServer/5",
+         "file": "usace_addicks_watershed.geojson", "arcgis": {"where": "1=1", "fields": "OBJECTID,WTSHNAME"}},
+        {"url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/BBTRS_Study_Area_Map/FeatureServer/4",
+         "file": "usace_barker_watershed.geojson", "arcgis": {"where": "1=1", "fields": "OBJECTID,WTSHNAME"}},
+    ],
     # ---- Phase 9 (optional model) predictors. URLs checked 2026-12-15.
     # USGS 3DEP 1 arc-second DEM, the four 1x1 degree tiles covering Harris County (29-31 N, 94-96 W).
     # Dated file names under historical/ are fixed snapshots (the current/ copies are replaced in place).
@@ -123,7 +145,7 @@ SOURCES: dict[str, list[dict]] = {
     ],
 }
 # Optional datasets are only downloaded when named with --only (the core pipeline does not need them).
-OPTIONAL = {"dem", "nhd", "nlcd", "nfip_policies", "hcfcd_buyouts"}
+OPTIONAL = {"dem", "nhd", "nlcd", "nfip_policies", "hcfcd_buyouts", "reservoirs"}
 
 ESRI_NFHL_LAYER = ("https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/"
                    "USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0")
