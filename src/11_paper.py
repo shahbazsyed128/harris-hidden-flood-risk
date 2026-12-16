@@ -39,7 +39,7 @@ REPLACE = [
     ("Model estimate (Phase 9).", "Model estimate."),
     ("In Phase 9 the", "In the model analysis (Section 3.7) the"),
     ("as Phase 4", "as the main claims assignment"),
-    ("NFIP policies file (section 3)", "NFIP policies file (Section 5.8.3)"),
+    ("NFIP policies file (section 3)", "NFIP policies file (Section 4.8.3)"),
 ]
 
 
@@ -68,7 +68,7 @@ def renumber(text: str, prefix: str, level: str) -> str:
 
 def methods() -> str:
     text = drop_preamble((NOTES / "methods.md").read_text(encoding="utf-8"))
-    return "## 2. Data and methods\n\n" + renumber(shift_sub(text), "2", "###")
+    return "## 2. Materials and Methods\n\n" + renumber(shift_sub(text), "2", "###") + "\n\n" + ai_block("Methods")
 
 
 def shift_sub(text: str) -> str:
@@ -80,20 +80,21 @@ def discussion() -> tuple[str, str]:
     text = body("discussion.md")
     text, _, refs = text.partition("## References cited in this section")
     refs = refs.split("\n", 1)[1].strip() if refs else ""
-    text = re.sub(r"\(`limitations\.md`, section (\d+)\)", r"(Section 5.8.\1)", text)
-    text = text.replace("`limitations.md`", "Section 5.8")
-    return "## 5. Discussion\n\n" + shift(text.strip(), 1), refs
+    text = re.sub(r"\(`limitations\.md`, section (\d+)\)", r"(Section 4.8.\1)", text)
+    text = text.replace("`limitations.md`", "Section 4.8")
+    return "## 4. Discussion\n\n" + shift(text.strip(), 1), refs
 
 
 def limitations() -> str:
     text = drop_preamble((NOTES / "limitations.md").read_text(encoding="utf-8"))
-    return "### 5.8 Limitations\n\n" + renumber(shift_sub(shift_sub(text)), "5.8", "####")
+    return "### 4.8 Limitations\n\n" + renumber(shift_sub(shift_sub(text)), "4.8", "####")
 
 
-def ai_statement() -> str:
+def ai_block(name: str) -> str:
+    """One '## <name>' block of ai_disclosure.md (Methods, Acknowledgments or Cover letter)."""
     text = body("ai_disclosure.md")
-    full = text.split("## Full version", 1)[1].split("## Short version", 1)[0].strip()
-    return re.sub(r"^\*\*Declaration[^\n]*\*\*\n\n", "", full)
+    block = text.split(f"## {name}\n", 1)[1]
+    return re.split(r"^## ", block, maxsplit=1, flags=re.M)[0].strip()
 
 
 def captions() -> str:
@@ -116,9 +117,17 @@ def data_citations() -> str:
 
 
 def credit_lines() -> str:
+    """The 'Required attribution' table of DATA_SOURCES.md as a bullet list."""
     text = (ROOT / "DATA_SOURCES.md").read_text(encoding="utf-8")
     block = text.split("## Required attribution", 1)[1].split("\n## ", 1)[0]
-    return "\n".join(line for line in block.strip().splitlines()[1:]).strip()
+    rows = re.findall(r"^\| (.+?) \| (.+?) \|\s*$", block, flags=re.M)
+    return "\n".join(f"- {credit}" for src, credit in rows if src != "Source" and not src.startswith("-"))
+
+
+def back_matter() -> str:
+    text = body("back_matter.md")
+    text = text.replace("{DATA_CREDITS}", "\n\n" + credit_lines())
+    return text.replace("{AI_ACKNOWLEDGMENT}", ai_block("Acknowledgments"))
 
 
 def main() -> None:
@@ -135,16 +144,9 @@ def main() -> None:
         disc,
         limitations(),
         body("conclusion.md"),
-        "## Declaration of generative AI use\n\n" + ai_statement(),
-        "## Data and code availability\n\n"
-        "All data are public; sources, licences, download dates and checksums are listed in `DATA_SOURCES.md` "
-        "and `data/download_manifest.csv` of the code archive. Code, derived tables and figures: "
-        "https://doi.org/10.5281/zenodo.25237213 (all versions) and "
-        "https://github.com/shahbazsyed128/harris-hidden-flood-risk. Web map: "
-        "https://shahbazsyed128.github.io/harris-hidden-flood-risk/ .",
-        "## Data credits\n\n" + credit_lines(),
-        "## References\n\n### Literature and statutes\n\n" + disc_refs
-        + "\n\n### Data\n\n" + data_citations(),
+        back_matter(),
+        "## References\n\n*To convert to numbered ACS style ([1], [2], ...) before or at revision.*\n\n"
+        "### Literature and statutes\n\n" + disc_refs + "\n\n### Data\n\n" + data_citations(),
         "## Figure captions\n\n" + captions(),
         "## Tables\n\n" + "\n\n".join(table(f"table{i}" + n) for i, n in
                                       [(1, "_key_findings.md"), (2, "_sensitivity.md"),
@@ -155,8 +157,8 @@ def main() -> None:
     for old, new in REPLACE:
         text = text.replace(old, new)
     OUT.write_text(text, encoding="utf-8")
-    words = len(re.findall(r"\b\w+\b", text.split("## Declaration of generative AI use")[0]))
-    print(f"wrote {OUT.relative_to(ROOT)} ({words:,} words up to the declarations)")
+    words = len(re.findall(r"\b\w+\b", text.split("## Supplementary Materials")[0]))
+    print(f"wrote {OUT.relative_to(ROOT)} ({words:,} words of main text, abstract to conclusions)")
 
 
 if __name__ == "__main__":
