@@ -35,6 +35,9 @@ OUTDIR = ROOT / "outputs" / "paper"
 TEMPLATE_URL = "https://mdpi-res.com/files/word-templates/ijgi-template.dot"
 TEMPLATE = ROOT / "data" / "raw" / "mdpi" / "ijgi-template.dot"
 FIG_WIDTH = "13.5cm"
+AUTHOR = "Shahbaz Ali Syed"
+AFFILIATION = "Independent Researcher"
+EMAIL = "shahbazsyed128@gmail.com"
 
 BACK = ["Supplementary Materials", "Author Contributions", "Funding", "Data Availability Statement",
         "Acknowledgments", "Conflicts of Interest"]
@@ -258,7 +261,7 @@ def add_front_matter(doc: Document, tpl_path: Path, front: dict) -> None:
         elif s == "MDPI12title":
             _set_text(p, [(front["title"], {})])
         elif s == "MDPI13authornames":
-            _set_text(p, [("Shahbaz Ali Syed", {})])
+            _set_text(p, [(AUTHOR, {})])
         elif s == "MDPI18keywords":
             _set_text(p, [("Keywords: ", {"bold": True}), (front["keywords"], {})])
         elif s == "MDPI72copyright":
@@ -268,8 +271,8 @@ def add_front_matter(doc: Document, tpl_path: Path, front: dict) -> None:
                 if rid:
                     url = tpl.part.rels[rid].target_ref
                     h.set(qn("r:id"), doc.part.relate_to(url, RT.HYPERLINK, is_external=True))
-    _set_text(affil[0], [("Independent Researcher; [e-mail]", {})])
-    _set_text(affil[-1], [("Correspondence: [e-mail]", {})])
+    _set_text(affil[0], [(f"{AFFILIATION}; {EMAIL}", {})])
+    _set_text(affil[-1], [("Correspondence: ", {}), (EMAIL, {})])
     for p in affil[1:-1]:
         pars.remove(p)
     _set_text(abstract[-1], [("Abstract: ", {"bold": True}), (front["abstract"], {})])

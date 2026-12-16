@@ -298,15 +298,35 @@ def fig4(src: dict) -> dict:
 # ---------------------------------------------------------------------------- tables
 def tables(src: dict) -> None:
     kf = json.loads((ROOT / "outputs" / "key_findings.json").read_text(encoding="utf-8"))
+    # Short definitions for the paper table; the full wording stays in key_findings.json ("how").
+    thr = kf["claims_threshold_per1k"]
+    short = {
+        "residential_parcels": "HCAD parcels with a residential state class",
+        "sfha_parcels": "Interior point in an A or V flood zone",
+        "zone500_parcels": "Interior point in a 0.2% annual-chance flood zone",
+        "hidden_risk_parcels": "Outside the SFHA; tract meets the claims or NRI trigger",
+        "claims_share_non_sfha_tracts": "Share of all Harris County claims, in tracts where more than half "
+                                        "of residential parcels lie outside the SFHA",
+        "tracts_claims_trigger": f"At least {thr:.1f} claims per 1,000 residential parcels "
+                                 "(tracts with at least 50 parcels)",
+        "tracts_nri_trigger": "Higher of the inland and coastal NRI flood ratings is Very High",
+    }
+    missing = [f["id"] for f in kf["findings"] if f["id"] not in short]
+    if missing:
+        raise SystemExit(f"Table 1: no short definition for {missing}")
     t1 = pd.DataFrame([{"Measure": f["label"],
                         "Value": (f"{f['value']:.1f}%" if f["unit"] == "%" else f"{f['value']:,}"),
                         "Share": (f"{f['pct']:.1f}% of {f['pct_of']}" if "pct" in f else ""),
-                        "How computed": f["how"]} for f in kf["findings"]])
+                        "Definition": short[f["id"]]} for f in kf["findings"]])
     t1.to_csv(TABLES / "table1_key_findings.csv", index=False)
-    md = ["# Table 1. Key findings", ""]
+    md = ["# Table 1. Key findings for residential parcels in Harris County, Texas", ""]
     if not src["official"]:
         md += ["*Provisional: development copy of the FEMA NFHL.*", ""]
-    md += [f"Source: `outputs/key_findings.json` (build {kf['commit']}). Hidden-risk rule: `{kf['rule']}`.", ""]
+    md += ["Hidden-risk parcels lie outside the FEMA 100-year floodplain (Special Flood Hazard Area, SFHA) in a 2020 "
+           f"census tract with at least {thr:.1f} NFIP claims per 1,000 residential parcels (the top quarter of "
+           "tracts with at least 50 residential parcels) or a Very High National Risk Index (NRI) flood rating. "
+           "Parcels are placed in flood zones by an interior point. "
+           f"Source: `outputs/key_findings.json` (build {kf['commit']}).", ""]
     md += md_table(t1)
     (TABLES / "table1_key_findings.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
