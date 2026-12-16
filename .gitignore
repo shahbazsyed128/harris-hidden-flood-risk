@@ -23,6 +23,7 @@ outputs/paper/
 
 # Paper drafts stay local until the paper is published (journal submission)
 outputs/paper_draft.md
+outputs/paper_draft_model_supplement.md
 outputs/notes/abstract.md
 outputs/notes/introduction.md
 outputs/notes/results.md
@@ -38,3 +39,6 @@ outputs/notes/paper_methods.md
 outputs/notes/paper_limitations.md
 outputs/notes/acronym_fixes.py
 outputs/notes/reviewer_candidates.md
+outputs/notes/revision_log.md
+outputs/notes/revision_report.md
+outputs/notes/nri_decision.md

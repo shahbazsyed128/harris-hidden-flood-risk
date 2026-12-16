@@ -9,6 +9,7 @@ outputs/paper_draft.md. The section files stay the source: edit them and rerun t
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +18,9 @@ TABLES = ROOT / "outputs" / "tables"
 FIGS = ROOT / "outputs" / "figures"
 OUT = ROOT / "outputs" / "paper_draft.md"
 
-TITLE = ("Hidden Flood Risk Outside the Floodplain: A Parcel-Level, Open Web Map for Home Buyers "
-         "in Harris County, Texas")
-AUTHOR = "Shahbaz Ali Syed (Independent Researcher; ORCID 0009-0003-4559-691X)"
+TITLE = ("Hidden Flood Risk Outside the Floodplain: A Reproducible Tract-Based Flag and Open Parcel Web Map "
+         "for Harris County, Texas")
+AUTHOR = "Shahbaz Ali Syed (Independent Researcher, Hyderabad, Pakistan; ORCID 0009-0003-4559-691X)"
 
 # Captions for the two model figures (supplement), which have no caption file of their own.
 MODEL_CAPTIONS = [
@@ -28,8 +29,13 @@ MODEL_CAPTIONS = [
     "plus the NRI inland and coastal scores). Drop in held-out AUC when one predictor is shuffled, mean and "
     "standard deviation over 25 spatial cross-validation folds.",
     "**Figure S2.** Model estimate: the set-A random-forest probability that a 2020 tract has a top-quartile NFIP "
-    "claims history, out-of-fold for the 1,017 modelled tracts. Tracts without residential parcels have no "
-    "estimate. An estimate, not an official flood determination. Projection EPSG:3081.",
+    "claims history, out-of-fold for the 1,017 modeled tracts. Tracts without residential parcels have no "
+    "estimate. An estimate, not an official flood determination. Projection EPSG:3081.",    "**Figure S3.** Addicks and Barker reservoirs and the Copernicus EMSR229 radar flood extent (28 August 2017). "
+    "Harvey pools are approximated as 1 arc-second DEM cells at or below each reservoir gauge's peak (USGS 08073000 "
+    "and 08072500), inside the reservoir watershed (USACE) and connected to the government-owned land (HCFCD). "
+    "Points are residential parcels inside the radar extent, colored by whether they were improved after 2017; "
+    "none lies in a pool, within 500 m of one, or on government-owned land. One of the five tracts that hold 90% of "
+    "these parcels lies in east Harris County, outside the frame. Projection EPSG:3081.",
 ]
 
 # Internal names that should not appear in the paper.
@@ -99,7 +105,7 @@ def ai_block(name: str) -> str:
 
 FIG_FILES = {1: "fig1_map_sfha_vs_hidden", 2: "fig2_parcels_by_class", 3: "fig3_architecture",
              4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden"}
-SUPP_FILES = {"S1": "phase9_ml_importance", "S2": "phase9_ml_estimate_map"}
+SUPP_FILES = {"S1": "phase9_ml_importance", "S2": "phase9_ml_estimate_map", "S3": "figS3_reservoirs"}
 
 
 def captions() -> str:
@@ -153,6 +159,41 @@ def renumber_figures(text: str) -> str:
 
 def table(name: str) -> str:
     return shift((TABLES / name).read_text(encoding="utf-8").strip(), 2)
+
+
+# Paper table numbers, in order of first citation in the main text (MDPI). The section drafts cite these numbers.
+TABLE_FILES = [(1, "table1_key_findings.md"), (2, "table_triggers.md"), (3, "table2_sensitivity.md"),
+               (4, "table3_validation.md"), (5, "table4_renter_exposure.md"), (6, "table_model_auc.md")]
+SUPP_TABLES = [("S1", "tableS1_sensitivity_variants.md"), ("S2", "tableS2_scripts.md")]
+
+
+CODE_SOURCE = re.compile(r" Source: `[^`]+`(?: \([^)]*\))?(?:; [^`]*`[^`]+`)?\.")
+
+
+def numbered_table(n: str, name: str) -> str:
+    """A table file with its heading set to 'Table <n>.' (files keep their pipeline names)."""
+    text = re.sub(r"^# Table(?: S?\d+)?\.", f"# Table {n}.", (TABLES / name).read_text(encoding="utf-8").strip(),
+                  count=1, flags=re.M)
+    if not n.startswith("S"):  # A6: no code paths in the main text; the script map is Table S2
+        text = CODE_SOURCE.sub("", text)
+    return shift(text, 2)
+
+
+MODEL_BLOCK = re.compile(r"<!-- model:start -->\n?(.*?)<!-- model:end -->\n?", flags=re.S)
+MODEL_ALT = re.compile(r"<!-- model:alt (.*?) -->", flags=re.S)
+
+
+def model_to_supplement(text: str) -> tuple[str, str]:
+    """B19 variant: cut the model blocks (marked in the drafts) out of the main text, return them for the supplement."""
+    moved = [m.group(1).strip() for m in MODEL_BLOCK.finditer(text)]
+    text = MODEL_BLOCK.sub("", text)
+    text = MODEL_ALT.sub(lambda m: m.group(1).strip(), text)
+    for prefix, level in (("2", "###"), ("3", "###")):  # renumber subsections after the removed ones
+        counter = iter(range(1, 100))
+        text = re.sub(rf"^{level} {prefix}\.\d+ ", lambda m: f"{level} {prefix}.{next(counter)} ", text, flags=re.M)
+    supp = "### Supplementary Text S1. Model estimate\n\n" + "\n\n".join(
+        re.sub(r"^#+ .*$", "", b, flags=re.M).strip() for b in moved)
+    return text, supp
 
 
 def data_citations() -> str:
@@ -235,19 +276,26 @@ def main() -> None:
         back_matter(),
         "{REFERENCES}",
         "## Figure captions\n\n" + captions(),
-        "## Tables\n\n" + "\n\n".join(table(f"table{i}" + n) for i, n in
-                                      [(1, "_key_findings.md"), (2, "_sensitivity.md"),
-                                       (3, "_validation.md"), (4, "_renter_exposure.md")]),
-        "## Supplementary material\n\n" + supp_captions() + "\n\n" + table("tableS1_sensitivity_variants.md"),
+        "## Tables\n\n" + "\n\n".join(numbered_table(str(n), f) for n, f in TABLE_FILES),
+        "## Supplementary material\n\n" + supp_captions() + "\n\n"
+        + "\n\n".join(numbered_table(n, f) for n, f in SUPP_TABLES),
     ]
     text = "\n\n".join(p.strip() for p in parts) + "\n"
+    out = OUT
+    if "--model-in-supplement" in sys.argv:
+        text, supp = model_to_supplement(text)
+        text = text.replace("## Supplementary material\n\n", "## Supplementary material\n\n" + supp + "\n\n")
+        out = OUT.with_name("paper_draft_model_supplement.md")
+    else:
+        text = MODEL_BLOCK.sub(lambda m: m.group(1), text)
+        text = MODEL_ALT.sub("", text)
     for old, new in REPLACE:
         text = text.replace(old, new)
     text = number_citations(text)
     text = renumber_figures(text)
-    OUT.write_text(text, encoding="utf-8")
+    out.write_text(text, encoding="utf-8")
     words = len(re.findall(r"\b\w+\b", text.split("## Supplementary Materials")[0]))
-    print(f"wrote {OUT.relative_to(ROOT)} ({words:,} words of main text, abstract to conclusions)")
+    print(f"wrote {out.relative_to(ROOT)} ({words:,} words of main text, abstract to conclusions)")
 
 
 if __name__ == "__main__":

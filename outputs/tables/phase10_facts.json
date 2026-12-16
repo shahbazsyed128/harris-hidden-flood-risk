@@ -12,5 +12,19 @@
     "2019": 29
   },
   "claims_year_min": 1978,
-  "claims_year_max": 2026
+  "claims_year_max": 2026,
+  "claims_by_event": {
+    "Hurricane Harvey": 48993,
+    "Tropical Storm Imelda": 4038,
+    "Hurricane Beryl": 1269
+  },
+  "harvey_insurance_split": {
+    "per_home_ratio": 3.7179,
+    "per_insured_home_ratio": 1.9457,
+    "ln_per_home": 1.313,
+    "ln_per_insured_home": 0.666,
+    "share_per_insured_home_of_log_ratio": 0.507,
+    "policies_per_home_ratio": 1.97,
+    "ln_policies_per_home": 0.678
+  }
 }

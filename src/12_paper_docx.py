@@ -3,7 +3,7 @@
 Reads outputs/paper_draft.md (built by src/11_paper.py) and writes
   outputs/paper/paper_ijgi.docx       manuscript in the IJGI template, figures and tables placed after their
                                       first citation, as MDPI asks
-  outputs/paper/supplementary.docx    Table S1
+  outputs/paper/supplementary.docx    Figures S1-S3, Tables S1-S2 (landscape)
 
 The template is MDPI's own file, downloaded on first use to data/raw/mdpi/ (not committed; MDPI allows its use
 only for submissions to the journal). Tools: pandoc (via pypandoc_binary) and python-docx, pinned in
@@ -36,10 +36,11 @@ TEMPLATE_URL = "https://mdpi-res.com/files/word-templates/ijgi-template.dot"
 TEMPLATE = ROOT / "data" / "raw" / "mdpi" / "ijgi-template.dot"
 FIG_WIDTH = "13.5cm"
 AUTHOR = "Shahbaz Ali Syed"
-AFFILIATION = "Independent Researcher"
+AFFILIATION = "Independent Researcher, Hyderabad, Pakistan"
 EMAIL = "shahbazsyed128@gmail.com"
 
-BACK = ["Supplementary Materials", "Author Contributions", "Funding", "Data Availability Statement",
+BACK = ["Supplementary Materials", "Author Contributions", "Funding", "Institutional Review Board Statement",
+        "Informed Consent Statement", "Data Availability Statement",
         "Acknowledgments", "Conflicts of Interest"]
 
 
@@ -84,15 +85,15 @@ def figure_md(caption: str) -> str:
         styled("MDPI_5.1_figure_caption", caption)
 
 
-def table_blocks(text: str) -> dict[int, str]:
-    """Tables section -> {n: markdown}: caption paragraph(s) in the MDPI caption style, then the table(s)."""
-    out: dict[int, str] = {}
-    parts = re.split(r"^(?=### Table \d|\*\*Table \d)", text, flags=re.M)
+def table_blocks(text: str) -> dict[str, str]:
+    """Tables section -> {'1': markdown, 'S1': ...}: caption paragraph(s) in the MDPI caption style, then the table(s)."""
+    out: dict[str, str] = {}
+    parts = re.split(r"^(?=### Table S?\d|\*\*Table S?\d)", text, flags=re.M)
     for part in parts:
-        m = re.match(r"(?:### Table (\d+)\. (.+)|\*\*Table (\d+)\.\*\* (.+))", part)
+        m = re.match(r"(?:### Table (S?\d+)\. (.+)|\*\*Table (S?\d+)\.\*\* (.+))", part)
         if not m:
             continue
-        n = int(m.group(1) or m.group(3))
+        n = m.group(1) or m.group(3)
         head = m.group(2) or m.group(4)
         rest = part[m.end():]
         head = head.strip()
@@ -162,7 +163,7 @@ def build_markdown(md: str) -> tuple[dict, str, str]:
                for m in re.finditer(r"^\*\*Figure (\d+)\.\*\*.*$", caps, flags=re.M)}
     body = blocks(main)
     body = place_after_first_citation(body, "Figure", figures)
-    body = place_after_first_citation(body, "Table", table_blocks(tabs))
+    body = place_after_first_citation(body, "Table", {int(k): v for k, v in table_blocks(tabs).items()})
 
     ref_lines = re.findall(r"^(\d+)\. (.+)$", refs, flags=re.M)
     ref_md = "\n\n".join(styled("MDPI_8.1_references", f"{n}.\t{t}") for n, t in ref_lines)
@@ -286,6 +287,76 @@ def add_front_matter(doc: Document, tpl_path: Path, front: dict) -> None:
         body.insert(i, p)
 
 
+def sized_columns(md: str, by_word: bool = False) -> str:
+    """Pipe tables: dashes in the separator line proportional to the longest cell (pandoc reads them as relative
+    column widths), so a column of long labels is not squeezed to the width of a column of numbers."""
+    def fix(m: re.Match) -> str:
+        lines = m.group(0).rstrip("\n").split("\n")
+        rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines if not re.fullmatch(r"\|(?:-+\|)+", ln.strip())]
+        head, data = rows[0], rows[1:] or rows[:1]
+        def size(c: str, i: int) -> int:  # by_word: the longest word (the label column: up to 28 characters),
+            if not by_word or len(head) >= 9:  # so text wraps between words and numbers never split;
+                # tables of 9+ columns go on a landscape page (wide_tables_landscape) and keep whole-cell widths
+                return len(c)
+            return min(len(c), 28) if i == 0 else max((len(w) for w in c.split()), default=1)
+        widths = [max(6, min(40, max([len(w) for w in head[i].split()] + [size(r[i], i) for r in data if i < len(r)])))
+                  for i in range(len(head))]
+        sep = "|" + "|".join("-" * w for w in widths) + "|"
+        return "\n".join(sep if re.fullmatch(r"\|(?:-+\|)+", ln.strip()) else ln for ln in lines) + "\n"
+    return re.sub(r"(?:^\|.*\|[ \t]*\n?)+", fix, md, flags=re.M)
+
+
+def wide_tables_landscape(doc: Document, min_cols: int = 9) -> None:
+    """Put each table with at least min_cols columns, with its caption, on its own landscape page (MDPI allows
+    landscape pages for wide tables): a portrait section break before the caption, a landscape one after the table."""
+    from docx.oxml import OxmlElement
+    body = doc.element.body
+    final = body.find(qn("w:sectPr"))
+
+    first = [True]
+
+    def brk(landscape_: bool):
+        sp = copy.deepcopy(final)  # same headers and footers; only the first section keeps the distinct first page
+        if not first[0]:
+            for e in sp.findall(qn("w:titlePg")):
+                sp.remove(e)
+        first[0] = False
+        for e in sp.findall(qn("w:pgNumType")):  # continue the page numbering
+            e.attrib.pop(qn("w:start"), None)
+        pg = sp.find(qn("w:pgSz"))
+        w, h = int(pg.get(qn("w:w"))), int(pg.get(qn("w:h")))
+        if landscape_:
+            pg.set(qn("w:w"), str(max(w, h))); pg.set(qn("w:h"), str(min(w, h))); pg.set(qn("w:orient"), "landscape")
+        typ = OxmlElement("w:type"); typ.set(qn("w:val"), "nextPage")
+        sp.insert(0, typ)
+        par = OxmlElement("w:p"); ppr = OxmlElement("w:pPr"); ppr.append(sp); par.append(ppr)
+        return par
+
+    for t in list(body.iter(qn("w:tbl"))):
+        grid = t.find(qn("w:tblGrid"))
+        if grid is None or len(grid.findall(qn("w:gridCol"))) < min_cols:
+            continue
+        cap = t.getprevious()
+        while cap is not None and cap.tag == qn("w:p") and not "".join(cap.itertext()).startswith("Table"):
+            cap = cap.getprevious()
+        start = cap if cap is not None and cap.tag == qn("w:p") else t
+        start.addprevious(brk(False))
+        t.addnext(brk(True))
+    if not first[0]:  # sections were added: the last one is no longer the first page and continues the numbering
+        for e in final.findall(qn("w:titlePg")):
+            final.remove(e)
+        for e in final.findall(qn("w:pgNumType")):
+            e.attrib.pop(qn("w:start"), None)
+
+
+def landscape(doc: Document) -> None:
+    from docx.enum.section import WD_ORIENT
+    for sec in doc.sections:
+        if sec.orientation != WD_ORIENT.LANDSCAPE:
+            sec.orientation = WD_ORIENT.LANDSCAPE
+            sec.page_width, sec.page_height = sec.page_height, sec.page_width
+
+
 def writable(path: Path) -> Path:
     """If the file is open in Word (locked), write next to it with a numbered name instead."""
     candidates = [path] + [path.with_name(f"{path.stem}_{i}{path.suffix}") for i in range(2, 20)]
@@ -310,19 +381,31 @@ def main() -> int:
 
     front, body_md, supp_md = build_markdown(DRAFT.read_text(encoding="utf-8"))
     out = writable(OUTDIR / "paper_ijgi.docx")
+    body_md = sized_columns(body_md, by_word=True)
     pypandoc.convert_text(body_md, "docx", format="markdown+pipe_tables+fenced_divs", outputfile=str(out),
                           extra_args=[f"--reference-doc={ref}", f"--resource-path={ROOT}"])
     doc = Document(str(out))
     restyle(doc)
+    wide_tables_landscape(doc)
     add_front_matter(doc, ref, front)
     doc.save(str(out))
 
     supp = writable(OUTDIR / "supplementary.docx")
     supp_md = re.sub(r"^\*\*Figure S\d+\.\*\*.*$", lambda m: figure_md(m.group(0)), supp_md, flags=re.M)
-    supp_md = re.sub(r"^### (Table S\d+)\. (.+)$", r"**\1.** \2", supp_md, flags=re.M)
-    pypandoc.convert_text(supp_md.replace("## Supplementary material", "# Supplementary Materials"), "docx",
+    # A10: supplementary tables get the same MDPI caption and three-line table styles as the main tables
+    k = supp_md.find("### Table S")
+    if k >= 0:
+        supp_md = supp_md[:k] + "\n\n".join(table_blocks(supp_md[k:]).values())
+    supp_md = re.sub(r"^### (Supplementary Text S\d+\..*)$", r"## \1", supp_md, flags=re.M)
+    supp_md = sized_columns(supp_md)
+    head = styled("MDPI_1.2_title", "Supplementary Materials") + "\n\n" + styled("MDPI_3.1_text", "*" + front["title"] + "*")
+    pypandoc.convert_text(supp_md.replace("## Supplementary material", head), "docx",
                           format="markdown+pipe_tables+fenced_divs", outputfile=str(supp),
                           extra_args=[f"--reference-doc={ref}", f"--resource-path={ROOT}"])
+    sdoc = Document(str(supp))
+    restyle(sdoc)
+    landscape(sdoc)  # Table S1 has nine columns and Table S2 long paths: the supplement is set in landscape
+    sdoc.save(str(supp))
     shutil.rmtree(work)
     print(f"wrote {out.relative_to(ROOT)} and {supp.relative_to(ROOT)}")
     return 0
