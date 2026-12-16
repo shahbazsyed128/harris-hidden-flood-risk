@@ -21,6 +21,14 @@ each tracts.json entry also gets
       ht          hidden-risk tract (contains >= 1 hidden-risk parcel, main definition)
 The map draws the renter layer from these values (matched on the tract GEOID), so the tiles do not change.
 
+Parcel geometry (fallback if HCAD restricts redistribution of parcel outlines; default unchanged):
+  PARCEL_GEOMETRY=polygons  (default) parcel polygons, as above
+  PARCEL_GEOMETRY=points    one interior point per parcel instead of its outline (same attributes c,h,t,z,g);
+                            the web map then draws circles instead of polygons
+  PARCEL_GEOMETRY=none      no parcel layer at all; the map shows tracts only (claims density, triggers)
+  e.g.  PARCEL_GEOMETRY=points python src/08_export.py && bash src/08_tiles.sh
+The choice is written to web/data/meta.json ("parcel_geometry"), which the web map reads.
+
 Model estimate (optional; written by src/09_ml_optional.py): when data/derived/ml_estimate.csv exists, each
 tracts.json entry also gets
       me  model estimate (0-1) that the tract has a high flood-claims history (random forest, Phase 9)
@@ -31,6 +39,7 @@ and meta.json gets "ml" (held-out AUC of the mapped model, from outputs/tables/p
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 
@@ -44,6 +53,9 @@ WEB_DATA = ROOT / "web" / "data"
 OUT = PROCESSED / "web"
 CLASS_CODE = {"SFHA_100YR": 0, "ZONE_500YR": 1, "MINIMAL": 2}
 TRIGGER_CODE = {"": 0, "claims only": 1, "NRI only": 2, "claims + NRI": 3}
+PARCEL_GEOMETRY = os.environ.get("PARCEL_GEOMETRY", "polygons")
+if PARCEL_GEOMETRY not in ("polygons", "points", "none"):
+    raise SystemExit("PARCEL_GEOMETRY must be polygons, points or none")
 
 
 def r(v, nd=1):
@@ -61,7 +73,8 @@ def main() -> None:
     p = apply_rule(parcels, tracts.drop(columns="geometry"), rule)
     thr = p.attrs["claims_threshold"]
 
-    geom = gpd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "geometry"])
+    src_file = "parcel_points.parquet" if PARCEL_GEOMETRY == "points" else "parcels_res.parquet"
+    geom = gpd.read_parquet(INTERIM / src_file, columns=["LOWPARCELID", "geometry"])
     assert (geom.LOWPARCELID.values == p.LOWPARCELID.values).all(), "parcel order mismatch"
     zone = p.zone_point.where(p.zone_point != "<no mapped hazard>", "").fillna("")
     out = gpd.GeoDataFrame({
@@ -71,8 +84,13 @@ def main() -> None:
         "z": zone.astype(str),
         "g": p.GEOID.astype(str),
     }, geometry=geom.geometry.values, crs=geom.crs).to_crs("EPSG:4326")
-    out.to_file(OUT / "parcels.fgb", driver="FlatGeobuf", engine="pyogrio")
-    print(f"parcels.fgb: {len(out):,} features, {(OUT / 'parcels.fgb').stat().st_size / 1e6:.0f} MB")
+    if PARCEL_GEOMETRY == "none":
+        (OUT / "parcels.fgb").unlink(missing_ok=True)
+        print("PARCEL_GEOMETRY=none: no parcel layer written (tracts only)")
+    else:
+        out.to_file(OUT / "parcels.fgb", driver="FlatGeobuf", engine="pyogrio")
+        print(f"parcels.fgb ({PARCEL_GEOMETRY}): {len(out):,} features, "
+              f"{(OUT / 'parcels.fgb').stat().st_size / 1e6:.0f} MB")
 
     # tract layer + popup JSON
     trig = p.drop_duplicates("GEOID").set_index("GEOID")[["trig_claims", "trig_nri"]]
@@ -147,7 +165,7 @@ def main() -> None:
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     dens = t.loc[t.res_parcels >= rule.min_parcels, "claims_all_per1k"]
     meta = {
-        "version": version,
+        "version": version, "parcel_geometry": PARCEL_GEOMETRY,
         "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "commit": commit,
         "rule": rule.describe(), "claims_threshold_per1k": round(thr, 1), "min_parcels": rule.min_parcels,
         "nri_min": rule.nri_min, "nfhl_source": src["source"], "nfhl_official": src["official"],

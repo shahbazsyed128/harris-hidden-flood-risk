@@ -159,19 +159,36 @@ map.on("load", async () => {
     layout: { visibility: "none" },
   }, firstSymbol);
   if ($("#lyr-tracts").checked) setTracts(true);
-  map.addLayer({
-    id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 12,
-    paint: {
-      // to-number: robust to attributes stored as text in the tiles
-      "fill-color": ["case", ["==", ["to-number", ["get", "c"]], 0], COLORS.sfha,
-        ["==", ["to-number", ["get", "h"]], 1], COLORS.hidden, COLORS.other],
-      "fill-opacity": 0.85,  // with #c94a10 this keeps every class at >= 3:1 against the basemap (WCAG 1.4.11)
-    },
-  }, firstSymbol);
-  map.addLayer({
-    id: "parcels-line", type: "line", source: "flood", "source-layer": "parcels", minzoom: 14,
-    paint: { "line-color": "#ffffff", "line-width": 0.6 },
-  }, firstSymbol);
+  // parcel geometry: polygons (default), points (interior points) or none (tracts only); see src/08_export.py
+  const parcelGeom = meta?.parcel_geometry || "polygons";
+  // to-number: robust to attributes stored as text in the tiles
+  const parcelColor = ["case", ["==", ["to-number", ["get", "c"]], 0], COLORS.sfha,
+    ["==", ["to-number", ["get", "h"]], 1], COLORS.hidden, COLORS.other];
+  if (parcelGeom === "polygons") {
+    map.addLayer({
+      id: "parcels-fill", type: "fill", source: "flood", "source-layer": "parcels", minzoom: 12,
+      paint: {
+        "fill-color": parcelColor,
+        "fill-opacity": 0.85,  // with #c94a10 this keeps every class at >= 3:1 against the basemap (WCAG 1.4.11)
+      },
+    }, firstSymbol);
+    map.addLayer({
+      id: "parcels-line", type: "line", source: "flood", "source-layer": "parcels", minzoom: 14,
+      paint: { "line-color": "#ffffff", "line-width": 0.6 },
+    }, firstSymbol);
+  } else if (parcelGeom === "points") {
+    map.addLayer({
+      id: "parcels-fill", type: "circle", source: "flood", "source-layer": "parcels", minzoom: 12,
+      paint: {
+        "circle-color": parcelColor, "circle-opacity": 0.85,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 15, 4, 18, 8],
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 13, 0, 15, 0.6],
+      },
+    }, firstSymbol);
+  } else if (!$("#lyr-tracts").checked) {
+    $("#lyr-tracts").checked = true; setTracts(true); // tracts only: show the tract layer by default
+  }
+  const beforeParcels = map.getLayer("parcels-fill") ? "parcels-fill" : firstSymbol;
   // renter share in hidden-risk tracts (off by default); hatch over low-reliability estimates
   const inIds = (ids) => ["in", ["to-string", ["get", "g"]], ["literal", ids]];
   map.addImage("hatch", hatchImage(), { pixelRatio: 2 });
@@ -182,15 +199,15 @@ map.on("load", async () => {
       "fill-color": ["match", ["to-string", ["get", "g"]], ...renterIds.flatMap((g) => [g, renterColor(tracts[g].rs)]), "#cccccc"],
       "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 12, 0.6, 14, 0.3],
     },
-  }, "parcels-fill");
+  }, beforeParcels);
   map.addLayer({
     id: "renters-hatch", type: "fill", source: "flood", "source-layer": "tracts", filter: inIds(renterLowIds),
     layout: { visibility: "none" }, paint: { "fill-pattern": "hatch", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 12, 1, 14, 0.4] },
-  }, "parcels-fill");
+  }, beforeParcels);
   map.addLayer({
     id: "renters-line", type: "line", source: "flood", "source-layer": "tracts", filter: inIds(renterIds),
     layout: { visibility: "none" }, paint: { "line-color": "#00574a", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2] },
-  }, "parcels-fill");
+  }, beforeParcels);
   if ($("#lyr-renters").checked) setRenters(true);
   // Phase 9 model estimate (off by default); dashed outline marks it as an estimate layer
   map.addLayer({
@@ -200,12 +217,12 @@ map.on("load", async () => {
       "fill-color": ["match", ["to-string", ["get", "g"]], ...modelIds.flatMap((g) => [g, modelColor(tracts[g].me)]), "#cccccc"],
       "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 12, 0.6, 14, 0.3],
     },
-  }, "parcels-fill");
+  }, beforeParcels);
   map.addLayer({
     id: "model-line", type: "line", source: "flood", "source-layer": "tracts", filter: inIds(modelIds),
     layout: { visibility: "none" },
     paint: { "line-color": "#7e2251", "line-dasharray": [2, 2], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 13, 1.2] },
-  }, "parcels-fill");
+  }, beforeParcels);
   if ($("#lyr-model").checked) setModel(true);
   map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#191919", "line-width": 2.5 } });

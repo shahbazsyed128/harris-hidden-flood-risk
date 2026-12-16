@@ -22,6 +22,9 @@ mkdir -p "$OUT"
 
 tippecanoe --version
 
+# PARCEL_GEOMETRY=none (see src/08_export.py): no parcels.fgb, so the archive holds the tracts layer only.
+# PARCEL_GEOMETRY=points: parcels.fgb holds interior points; the same settings apply.
+if [ -f "$IN/parcels.fgb" ]; then
 tippecanoe --force --quiet -o "$TMP/parcels.pmtiles" -l parcels \
   --minimum-zoom=12 --maximum-zoom=15 \
   -j '{"parcels": ["any", [">=", "$zoom", 14], ["in", "c", 0, "0"], ["in", "h", 1, "1"]]}' \
@@ -29,6 +32,7 @@ tippecanoe --force --quiet -o "$TMP/parcels.pmtiles" -l parcels \
   --detect-shared-borders --simplification=2 \
   -y c -y h -y t -y z -y g -T c:int -T h:int -T t:int \
   "$IN/parcels.fgb"
+fi
 
 tippecanoe --force --quiet -o "$TMP/tracts.pmtiles" -l tracts \
   --minimum-zoom=6 --maximum-zoom=13 \
@@ -36,7 +40,11 @@ tippecanoe --force --quiet -o "$TMP/tracts.pmtiles" -l tracts \
   -y g -y d -y n -y r -y tc -y tn -T d:float -T n:int -T tc:int -T tn:int \
   "$IN/tracts.fgb"
 
-tile-join --force --no-tile-size-limit -o "$OUT/flood.pmtiles" "$TMP/parcels.pmtiles" "$TMP/tracts.pmtiles"
+if [ -f "$TMP/parcels.pmtiles" ]; then
+  tile-join --force --no-tile-size-limit -o "$OUT/flood.pmtiles" "$TMP/parcels.pmtiles" "$TMP/tracts.pmtiles"
+else
+  cp "$TMP/tracts.pmtiles" "$OUT/flood.pmtiles"
+fi
 
 "$PYTHON" src/08_tile_stats.py "$OUT/flood.pmtiles" --out "$OUT/tiles_build.json" \
   --tippecanoe "$(tippecanoe --version 2>&1 | head -1)" \

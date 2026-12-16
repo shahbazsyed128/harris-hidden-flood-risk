@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237213.svg)](https://doi.org/10.5281/zenodo.25237213)
 
-**A parcel-level, open web map for home buyers in Harris County, Texas**
+**A reproducible tract-based flag and open parcel web map for Harris County, Texas**
 
 This repository holds the research code for a peer-reviewed GIS paper. The paper asks:
 
@@ -113,6 +113,25 @@ Hosting:
   into `web/config.js`. While the file is under GitHub Pages' 100 MB file limit, a backup copy is also published
   with the site; the map switches to it when the R2 host cannot be reached (some networks block it).
 - **Archive**: a Zenodo release of the code, the result tables and the PMTiles file, giving a citable DOI.
+
+### If parcel outlines cannot be redistributed (fallback, not enabled)
+
+The parcel outlines come from the Harris Central Appraisal District (HCAD). If HCAD does not allow its parcel
+geometry to be redistributed in the web map, rebuild the map without it. The analysis, tables and figures do not
+change; only the web layer does. Set `PARCEL_GEOMETRY` for the export step:
+
+| Value | Web map shows |
+|---|---|
+| `polygons` (default) | parcel outlines, as now |
+| `points` | one interior point per parcel (circles), with the same attributes and popups; no outlines |
+| `none` | no parcel layer; tracts only (claims density and trigger), with the tract layer on by default |
+
+```
+PARCEL_GEOMETRY=points python src/08_export.py && bash src/08_tiles.sh
+```
+
+The choice is recorded in `web/data/meta.json` (`parcel_geometry`), and the map reads it. The default build is
+unchanged until the variable is set.
 
 ### Key findings panel
 `src/05_analysis.py` writes [`outputs/key_findings.json`](outputs/key_findings.json): residential parcels, parcels
