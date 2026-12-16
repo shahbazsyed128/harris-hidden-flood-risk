@@ -318,8 +318,11 @@ def main() -> int:
     doc.save(str(out))
 
     supp = writable(OUTDIR / "supplementary.docx")
+    supp_md = re.sub(r"^\*\*Figure S\d+\.\*\*.*$", lambda m: figure_md(m.group(0)), supp_md, flags=re.M)
+    supp_md = re.sub(r"^### (Table S\d+)\. (.+)$", r"**\1.** \2", supp_md, flags=re.M)
     pypandoc.convert_text(supp_md.replace("## Supplementary material", "# Supplementary Materials"), "docx",
-                          format="markdown+pipe_tables", outputfile=str(supp), extra_args=[f"--reference-doc={ref}"])
+                          format="markdown+pipe_tables+fenced_divs", outputfile=str(supp),
+                          extra_args=[f"--reference-doc={ref}", f"--resource-path={ROOT}"])
     shutil.rmtree(work)
     print(f"wrote {out.relative_to(ROOT)} and {supp.relative_to(ROOT)}")
     return 0

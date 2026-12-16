@@ -21,13 +21,13 @@ TITLE = ("Hidden Flood Risk Outside the Floodplain: A Parcel-Level, Open Web Map
          "in Harris County, Texas")
 AUTHOR = "Shahbaz Ali Syed (Independent Researcher; ORCID 0009-0003-4559-691X)"
 
-# Captions for the two model figures, which have no caption file of their own.
+# Captions for the two model figures (supplement), which have no caption file of their own.
 MODEL_CAPTIONS = [
-    "**Figure 6.** Permutation importance of the predictors in the random forest, by feature set (P: physical "
+    "**Figure S1.** Permutation importance of the predictors in the random forest, by feature set (P: physical "
     "predictors only; A: P plus the shares of residential parcels in the FEMA 100-year and 500-year zones; B: A "
     "plus the NRI inland and coastal scores). Drop in held-out AUC when one predictor is shuffled, mean and "
-    "standard deviation over 25 spatial cross-validation folds. Source: `outputs/tables/phase9_importance.csv`.",
-    "**Figure 7.** Model estimate: the set-A random-forest probability that a 2020 tract has a top-quartile NFIP "
+    "standard deviation over 25 spatial cross-validation folds.",
+    "**Figure S2.** Model estimate: the set-A random-forest probability that a 2020 tract has a top-quartile NFIP "
     "claims history, out-of-fold for the 1,017 modelled tracts. Tracts without residential parcels have no "
     "estimate. An estimate, not an official flood determination. Projection EPSG:3081.",
 ]
@@ -98,8 +98,8 @@ def ai_block(name: str) -> str:
 
 
 FIG_FILES = {1: "fig1_map_sfha_vs_hidden", 2: "fig2_parcels_by_class", 3: "fig3_architecture",
-             4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden", 6: "phase9_ml_importance",
-             7: "phase9_ml_estimate_map"}
+             4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden"}
+SUPP_FILES = {"S1": "phase9_ml_importance", "S2": "phase9_ml_estimate_map"}
 
 
 def captions() -> str:
@@ -109,12 +109,20 @@ def captions() -> str:
         for line in (FIGS / name).read_text(encoding="utf-8").splitlines():
             if line.startswith("**Figure"):
                 out.append(line)
-    out += MODEL_CAPTIONS
     tagged = []
     for c in out:
         n = int(re.match(r"\*\*Figure (\d+)", c).group(1))
         tagged.append(f"{c} <!-- file: {FIG_FILES[n]} -->")
     return "\n\n".join(tagged)
+
+
+def supp_captions() -> str:
+    """Supplementary figure captions (Figure S1, S2), tagged with their files like captions()."""
+    out = []
+    for c in MODEL_CAPTIONS:
+        label = re.match(r"\*\*Figure (S\d+)", c).group(1)
+        out.append(f"{c} <!-- file: {SUPP_FILES[label]} -->")
+    return "\n\n".join(out)
 
 
 FIG_REF = re.compile(r"\b(Figures?) (\d+(?:[a-z]\b)?(?:(?:, | and | or |–|-)\d+(?:[a-z]\b)?)*)")
@@ -230,7 +238,7 @@ def main() -> None:
         "## Tables\n\n" + "\n\n".join(table(f"table{i}" + n) for i, n in
                                       [(1, "_key_findings.md"), (2, "_sensitivity.md"),
                                        (3, "_validation.md"), (4, "_renter_exposure.md")]),
-        "## Supplementary material\n\n" + table("tableS1_sensitivity_variants.md"),
+        "## Supplementary material\n\n" + supp_captions() + "\n\n" + table("tableS1_sensitivity_variants.md"),
     ]
     text = "\n\n".join(p.strip() for p in parts) + "\n"
     for old, new in REPLACE:
