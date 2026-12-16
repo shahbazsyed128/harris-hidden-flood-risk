@@ -95,7 +95,9 @@ def table_blocks(text: str) -> dict[int, str]:
         n = int(m.group(1) or m.group(3))
         head = m.group(2) or m.group(4)
         rest = part[m.end():]
-        caps, tables = [f"**Table {n}.** {head.strip()}"], []
+        head = head.strip()
+        head = head if head[-1] in ".:" else head + "."
+        caps, tables = [f"**Table {n}.** {head}"], []
         for b in blocks(rest):
             if b.lstrip().startswith("|"):
                 tables.append(b)
