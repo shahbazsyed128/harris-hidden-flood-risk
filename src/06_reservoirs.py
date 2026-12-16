@@ -178,10 +178,13 @@ def main() -> None:
     ax.fill([], [], color="#9ecae1", label="Copernicus EMSR229 flood extent")
     ax.set_xlim(box.bounds[0], box.bounds[2]); ax.set_ylim(box.bounds[1], box.bounds[3])
     ax.set_axis_off(); ax.set_aspect("equal")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=6, frameon=False)
+    leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=6, frameon=False)
     ax.set_title("Addicks and Barker reservoirs: radar flood extent and Harvey pools", fontsize=8)
-    fig.text(0.01, 0.01, "One of the five tracts (east Harris County) lies outside this frame. Projection EPSG:3081. Data: Copernicus EMS (© 2017 EU), HCFCD, USACE, USGS 3DEP and gauges "
-             "08073000/08072500, HCAD.", fontsize=5)
+    # source note anchored below the legend (not at a fixed figure position, where it touched the last legend row)
+    ax.annotate("One of the five tracts (east Harris County) lies outside this frame. Projection EPSG:3081.\n"
+                "Data: Copernicus EMS (© 2017 EU), HCFCD, USACE, USGS 3DEP and gauges 08073000/08072500, HCAD.",
+                xy=(0.5, 0), xycoords=leg, xytext=(0, -6), textcoords="offset points",
+                ha="center", va="top", fontsize=5, color="#444444")
     fig.savefig(FIGS / "figS3_reservoirs.png", dpi=600, bbox_inches="tight")
     print("wrote outputs/figures/figS3_reservoirs.png")
 

@@ -352,7 +352,9 @@ def tables(src: dict) -> None:
         vv = vv[vv.group.isin(["SFHA", "hidden risk", "neither", "ratio hidden / neither"])]
         piv = vv.pivot_table(index="variant", columns="group", values=col, sort=False)
         ci = vv[vv.group == "ratio hidden / neither"].set_index("variant")
-        return pd.DataFrame({"Panel": panel, "Variant": piv.index, "SFHA rate": piv["SFHA"].round(1).values,
+        # field name yr_impr -> plain words in the paper table (the variant keys in the outputs stay unchanged)
+        label = [s.replace("yr_impr <= ", "HCAD year improved <= ") for s in piv.index]
+        return pd.DataFrame({"Panel": panel, "Variant": label, "SFHA rate": piv["SFHA"].round(1).values,
                              "Hidden-risk rate": piv["hidden risk"].round(1).values,
                              "Neither rate": piv["neither"].round(1).values,
                              "Rate ratio (hidden / neither)": piv["ratio hidden / neither"].round(2).values,

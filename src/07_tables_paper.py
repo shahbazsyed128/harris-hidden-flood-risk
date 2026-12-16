@@ -90,6 +90,7 @@ SCRIPTS = [
     ("01_download.py, 01_download_acs.py", "Downloads every public source; records URL, time, size and SHA-256",
      "data/download_manifest.csv"),
     ("01_inspect_raw.py", "Inventory of the raw files and fields", "outputs/notes/phase1_inventory.md"),
+    ("01_verify_inputs.py", "Checks the raw files against the manifest checksums (stops the web build if a source changed)", "-"),
     ("02_prepare.py", "Residential parcels, interior points, reprojection to EPSG:3081", "data/processed/"),
     ("03_classify.py", "FEMA flood-zone class of each parcel (interior point and area overlap)",
      "outputs/tables/phase3_*.csv"),
