@@ -139,8 +139,16 @@ imagery of 28 August 2017). It does not support the flag: hidden-risk parcels we
 flood than other parcels outside the SFHA. But the layer is a weak test of it. At 100 m, radar misses most flooding
 between buildings; only 1.5% of residential parcels fall inside the extent; and 90.6% of those have an HCAD year
 improved (`yr_impr`) after 2017, mostly in far west Harris County. That land had little claims history and was
-mostly built on after Harvey. Among parcels improved by 2017 the comparison is inconclusive. Design, all variants and
-weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
+mostly built on after Harvey. Among parcels improved by 2017 the comparison is inconclusive.
+
+Two USGS sources give a check based on water levels on the ground, again without claims. The USGS Harvey inundation
+polygon for the San Jacinto basin (doi:10.5066/F7VH5N3N) was built from surveyed high-water marks on a terrain
+model. It covers north Harris only: 257,204 residential parcels in 152 tracts, 16 of them flagged. Inside its mapped
+boundary, 201.9 per 1,000 hidden-risk parcels were inside the flood polygon vs 99.0 per 1,000 other parcels outside
+the SFHA, a ratio of 2.04 (95% interval 1.02-3.82; 2.10 among parcels improved by 2017). County-wide, hidden-risk
+parcels were within 250 m of one of the 586 USGS Harvey high-water marks 3.90 times as often (1.98-6.53; 500 m:
+2.79). High-water marks are not a random sample of flooded places, so this shows nearness to recorded flooding, not
+flooding. Design, all variants and weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
 [Table 3](outputs/tables/table3_validation.md) show them.
 
 ### Claims per insured home (NFIP policies, optional)

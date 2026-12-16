@@ -77,6 +77,18 @@ SOURCES: dict[str, list[dict]] = {
                 "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip",
          "file": "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip"},
     ],
+    # USGS Harvey flood-inundation mapping, San Jacinto River basin (doi:10.5066/F7VH5N3N, ScienceBase child item
+    # 5aa023ebe4b0b1c392e6881b): observed extent polygon interpolated from high-water marks, the mapped boundary and
+    # the HWMs used. Covers north Harris County only. Used by src/06_validation_harvey.py. URL checked 2026-12-16.
+    # USGS STN high-water marks for Harvey (event 180) in Harris County, from the USGS Water Data STN services API.
+    "usgs_harvey": [
+        {"url": "https://www.sciencebase.gov/catalog/file/get/5aa023ebe4b0b1c392e6881b"
+                "?f=__disk__c4%2F79%2Fd2%2Fc479d287669e38d030391d37e680c8f1298ebd0f",
+         "file": "San_Jacinto.zip"},
+        {"url": "https://api.waterdata.usgs.gov/stnservices/hwms/filteredhwms/"
+                "?event=180&states=TX&county=Harris%20County&format=json",
+         "file": "stn_hwms_harvey_harris.json"},
+    ],
     # ---- Phase 9 (optional model) predictors. URLs checked 2026-12-15.
     # USGS 3DEP 1 arc-second DEM, the four 1x1 degree tiles covering Harris County (29-31 N, 94-96 W).
     # Dated file names under historical/ are fixed snapshots (the current/ copies are replaced in place).
@@ -194,6 +206,8 @@ def check_payload(dest: Path) -> None:
             tail = f.read(4)
         if head != b"PAR1" or tail != b"PAR1":
             raise ValueError(f"{dest.name} is not a valid parquet file")
+    elif dest.suffix == ".json":
+        json.loads(dest.read_text(encoding="utf-8"))  # raises if the server returned HTML
     elif dest.suffix == ".tif":
         with dest.open("rb") as f:
             if f.read(4) not in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):

@@ -23,3 +23,14 @@ Hidden-risk flag built from claims before 2017 only (except the reference row). 
 | Copernicus EMSR229 extent, parcel within 100 m (no claims used) | 44.20 | 2.70 | 25.90 | 0.10 | 0.01-0.51 |
 | Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used) | 2.80 | 0.60 | 1.70 | 0.36 | 0.00-1.63 |
 
+**Panel C.** USGS data, no claims used: residential parcels inside the USGS San Jacinto basin Harvey inundation polygon (interpolated from surveyed high-water marks on a terrain model; parcels inside its mapped boundary in north Harris only), and parcels within 250 m or 500 m of a USGS STN Harvey high-water mark (county-wide), per 1,000 parcels. High-water marks are not placed at random (see the note).
+
+| Variant | SFHA rate | Hidden-risk rate | Neither rate | Rate ratio (hidden / neither) | 95% CI |
+|---|---|---|---|---|---|
+| USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used) | 730.60 | 201.90 | 99.00 | 2.04 | 1.02-3.82 |
+| USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used) | 661.10 | 203.70 | 97.10 | 2.10 | 1.01-3.98 |
+| USGS STN Harvey high-water marks, parcel within 250 m (no claims used) | 28.90 | 32.70 | 8.40 | 3.90 | 1.98-6.53 |
+| USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used) | 29.20 | 32.90 | 9.20 | 3.58 | 1.74-6.10 |
+| USGS STN Harvey high-water marks, parcel within 500 m (no claims used) | 96.80 | 102.30 | 36.60 | 2.79 | 1.80-4.17 |
+| USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used) | 99.40 | 103.70 | 39.40 | 2.64 | 1.69-3.82 |
+

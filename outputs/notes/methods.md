@@ -19,6 +19,7 @@ Only public data is used:
 | Census TIGER/Line tracts and 2020-2010 tract relationship file | 2020 and 2010 | analysis units; claims crosswalk |
 | ACS 5-year, table B25003 (renter extension) | 2020-2024 | renter and owner households |
 | Copernicus EMS Rapid Mapping EMSR229, AOI01 Houston, delineation v2 | radar imagery of 2017-08-28 | Harvey flood extent (validation only) |
+| USGS Harvey inundation polygon, San Jacinto basin (doi:10.5066/F7VH5N3N); USGS STN high-water marks, event 180 | 2017-08-25 to 2017-09-01; 586 Harris marks | Harvey flood extent from water levels (validation only) |
 | USGS 3DEP 1 arc-second DEM, USGS NHD (HU4 1204), NLCD 2021 impervious (Phase 9 only) | downloaded 2026-12-15 | predictors for the model estimate |
 
 All layers are projected to NAD83 / Texas State Mapping System (EPSG:3081) for analysis. Web outputs are in
@@ -130,6 +131,14 @@ County hold 90% of them. Hidden-risk parcels were less often inside the extent t
 (0.36, 0.00-1.63). The radar layer mostly records flooding of land that was built on after Harvey and that had no
 earlier claims history, so it cannot test the flag for existing homes (Table 3, panel B;
 `outputs/notes/validation.md`).
+
+A second claims-independent check uses USGS data built from water levels on the ground (Table 3, panel C). The
+USGS inundation polygon for the San Jacinto basin was made by adding each surveyed high-water mark's height above
+ground to a terrain model. Inside its mapped boundary (north Harris; 257,204 residential parcels in 152 tracts, 16
+of them flagged), 201.9 per 1,000 hidden-risk parcels were inside the polygon vs 99.0 per 1,000 other parcels outside
+the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels improved by 2017. County-wide, the
+share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
+(1.98-6.53); within 500 m, 2.79 (1.80-4.18).
 
 **Renter extension.** `src/06_renter_exposure.py` joins ACS 2020-2024 table B25003 to the 2020 tracts and compares
 the share of the county's renter and owner households living in tracts that contain at least one hidden-risk

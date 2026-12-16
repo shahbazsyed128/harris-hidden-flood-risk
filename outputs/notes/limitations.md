@@ -61,8 +61,12 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   does not hold up (ratio 0.04), and among older homes the result is inconclusive. It does show a real gap: land in
   far west Harris County that flooded in Harvey had little earlier claims history, so a claims-history trigger could
   not flag it, and it has since been built on. A missing flag is not evidence of safety.
-- Other public Harvey extents were not usable as a county-wide, independent check: the USGS inundation layers cover
-  only the San Jacinto basin, the FEMA 3 m depth grid (about 39 GB) is no longer on FEMA's host, and the PRIMo
+- **The USGS checks are partial.** The USGS inundation polygon, built from high-water marks, supports the flag
+  (ratio 2.04, 95% CI 1.02-3.82) but covers only the San Jacinto basin in north Harris, where 16 tracts are flagged,
+  so the interval is wide and nearly reaches 1. It also uses a terrain model, as FEMA studies do. The high-water-mark
+  check is county-wide (ratio 3.90 within 250 m) but marks are placed where flooding left evidence that could be
+  surveyed, so it measures nearness to recorded flooding rather than flooding.
+- Other public Harvey extents were not usable as a county-wide, independent check: the FEMA 3 m depth grid (about 39 GB) is no longer on FEMA's host, and the PRIMo
   hindcast was calibrated against NFIP claims.
 
 ## 4. FEMA flood maps are old and incomplete

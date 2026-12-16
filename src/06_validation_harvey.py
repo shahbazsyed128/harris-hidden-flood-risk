@@ -29,10 +29,13 @@ P66.7 and P90; only tracts where >= 95% of residential parcels lie on FIRM panel
 Harvey claims per 1,000 residential parcels in triggered vs other tracts, among tracts where most parcels are
 outside the SFHA).
 
-Parcel-level check (independent of claims): share of residential parcels inside the observed flood extent of
+Parcel-level checks (independent of claims): (1) share of residential parcels inside the observed flood extent of
 Copernicus EMS activation EMSR229 (AOI01 Houston, delineation v2, COSMO-SkyMed imagery of 2017-08-28), by group
 (SFHA / pre-2017 hidden risk / neither, parcel classes by interior point), and within 100 m of it. Cluster bootstrap
-over tracts as above.
+over tracts as above. (2) Share of residential parcels inside the USGS Harvey inundation polygon for the San Jacinto
+River basin (doi:10.5066/F7VH5N3N; built from surveyed high-water marks on a terrain model), among parcels inside
+its mapped boundary (north Harris only). (3) Share of residential parcels within 250 m (500 m as sensitivity) of a
+USGS STN Harvey high-water mark in Harris County. Both with and without parcels improved after 2017.
 
 Outputs
   outputs/tables/validation.csv          one row per (variant, group)
@@ -64,6 +67,9 @@ N_BOOT, SEED = 2000, 20170825
 EMS_ZIP = ROOT / "data" / "raw" / "harvey_extent" / "EMSR229_01HOUSTON_01DELINEATION_MAP_v2_vector.zip"
 EMS_PREFIX = "VECTOR/EMSR229_01HOUSTON_01DELINEATION_v2_440000_"
 EXTENT_BUFFER_M = 100     # the delineation was extracted from 100 m imagery
+USGS_ZIP = ROOT / "data" / "raw" / "usgs_harvey" / "San_Jacinto.zip"
+HWM_JSON = ROOT / "data" / "raw" / "usgs_harvey" / "stn_hwms_harvey_harris.json"
+HWM_RADII_M = (250, 500)  # parcel "near a Harvey high-water mark": 250 m primary, 500 m sensitivity
 RESIDENTIAL_OCCUPANCY = [1, 2, 3, 11, 12, 13, 14, 15, 16]  # as in src/04_join_risk.py
 t0 = time.time()
 
@@ -138,6 +144,37 @@ def evaluate(label: str, tr: pd.DataFrame, trig: pd.Series, cl: pd.DataFrame, zo
     return rows, s
 
 
+def parcel_groups(pr: pd.DataFrame, trig: pd.Series) -> np.ndarray:
+    """SFHA / hidden risk / neither for each residential parcel (interior point class, tract trigger)."""
+    t = trig.reindex(pr.GEOID.values).fillna(False).to_numpy()
+    sfha = (pr.class_point == "SFHA_100YR").to_numpy()
+    return np.where(sfha, "SFHA", np.where(t, "hidden risk", "neither"))
+
+
+def parcel_rates(label: str, geoid: np.ndarray, group: np.ndarray, keep: np.ndarray, flag: np.ndarray,
+                 rng) -> tuple[list[dict], dict]:
+    """Flagged parcels per 1,000 residential parcels by group among `keep`, with a tract cluster bootstrap."""
+    d = pd.DataFrame({"GEOID": geoid, "group": group})[keep].assign(f=flag[keep].astype(float), n=1.0)
+    num = d.pivot_table(index="GEOID", columns="group", values="f", aggfunc="sum").fillna(0.0)
+    den = d.pivot_table(index="GEOID", columns="group", values="n", aggfunc="sum").fillna(0.0)
+    ci = boot_ci({g: num[g].to_numpy() for g in num}, {g: den[g].to_numpy() for g in num}, rng)
+    rate = {g: 1000 * num[g].sum() / den[g].sum() for g in num}
+    rows = []
+    for g in ["SFHA", "hidden risk", "neither"]:
+        rows.append({"variant": label, "group": g, "residential_parcels": float(den[g].sum()),
+                     "parcels_flooded": float(num[g].sum()), "flooded_per_1000_parcels": rate[g],
+                     "ci95_low": ci[g][0], "ci95_high": ci[g][1]})
+    ratio = rate["hidden risk"] / rate["neither"]
+    rows.append({"variant": label, "group": "ratio hidden / neither", "flooded_per_1000_parcels": ratio,
+                 "ci95_low": ci["ratio_hidden_neither"][0], "ci95_high": ci["ratio_hidden_neither"][1]})
+    say(f"{label}: hidden {rate['hidden risk']:.1f} vs neither {rate['neither']:.1f} per 1,000 (ratio {ratio:.2f}, "
+        f"95% CI {ci['ratio_hidden_neither'][0]:.2f}-{ci['ratio_hidden_neither'][1]:.2f}); SFHA {rate['SFHA']:.1f}")
+    return rows, {"rate_sfha": rate["SFHA"], "rate_hidden": rate["hidden risk"], "rate_neither": rate["neither"],
+                  "ratio_hidden_neither": ratio, "ratio_ci95": [float(v) for v in ci["ratio_hidden_neither"]],
+                  "pct_all_parcels": float(100 * flag[keep].mean()), "parcels": int(keep.sum()),
+                  "parcels_flagged": int(flag[keep].sum())}
+
+
 def extent_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rng, tr: pd.DataFrame,
                  hv_per1k: pd.Series) -> tuple[list[dict], dict]:
     """Share of residential parcels inside the Copernicus EMSR229 flood extent, by group, with a tract bootstrap."""
@@ -156,9 +193,7 @@ def extent_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rn
     yr = pd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "yr_impr"])
     assert (yr.LOWPARCELID.values == pr.LOWPARCELID.values).all(), "parcel order mismatch (yr_impr)"
     old = (yr.yr_impr.fillna(9999) <= BASE_YEAR).to_numpy()
-    t = trig.reindex(pr.GEOID.values).fillna(False).to_numpy()
-    sfha = (pr.class_point == "SFHA_100YR").to_numpy()
-    group = np.where(sfha, "SFHA", np.where(t, "hidden risk", "neither"))
+    group = parcel_groups(pr, trig)
     df = pd.DataFrame({"GEOID": pr.GEOID.values, "group": group})[covered]
     rows, summ = [], {"parcels_covered": int(covered.sum()), "parcels_total": int(len(points)),
                       "flood_area_km2": round(float(flood.area.sum()) / 1e6, 1)}
@@ -168,24 +203,9 @@ def extent_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rn
     runs = list(inside.items()) + [(f"inside, yr_impr <= {BASE_YEAR}", inside["inside"])]
     for name, m in runs:
         keep = covered & old if "yr_impr" in name else covered
-        d = pd.DataFrame({"GEOID": pr.GEOID.values, "group": group})[keep].assign(f=m[keep].astype(float), n=1.0)
-        num = d.pivot_table(index="GEOID", columns="group", values="f", aggfunc="sum").fillna(0.0)
-        den = d.pivot_table(index="GEOID", columns="group", values="n", aggfunc="sum").fillna(0.0)
-        ci = boot_ci({g: num[g].to_numpy() for g in num}, {g: den[g].to_numpy() for g in num}, rng)
-        rate = {g: 1000 * num[g].sum() / den[g].sum() for g in num}
-        label = f"Copernicus EMSR229 extent, parcel {name} (no claims used)"
-        for g in ["SFHA", "hidden risk", "neither"]:
-            rows.append({"variant": label, "group": g, "residential_parcels": float(den[g].sum()),
-                         "parcels_flooded": float(num[g].sum()), "flooded_per_1000_parcels": rate[g],
-                         "ci95_low": ci[g][0], "ci95_high": ci[g][1]})
-        ratio = rate["hidden risk"] / rate["neither"]
-        rows.append({"variant": label, "group": "ratio hidden / neither", "flooded_per_1000_parcels": ratio,
-                     "ci95_low": ci["ratio_hidden_neither"][0], "ci95_high": ci["ratio_hidden_neither"][1]})
-        summ[name] = {"rate_sfha": rate["SFHA"], "rate_hidden": rate["hidden risk"], "rate_neither": rate["neither"],
-                      "ratio_hidden_neither": ratio, "ratio_ci95": [float(v) for v in ci["ratio_hidden_neither"]],
-                      "pct_all_parcels": float(100 * m[keep].mean())}
-        say(f"{label}: hidden {rate['hidden risk']:.1f} vs neither {rate['neither']:.1f} per 1,000 (ratio {ratio:.2f}, "
-            f"95% CI {ci['ratio_hidden_neither'][0]:.2f}-{ci['ratio_hidden_neither'][1]:.2f}); SFHA {rate['SFHA']:.1f}")
+        r, summ[name] = parcel_rates(f"Copernicus EMSR229 extent, parcel {name} (no claims used)",
+                                     pr.GEOID.values, group, keep, m, rng)
+        rows += r
     # where the flooded parcels are: concentration by tract
     by_t = pd.Series(inside["inside"][covered], index=df.GEOID.values).groupby(level=0).sum().sort_values(ascending=False)
     by_t = by_t[by_t > 0]
@@ -202,6 +222,51 @@ def extent_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rn
     top = top.join(cen)
     summ.update({"tracts_with_flooded_parcels": int(len(by_t)), "tracts_holding_90pct": k90,
                  "top_tracts": top.reset_index(names="GEOID").to_dict(orient="records")})
+    return rows, summ
+
+
+def usgs_check(points: gpd.GeoDataFrame, pr: pd.DataFrame, trig: pd.Series, rng) -> tuple[list[dict], dict]:
+    """USGS checks (no claims used): (1) parcels inside the USGS San Jacinto basin Harvey inundation polygon,
+    among parcels inside its mapped boundary; (2) parcels within HWM_RADII_M of a USGS STN Harvey high-water mark."""
+    src = f"/vsizip/{USGS_ZIP.as_posix()}/San_Jacinto/"
+    poly = pyogrio.read_dataframe(src + "sj_final.shp").to_crs(points.crs)
+    bndy = pyogrio.read_dataframe(src + "sj_bndy.shp").to_crs(points.crs)
+    x, y = points.geometry.x.to_numpy(), points.geometry.y.to_numpy()
+    covered = shapely.contains_xy(bndy.union_all(), x, y)
+    inside = shapely.contains_xy(poly.union_all(), x, y)
+    yr = pd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "yr_impr"])
+    assert (yr.LOWPARCELID.values == pr.LOWPARCELID.values).all(), "parcel order mismatch (yr_impr)"
+    old = (yr.yr_impr.fillna(9999) <= BASE_YEAR).to_numpy()
+    group = parcel_groups(pr, trig)
+    g = pr.GEOID.values
+    rows = []
+    summ = {"parcels_in_boundary": int(covered.sum()), "parcels_total": int(len(points)),
+            "parcels_inside_polygon": int((inside & covered).sum()),
+            "pct_inside_improved_after_2017": float(100 * (~old[inside & covered]).mean()),
+            "pct_boundary_improved_after_2017": float(100 * (~old[covered]).mean()),
+            "boundary_groups": {k: int(v) for k, v in pd.Series(group[covered]).value_counts().items()},
+            "tracts_in_boundary": int(pd.Series(g[covered]).nunique()),
+            "triggered_tracts_in_boundary": int(trig.reindex(pd.unique(g[covered])).fillna(False).sum())}
+    for name, keep in [("inside", covered), (f"inside, yr_impr <= {BASE_YEAR}", covered & old)]:
+        r, summ[name] = parcel_rates(f"USGS San Jacinto inundation polygon, parcel {name} (mapped boundary only; "
+                                     "no claims used)", g, group, keep, inside, rng)
+        rows += r
+    h = pd.DataFrame(json.loads(HWM_JSON.read_text(encoding="utf-8")))
+    h = h[h.event_id.eq(180) & h.county_name.eq("Harris County")].dropna(subset=["latitude", "longitude"])
+    hp = gpd.GeoSeries(gpd.points_from_xy(h.longitude, h.latitude), crs=4326).to_crs(points.crs)
+    summ["hwms"] = int(len(h))
+    summ["hwm_quality"] = {k: int(v) for k, v in h.hwm_quality_name.value_counts().items()}
+    tree = shapely.STRtree(hp.to_numpy())
+    dist = np.full(len(points), np.inf)
+    idx, d = tree.query_nearest(points.geometry.to_numpy(), return_distance=True, all_matches=False)
+    dist[idx[0]] = d
+    all_ = np.ones(len(points), bool)
+    for rad in HWM_RADII_M:
+        near = dist <= rad
+        for name, keep in [(f"within {rad} m", all_), (f"within {rad} m, yr_impr <= {BASE_YEAR}", old)]:
+            r, summ[f"hwm {name}"] = parcel_rates(f"USGS STN Harvey high-water marks, parcel {name} (no claims used)",
+                                                  g, group, keep, near, rng)
+            rows += r
     return rows, summ
 
 
@@ -292,6 +357,9 @@ def main() -> None:
     ext_rows, ext = extent_check(points, pr, trig_pre, rng, tr,
                                  1000 * hv_t / tr.res_parcels.replace(0, np.nan))
     rows += ext_rows
+    say("USGS checks: San Jacinto inundation polygon and STN high-water marks")
+    usgs_rows, usgs = usgs_check(points, pr, trig_pre, rng)
+    rows += usgs_rows
 
     top_pre = (claims[claims.yearOfLoss < BASE_YEAR].floodEvent.fillna("(no event name)").value_counts().head(3))
     top_pre_txt = "; ".join(f"{k} ({v:,} claims)" for k, v in top_pre.items())
@@ -310,6 +378,7 @@ def main() -> None:
         "pct_parcels_on_pre_harvey_panels": round(pct_parcels_pre_panel, 1),
         "variants": summ,
         "extent_check": ext,
+        "usgs_check": usgs,
     }
     (ROOT / "outputs" / "validation_summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n",
                                                               encoding="utf-8")
@@ -319,6 +388,9 @@ def main() -> None:
         d = out[out.variant == variant][["group", "harvey_claims", "pct_of_harvey_claims", "residential_parcels",
                                           "claims_per_1000_parcels", "ci95_low", "ci95_high"]]
         return md_table(d)
+    u = usgs
+    usgs_in, usgs_old = u["inside"], u[f"inside, yr_impr <= {BASE_YEAR}"]
+    hwm1, hwm2 = u[f"hwm within {HWM_RADII_M[0]} m"], u[f"hwm within {HWM_RADII_M[1]} m"]
     srows = pd.DataFrame([{"variant": s["variant"], "tracts": s["tracts"], "triggered tracts": s["tracts_triggered"],
                            "SFHA rate": s["rate_sfha"], "hidden-risk rate": s["rate_hidden"],
                            "neither rate": s["rate_neither"], "ratio hidden/neither": s["ratio_hidden_neither"],
@@ -390,6 +462,38 @@ def main() -> None:
          "inconclusive (interval above). This layer therefore cannot confirm or refute the flag for existing homes. "
          "What it does show is that land which flooded in Harvey, with no earlier claims record and so not flagged, "
          "has since been built on: a limit of any claims-history trigger.", "",
+         "## USGS checks: high-water-mark inundation polygon and high-water marks (no claims used)", "",
+         "Source: U.S. Geological Survey, Watson and others (2018), doi:10.5066/F7VH5N3N: the flood inundation polygon "
+         "for the San Jacinto River basin, made by adding the surveyed height of each high-water mark above ground to "
+         "a terrain model and mapping the resulting water surface (flood of 2017-08-25 to 2017-09-01). It covers the "
+         "West and East Forks of the San Jacinto River, Cypress, Spring and Luce creeks/bayous and Lake Houston, i.e. "
+         f"north Harris County only. {u['parcels_in_boundary']:,} residential parcels in {u['tracts_in_boundary']} "
+         f"tracts ({u['triggered_tracts_in_boundary']} meeting the pre-2017 trigger) lie inside its mapped boundary "
+         f"(SFHA {u['boundary_groups'].get('SFHA', 0):,}; hidden risk {u['boundary_groups'].get('hidden risk', 0):,}; "
+         f"neither {u['boundary_groups'].get('neither', 0):,}), and the comparison is limited to them. Second, the "
+         f"{u['hwms']} USGS Short-Term Network (STN) high-water marks for Harvey (event 180) in Harris County, from "
+         "the USGS Water Data STN services API: share of residential parcels within "
+         f"{HWM_RADII_M[0]} m (primary) or {HWM_RADII_M[1]} m of a mark, county-wide.", ""] + md_table(
+             out[out.variant.str.startswith("USGS")][["variant", "group", "residential_parcels", "parcels_flooded",
+                                                      "flooded_per_1000_parcels", "ci95_low", "ci95_high"]]) + [
+         f"Inside the USGS mapped boundary, {usgs_in['rate_hidden']:.1f} per 1,000 hidden-risk parcels were inside the "
+         f"inundation polygon vs {usgs_in['rate_neither']:.1f} per 1,000 other parcels outside the SFHA: a ratio of "
+         f"**{usgs_in['ratio_hidden_neither']:.2f}** (95% CI {usgs_in['ratio_ci95'][0]:.2f}-"
+         f"{usgs_in['ratio_ci95'][1]:.2f}); SFHA parcels {usgs_in['rate_sfha']:.1f}. Restricted to parcels with "
+         f"`yr_impr` {BASE_YEAR} or earlier: {usgs_old['ratio_hidden_neither']:.2f} ({usgs_old['ratio_ci95'][0]:.2f}-"
+         f"{usgs_old['ratio_ci95'][1]:.2f}). Unlike the radar layer, this polygon is drawn from water levels on the "
+         f"ground, so it includes flooding between buildings; {u['pct_inside_improved_after_2017']:.1f}% of parcels "
+         f"inside it were improved after {BASE_YEAR} (whole boundary: {u['pct_boundary_improved_after_2017']:.1f}%). "
+         f"County-wide, hidden-risk parcels were within {HWM_RADII_M[0]} m of a Harvey high-water mark "
+         f"{hwm1['ratio_hidden_neither']:.2f} times as often as other parcels outside the SFHA "
+         f"({hwm1['ratio_ci95'][0]:.2f}-{hwm1['ratio_ci95'][1]:.2f}); within {HWM_RADII_M[1]} m, "
+         f"{hwm2['ratio_hidden_neither']:.2f} ({hwm2['ratio_ci95'][0]:.2f}-{hwm2['ratio_ci95'][1]:.2f}).", "",
+         "Limits: the polygon is an interpolation between marks along the mapped streams, and it uses a terrain model, "
+         "as do FEMA flood studies, so agreement with the SFHA is expected; it covers one basin, with few hidden-risk "
+         "parcels, hence the wide interval. High-water marks are placed where field crews found clear evidence of "
+         "flooding that could be surveyed, so their locations are not a random sample "
+         "of flooded places; the high-water-mark rows show that hidden-risk parcels lie closer to recorded Harvey "
+         "flooding, not that they flooded.", "",
          "## Overlap between the pre-2017 and the all-years trigger", "",
          f"Tracts meeting the pre-2017 trigger: {int(trig_pre.sum())}; all-years trigger (map): {int(trig_all.sum())}; "
          f"Jaccard agreement {agree[0] / agree[1]:.3f}. The reference row in the table above uses the all-years trigger, "
@@ -413,11 +517,12 @@ def main() -> None:
          "this is not a test on new territory.",
          "- **Zone field.** `floodZoneCurrent` is missing or undetermined for some claims (group 'zone unknown'); "
          "the `ratedFloodZone` variant shows the effect of using the map the policy was rated on instead.",
-         "- **Flood extent.** The only claims-independent outcome used is the Copernicus EMSR229 radar delineation, "
-         "which under-detects urban and canopy flooding (see above). Other public Harvey extents were reviewed and "
-         "not used: the USGS inundation layers (doi:10.5066/F7VH5N3N) cover only the San Jacinto basin in north "
-         "Harris; the FEMA 3 m depth grid is about 39 GB and is no longer on FEMA's own host; the PRIMo hindcast "
-         "(doi:10.7280/D1NX1W) was calibrated against NFIP claims, which would make the check circular.", ""]
+         "- **Flood extent.** Two claims-independent outcomes are used: the Copernicus EMSR229 radar delineation, "
+         "which under-detects urban and canopy flooding, and the USGS San Jacinto basin inundation polygon and STN "
+         "high-water marks, which cover north Harris (polygon) or are not randomly placed (marks); see above. Other "
+         "public Harvey extents were reviewed and not used: the FEMA 3 m depth grid is about 39 GB and is no longer on "
+         "FEMA's own host; the PRIMo hindcast (doi:10.7280/D1NX1W) was calibrated against NFIP claims, which would make "
+         "the check circular.", ""]
     (NOTES / "validation.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     say("wrote validation.csv, validation.md, validation_summary.json")
 

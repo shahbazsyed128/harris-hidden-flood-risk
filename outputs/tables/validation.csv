@@ -54,3 +54,27 @@ B: pre-2017 claims OR NRI Very High,ratio hidden / neither,,,,3.1404,2.4040,4.05
 "Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.0000,,0.0064,1.8311,,95.0000,0.6140
 "Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",neither,,,801307.0000,,0.7370,3.0249,,1374.0000,1.7147
 "Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,0.0039,1.6333,,,0.3581
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",SFHA,,,7089.0000,,575.2245,841.8918,,5179.0000,730.5685
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",hidden risk,,,14137.0000,,104.6465,335.4053,,2854.0000,201.8816
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",neither,,,235978.0000,,67.9531,133.1354,,23357.0000,98.9796
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.0231,3.8164,,,2.0396
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",SFHA,,,4966.0000,,530.0085,794.9114,,3283.0000,661.0954
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",hidden risk,,,13795.0000,,104.0689,328.1123,,2810.0000,203.6970
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",neither,,,195633.0000,,65.5883,133.9843,,18999.0000,97.1155
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.0130,3.9756,,,2.0975
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",SFHA,,,97259.0000,,20.6894,38.1645,,2809.0000,28.8816
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",hidden risk,,,162804.0000,,17.2109,50.1545,,5325.0000,32.7080
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",neither,,,927419.0000,,6.4064,10.5366,,7774.0000,8.3824
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",ratio hidden / neither,,,,,1.9768,6.5281,,,3.9020
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",SFHA,,,87469.0000,,21.3590,38.7048,,2553.0000,29.1875
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.0000,,17.2636,51.4051,,5090.0000,32.8962
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",neither,,,801307.0000,,6.8681,11.7579,,7369.0000,9.1962
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.7381,6.0988,,,3.5771
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",SFHA,,,97259.0000,,74.8455,123.4735,,9417.0000,96.8239
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",hidden risk,,,162804.0000,,68.3377,143.7042,,16648.0000,102.2579
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",neither,,,927419.0000,,30.2196,43.5796,,33949.0000,36.6059
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",ratio hidden / neither,,,,,1.7978,4.1750,,,2.7935
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",SFHA,,,87469.0000,,76.8808,126.4577,,8696.0000,99.4181
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.0000,,68.7421,142.7147,,16052.0000,103.7427
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",neither,,,801307.0000,,32.5854,46.7588,,31543.0000,39.3644
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.6904,3.8205,,,2.6354

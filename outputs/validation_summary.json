@@ -1,6 +1,6 @@
 {
- "version": "1.0.0",
- "commit": "5b7d504",
+ "version": "1.0.1",
+ "commit": "be62a4b",
  "harvey_claims_total": 48993,
  "harvey_claims_allocated": 48977.0,
  "harvey_claims_unassigned": 16.0,
@@ -157,7 +157,9 @@
     0.00040052560266017295,
     0.2613811481871645
    ],
-   "pct_all_parcels": 1.528360008825397
+   "pct_all_parcels": 1.528360008825397,
+   "parcels": 1187482,
+   "parcels_flagged": 18149
   },
   "within 100 m": {
    "rate_sfha": 44.21184671855561,
@@ -168,7 +170,9 @@
     0.013015017408417283,
     0.5144893608541339
    ],
-   "pct_all_parcels": 2.42302620166032
+   "pct_all_parcels": 2.42302620166032,
+   "parcels": 1187482,
+   "parcels_flagged": 28773
   },
   "inside, yr_impr <= 2017": {
    "rate_sfha": 2.7552618642033178,
@@ -179,7 +183,9 @@
     0.0039022613322674924,
     1.6333277429552666
    ],
-   "pct_all_parcels": 0.16387080081072922
+   "pct_all_parcels": 0.16387080081072922,
+   "parcels": 1043505,
+   "parcels_flagged": 1710
   },
   "tracts_with_flooded_parcels": 33,
   "tracts_holding_90pct": 5,
@@ -273,5 +279,106 @@
     "lat": 29.86288466503234
    }
   ]
+ },
+ "usgs_check": {
+  "parcels_in_boundary": 257204,
+  "parcels_total": 1187482,
+  "parcels_inside_polygon": 31390,
+  "pct_inside_improved_after_2017": 20.06371455877668,
+  "pct_boundary_improved_after_2017": 16.64437567067386,
+  "boundary_groups": {
+   "neither": 235978,
+   "hidden risk": 14137,
+   "SFHA": 7089
+  },
+  "tracts_in_boundary": 152,
+  "triggered_tracts_in_boundary": 16,
+  "inside": {
+   "rate_sfha": 730.5684863873607,
+   "rate_hidden": 201.8815873240433,
+   "rate_neither": 98.97956589173567,
+   "ratio_hidden_neither": 2.039628942653298,
+   "ratio_ci95": [
+    1.0230992058769666,
+    3.8163703877068804
+   ],
+   "pct_all_parcels": 12.20432030606056,
+   "parcels": 257204,
+   "parcels_flagged": 31390
+  },
+  "inside, yr_impr <= 2017": {
+   "rate_sfha": 661.0954490535643,
+   "rate_hidden": 203.69699166364626,
+   "rate_neither": 97.11551732069744,
+   "ratio_hidden_neither": 2.097471107433765,
+   "ratio_ci95": [
+    1.0130129675992015,
+    3.9756367169202127
+   ],
+   "pct_all_parcels": 11.703685737473997,
+   "parcels": 214394,
+   "parcels_flagged": 25092
+  },
+  "hwms": 586,
+  "hwm_quality": {
+   "Fair: +/- 0.20 ft": 286,
+   "Poor: +/- 0.40 ft": 110,
+   "Good: +/- 0.10 ft": 90,
+   "Excellent: +/- 0.05 ft": 69,
+   "VP: > 0.40 ft": 29,
+   "Unknown/Historical": 2
+  },
+  "hwm within 250 m": {
+   "rate_sfha": 28.88164591451691,
+   "rate_hidden": 32.708041571460164,
+   "rate_neither": 8.382403207180358,
+   "ratio_hidden_neither": 3.9019885781016224,
+   "ratio_ci95": [
+    1.9767878754264627,
+    6.528136419003047
+   ],
+   "pct_all_parcels": 1.3396413587742804,
+   "parcels": 1187482,
+   "parcels_flagged": 15908
+  },
+  "hwm within 250 m, yr_impr <= 2017": {
+   "rate_sfha": 29.1874835656061,
+   "rate_hidden": 32.896225012764255,
+   "rate_neither": 9.196225666317654,
+   "ratio_hidden_neither": 3.5771441683136227,
+   "ratio_ci95": [
+    1.7381233619217202,
+    6.098773990257433
+   ],
+   "pct_all_parcels": 1.438613135538402,
+   "parcels": 1043505,
+   "parcels_flagged": 15012
+  },
+  "hwm within 500 m": {
+   "rate_sfha": 96.82394431363679,
+   "rate_hidden": 102.25792978059508,
+   "rate_neither": 36.60589226660226,
+   "ratio_hidden_neither": 2.7934827823850394,
+   "ratio_ci95": [
+    1.7978384912681098,
+    4.175017266029658
+   ],
+   "pct_all_parcels": 5.053887132604958,
+   "parcels": 1187482,
+   "parcels_flagged": 60014
+  },
+  "hwm within 500 m, yr_impr <= 2017": {
+   "rate_sfha": 99.41807954818279,
+   "rate_hidden": 103.74267267286676,
+   "rate_neither": 39.36443834884757,
+   "ratio_hidden_neither": 2.6354414548862457,
+   "ratio_ci95": [
+    1.690371710835752,
+    3.8205248897475834
+   ],
+   "pct_all_parcels": 5.394415934758339,
+   "parcels": 1043505,
+   "parcels_flagged": 56291
+  }
  }
 }

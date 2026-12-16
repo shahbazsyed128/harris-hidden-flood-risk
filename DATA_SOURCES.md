@@ -122,8 +122,20 @@ Downloaded with `python src/01_download.py --only dem nhd nlcd` (not part of the
 | License | Copernicus EMS products are free and open under the Copernicus data policy (EU Delegated Regulation 1159/2013): reproduction, distribution and adaptation allowed, with the source acknowledged. |
 | Suggested citation | Copernicus Emergency Management Service (© 2017 European Union), EMSR229: Hurricane Harvey, AOI01 Houston, Delineation Map v2. Retrieved [download date] from https://mapping.emergency.copernicus.eu/activations/EMSR229 |
 
-Reviewed and not used for the validation: USGS Harvey inundation data release (doi:10.5066/F7VH5N3N; San Jacinto basin
-only, so north Harris only); FEMA Harvey 3 m flood-depth grid (about 39 GB, original FEMA host gone, available only
+## 9. USGS Harvey flood-inundation mapping and STN high-water marks, Harvey validation
+
+| Item | Value |
+|---|---|
+| Data release | Watson, K.M., Harwell, G.R., Wallace, D.S., Welborn, T.L., Stengel, V.G., and McDowell, J.S. (2018). *Characterization of peak streamflows and flood inundation of selected areas in southeastern Texas and southwestern Louisiana from the August and September 2017 flood resulting from Hurricane Harvey* (data release). U.S. Geological Survey, https://doi.org/10.5066/F7VH5N3N |
+| File used | San Jacinto River basin child item (ScienceBase 5aa023ebe4b0b1c392e6881b): https://www.sciencebase.gov/catalog/file/get/5aa023ebe4b0b1c392e6881b?f=__disk__c4%2F79%2Fd2%2Fc479d287669e38d030391d37e680c8f1298ebd0f (`San_Jacinto.zip`, 5.2 MB; checksum in the manifest) |
+| Layers / fields | `sj_final.shp`: one dissolved inundation polygon (`gridcode` = 1), "Areas within this polygon layer were inundated with water" (metadata), made from the HWM height above ground added to the DEM land surface; `sj_bndy.shp`: the mapped boundary; NAD83(2011) / Texas Centric Albers Equal Area. Time period of content 2017-08-25 to 2017-09-01. Bounding box 29.855-30.624 N, so north Harris only. |
+| High-water marks | USGS Short-Term Network (STN), Harvey event 180, Harris County: https://api.waterdata.usgs.gov/stnservices/hwms/filteredhwms/?event=180&states=TX&county=Harris%20County&format=json (`stn_hwms_harvey_harris.json`, 586 marks; fields used `latitude`, `longitude`, `event_id`, `county_name`; `hwm_quality_name` reported). The API returns the current database state, so the file checksum in the manifest pins the copy used. |
+| Use | `src/06_validation_harvey.py`: share of residential parcels (interior point) inside `sj_final` among parcels inside `sj_bndy`; share within 250 m (500 m) of a high-water mark, county-wide. |
+| Limits | The polygon interpolates between marks along the mapped streams (San Jacinto forks, Cypress, Spring, Luce and other creeks, Lake Houston). High-water marks are placed where flooding left surveyable evidence, not at random. |
+| License | U.S. Government work (public domain). Metadata access and use constraints: none, with the standard USGS no-warranty statement. |
+| Suggested citation | as under Data release; STN: U.S. Geological Survey (2026). *Short-Term Network (STN) high-water marks, Hurricane Harvey (event 180), Harris County, Texas.* Retrieved [download date] from https://api.waterdata.usgs.gov/stnservices/ |
+
+Reviewed and not used for the validation: FEMA Harvey 3 m flood-depth grid (about 39 GB, original FEMA host gone, available only
 from third-party mirrors); PRIMo hindcast (doi:10.7280/D1NX1W; calibrated against NFIP claims, so circular here).
 
 ## Required attribution
@@ -138,6 +150,7 @@ Use these credit lines wherever the map, figures or derived tables are shown. Th
 | Census TIGER/Line | Census tracts: U.S. Census Bureau, TIGER/Line Shapefiles 2020. |
 | Census ACS | Renter and owner households: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, table B25003. This product uses Census Bureau data but is not endorsed or certified by the Census Bureau. |
 | Copernicus EMS (Harvey validation only) | Harvey flood extent: Copernicus Emergency Management Service (© 2017 European Union), EMSR229. |
+| USGS Harvey data (Harvey validation only) | Harvey inundation and high-water marks: U.S. Geological Survey (doi:10.5066/F7VH5N3N; Short-Term Network). |
 | USGS 3DEP, NHD; NLCD (model estimate only) | Model predictors: USGS 3DEP 1 arc-second DEM; USGS National Hydrography Dataset; NLCD 2021 percent impervious (MRLC). |
 | Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |
 | Libraries (web map only) | MapLibre GL JS and PMTiles, both BSD-3-Clause (notices in `web/vendor/`). |

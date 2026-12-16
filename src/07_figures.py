@@ -243,7 +243,7 @@ def fig3() -> None:
 # ---------------------------------------------------------------------------- Fig 4
 def fig4(src: dict) -> dict:
     v = pd.read_csv(TABLES / "validation.csv")
-    v = v[~v.variant.str.startswith("Copernicus")]  # extent check: different outcome, Table 3 panel B
+    v = v[~v.variant.str.startswith(("Copernicus", "USGS"))]  # no-claims checks: Table 3 panels B and C
     prim = "A: pre-2017 claims trigger (primary)"
     a = v[(v.variant == prim) & v.group.isin(["SFHA", "hidden risk", "neither"])].set_index("group")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.45]},
@@ -337,9 +337,11 @@ def tables(src: dict) -> None:
                              "Rate ratio (hidden / neither)": piv["ratio hidden / neither"].round(2).values,
                              "95% CI": [f"{ci.loc[i, 'ci95_low']:.2f}-{ci.loc[i, 'ci95_high']:.2f}" for i in piv.index]})
     ext = v.variant.str.startswith("Copernicus")
-    ta = t3_panel(v[~ext & v.variant.str.match(r"^(A|B|Reference)")], "claims_per_1000_parcels", "A")
+    usgs = v.variant.str.startswith("USGS")
+    ta = t3_panel(v[~ext & ~usgs & v.variant.str.match(r"^(A|B|Reference)")], "claims_per_1000_parcels", "A")
     tb = t3_panel(v[ext], "flooded_per_1000_parcels", "B")
-    pd.concat([ta, tb]).to_csv(TABLES / "table3_validation.csv", index=False)
+    tc = t3_panel(v[usgs], "flooded_per_1000_parcels", "C")
+    pd.concat([ta, tb, tc]).to_csv(TABLES / "table3_validation.csv", index=False)
     md = ["# Table 3. Hurricane Harvey validation", "",
           "Hidden-risk flag built from claims before 2017 only (except the reference row). Source: "
           "`outputs/tables/validation.csv` (src/06_validation_harvey.py); design and weaknesses: "
@@ -350,6 +352,11 @@ def tables(src: dict) -> None:
            "parcels; no claims used. 100 m radar misses most urban flooding, and most parcels inside the extent were "
            "improved after 2017 (see the note).", ""]
     md += md_table(tb.drop(columns="Panel"))
+    md += ["**Panel C.** USGS data, no claims used: residential parcels inside the USGS San Jacinto basin Harvey "
+           "inundation polygon (interpolated from surveyed high-water marks on a terrain model; parcels inside its "
+           "mapped boundary in north Harris only), and parcels within 250 m or 500 m of a USGS STN Harvey high-water "
+           "mark (county-wide), per 1,000 parcels. High-water marks are not placed at random (see the note).", ""]
+    md += md_table(tc.drop(columns="Panel"))
     (TABLES / "table3_validation.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     for old in ("table1_headline.csv", "table1_headline.md"):
         (TABLES / old).unlink(missing_ok=True)

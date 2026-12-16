@@ -7,6 +7,13 @@ shows it next to the build ID (git commit).
 
 ## [Unreleased]
 ### Added
+- USGS Harvey checks in `src/06_validation_harvey.py` (no claims used): parcels inside the USGS San Jacinto basin
+  inundation polygon (doi:10.5066/F7VH5N3N) within its mapped boundary, and parcels within 250 m / 500 m of the 586
+  USGS STN Harvey high-water marks in Harris County. New core download `usgs_harvey` (`San_Jacinto.zip`,
+  `stn_hwms_harvey_harris.json`). Hidden-risk vs neither: 2.04 (1.02-3.82) inside the polygon; 3.90 (1.98-6.53)
+  within 250 m of a mark. Table 3 gains panel C; README, DATA_SOURCES (section 9 and attribution), methods,
+  limitations and the discussion draft updated. The Copernicus code now shares the new `parcel_rates` helper;
+  its results are unchanged.
 - Claims per insured home: `src/06_policies.py` with the OpenFEMA NFIP Redacted Policies v3 file (new optional download
   `nfip_policies`; Make/tasks target `policies`). Outputs `outputs/tables/policies.csv`, `outputs/notes/policies.md`,
   `outputs/policies_summary.json`. Flagged tracts outside the SFHA are about twice as insured (270 vs 137 residential
