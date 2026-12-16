@@ -15,7 +15,7 @@ All URLs were verified against the live servers on **2026-12-13**.
 |---|---|
 | Landing pages | https://hcad.org/hcad-online-services/pdata/ ; GIS: https://hcad.org/pdata/pdata-gis-downloads.html ; tables: https://hcad.org/pdata/pdata-property-downloads.html |
 | Parcels (dated snapshot) | https://download.hcad.org/data/GIS/Parcels_2026_Oct.zip (shapefile, 212,259,011 bytes, Last-Modified 2026-10-05) |
-| Account table | https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip (contains `real_acct.txt`; tax year 2026, certified) |
+| Account table | https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip (contains `real_acct.txt`; tax year 2026, certified). This URL is not dated: HCAD replaces the file from time to time. The published results use the version with Last-Modified 2026-12-13 (212,711,829 bytes, SHA-256 `9703b77b16e63213ff1e67b27b6265714b13f49492a89afd56bd80048786211a`), retrieved 2026-12-16 (the code lookups of the same date: SHA-256 `492afd15bdfff9f03dc701fb55f68aaafd9b7e111c059b971a0d2047cfe15744`). A later download can change a few state classes and so a few counts; compare the checksums in `data/download_manifest.csv`. |
 | Code lookups | https://download.hcad.org/data/CAMA/2026/Code_description_real.zip (contains the state class descriptions) |
 | Field documentation | https://hcad.org/assets/uploads/pdf/resources/2026/GIS-ReadMeV3.pdf |
 | Format | The Oct 2026 snapshot is a **File Geodatabase** (`Parcels.gdb`, layer `Parcels`, 1,546,850 MultiPolygon Z features), not the shapefile that the ReadMe describes |

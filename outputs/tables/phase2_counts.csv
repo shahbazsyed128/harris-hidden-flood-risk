@@ -25,24 +25,24 @@ output,nri_harris.parquet,"1,115 rows, 0.1 MB"
 nfip,Harris claims,170862
 nfip,claims without censusGeoid,909
 output,nfip_harris.parquet,"170,862 rows, 3.3 MB"
-hcad_accounts,accounts,1628431
-hcad_accounts,residential accounts,1253638
+hcad_accounts,accounts,1628427
+hcad_accounts,residential accounts,1253625
 parcels,polygons read,1546850
 parcels,null/empty geometries (dropped),0
 parcels,polygons without LOWPARCELID (dropped),0
 parcels,HCAD_NUM_1 not found in real_acct,57
-parcels,LOWPARCELID not found in real_acct,122
+parcels,LOWPARCELID not found in real_acct,121
 parcels,unique LOWPARCELID groups,1470272
 parcels,groups with >1 polygon,5608
-parcels,residential polygons (before merge),1254087
+parcels,residential polygons (before merge),1254078
 parcels,invalid geometries before repair,9
 parcels,non-polygon geometries converted to polygonal parts,0
 parcels,invalid geometries after repair,0
-parcels,multi-polygon groups merged,2569
+parcels,multi-polygon groups merged,2570
 parcels,residential parcels with area <= 1 m2 (dropped),0
 parcels,residential parcels whose interior point is outside Harris County (dropped),183
-parcels,RESIDENTIAL PARCELS (final),1187482
-parcels,residential accounts represented,1251964
-output,parcels_res.parquet,"1,187,482 rows, 165.8 MB"
+parcels,RESIDENTIAL PARCELS (final),1187472
+parcels,residential accounts represented,1251953
+output,parcels_res.parquet,"1,187,472 rows, 165.8 MB"
 parcels,parcels whose geometric centroid falls outside the parcel,311
-output,parcel_points.parquet,"1,187,482 rows, 66.4 MB"
+output,parcel_points.parquet,"1,187,472 rows, 66.4 MB"

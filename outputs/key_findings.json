@@ -1,7 +1,7 @@
 {
  "version": "1.1.0",
- "commit": "afde532",
- "built_utc": "2026-12-16T15:00:38+00:00",
+ "commit": "8716ec2",
+ "built_utc": "2026-12-16T19:17:30+00:00",
  "nfhl_source": "FEMA MSC NFHL_48201C (official)",
  "nfhl_official": true,
  "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels)",
@@ -10,14 +10,14 @@
   {
    "id": "residential_parcels",
    "label": "Residential parcels",
-   "value": 1187482,
+   "value": 1187472,
    "unit": "parcels",
    "how": "Count of HCAD residential parcels (data/processed/parcels_risk.parquet)."
   },
   {
    "id": "sfha_parcels",
    "label": "Inside the FEMA 100-year floodplain (SFHA)",
-   "value": 97259,
+   "value": 97258,
    "unit": "parcels",
    "pct": 8.19,
    "pct_of": "residential parcels",
@@ -26,7 +26,7 @@
   {
    "id": "zone500_parcels",
    "label": "In the 500-year (0.2% annual chance) zone",
-   "value": 147874,
+   "value": 147875,
    "unit": "parcels",
    "pct": 12.45,
    "pct_of": "residential parcels",
@@ -35,12 +35,12 @@
   {
    "id": "hidden_risk_parcels",
    "label": "Hidden-risk parcels",
-   "value": 164104,
+   "value": 164103,
    "unit": "parcels",
    "pct": 15.05,
    "pct_of": "residential parcels outside the SFHA",
    "pct_all": 13.82,
-   "how": "Parcels outside the SFHA meeting the rule above (164,104 of 1,090,223 outside the SFHA)."
+   "how": "Parcels outside the SFHA meeting the rule above (164,103 of 1,090,214 outside the SFHA)."
   },
   {
    "id": "claims_share_non_sfha_tracts",

@@ -1,80 +1,80 @@
 variant,group,harvey_claims,pct_of_harvey_claims,residential_parcels,claims_per_1000_parcels,ci95_low,ci95_high,tracts,parcels_flooded,flooded_per_1000_parcels
-A: pre-2017 claims trigger (primary),SFHA,25328.000000,51.714070,97259.000000,260.418059,225.072504,298.278514,,,
-A: pre-2017 claims trigger (primary),hidden risk,9090.193614,18.560127,162804.000000,55.835198,45.501394,67.480065,,,
-A: pre-2017 claims trigger (primary),neither,13927.806386,28.437443,927419.000000,15.017814,13.150230,17.053633,,,
+A: pre-2017 claims trigger (primary),SFHA,25328.000000,51.714070,97258.000000,260.420737,225.074577,298.281704,,,
+A: pre-2017 claims trigger (primary),hidden risk,9090.193614,18.560127,162803.000000,55.835541,45.502669,67.481565,,,
+A: pre-2017 claims trigger (primary),neither,13927.806386,28.437443,927411.000000,15.017944,13.150363,17.053744,,,
 A: pre-2017 claims trigger (primary),zone unknown,631.000000,1.288360,,,,,,,
-A: pre-2017 claims trigger (primary),ratio hidden / neither,,,,3.717931,2.953506,4.690344,,,
-B: pre-2017 claims OR NRI Very High,SFHA,25328.000000,51.714070,97259.000000,260.418059,225.565778,298.145028,,,
-B: pre-2017 claims OR NRI Very High,hidden risk,11364.034919,23.202799,258313.000000,43.993275,34.855490,55.413188,,,
-B: pre-2017 claims OR NRI Very High,neither,11653.965081,23.794771,831910.000000,14.008685,12.391994,15.872482,,,
+A: pre-2017 claims trigger (primary),ratio hidden / neither,,,,3.717922,2.953524,4.690315,,,
+B: pre-2017 claims OR NRI Very High,SFHA,25328.000000,51.714070,97258.000000,260.420737,225.565929,298.151448,,,
+B: pre-2017 claims OR NRI Very High,hidden risk,11364.034919,23.202799,258312.000000,43.993446,34.855719,55.413801,,,
+B: pre-2017 claims OR NRI Very High,neither,11653.965081,23.794771,831902.000000,14.008820,12.392104,15.872682,,,
 B: pre-2017 claims OR NRI Very High,zone unknown,631.000000,1.288360,,,,,,,
-B: pre-2017 claims OR NRI Very High,ratio hidden / neither,,,,3.140429,2.404026,4.057488,,,
-"A, zone = ratedFloodZone",SFHA,24123.000000,49.253731,97259.000000,248.028460,215.621156,283.724170,,,
-"A, zone = ratedFloodZone",hidden risk,10043.722622,20.507019,162804.000000,61.692112,50.771920,73.951862,,,
-"A, zone = ratedFloodZone",neither,14545.277378,29.698180,927419.000000,15.683609,13.794623,17.794857,,,
+B: pre-2017 claims OR NRI Very High,ratio hidden / neither,,,,3.140411,2.404034,4.057481,,,
+"A, zone = ratedFloodZone",SFHA,24123.000000,49.253731,97258.000000,248.031010,215.629198,283.724434,,,
+"A, zone = ratedFloodZone",hidden risk,10043.722622,20.507019,162803.000000,61.692491,50.773431,73.951883,,,
+"A, zone = ratedFloodZone",neither,14545.277378,29.698180,927411.000000,15.683745,13.794738,17.795020,,,
 "A, zone = ratedFloodZone",zone unknown,265.000000,0.541070,,,,,,,
-"A, zone = ratedFloodZone",ratio hidden / neither,,,,3.933540,3.160860,4.898021,,,
-"A, residential-occupancy claims only",SFHA,23614.000000,51.382814,97259.000000,242.795011,208.161151,279.673678,,,
-"A, residential-occupancy claims only",hidden risk,8740.214161,19.018243,162804.000000,53.685500,43.572733,65.316185,,,
-"A, residential-occupancy claims only",neither,12992.785839,28.271614,927419.000000,14.009618,12.241989,16.032824,,,
+"A, zone = ratedFloodZone",ratio hidden / neither,,,,3.933531,3.160891,4.897990,,,
+"A, residential-occupancy claims only",SFHA,23614.000000,51.382814,97258.000000,242.797508,208.163559,279.676441,,,
+"A, residential-occupancy claims only",hidden risk,8740.214161,19.018243,162803.000000,53.685830,43.572987,65.318435,,,
+"A, residential-occupancy claims only",neither,12992.785839,28.271614,927411.000000,14.009739,12.242035,16.033016,,,
 "A, residential-occupancy claims only",zone unknown,610.000000,1.327328,,,,,,,
-"A, residential-occupancy claims only",ratio hidden / neither,,,,3.832046,2.958782,4.886053,,,
-"A, threshold P66.7",SFHA,25328.000000,51.714070,97259.000000,260.418059,224.544181,298.104691,,,
-"A, threshold P66.7",hidden risk,11392.638717,23.261202,230445.000000,49.437561,41.193289,58.329804,,,
-"A, threshold P66.7",neither,11625.361283,23.736369,859778.000000,13.521352,11.775910,15.546849,,,
+"A, residential-occupancy claims only",ratio hidden / neither,,,,3.832036,2.958783,4.885979,,,
+"A, threshold P66.7",SFHA,25328.000000,51.714070,97258.000000,260.420737,224.546556,298.107726,,,
+"A, threshold P66.7",hidden risk,11392.638720,23.261202,230443.000000,49.437990,41.193494,58.330811,,,
+"A, threshold P66.7",neither,11625.361280,23.736369,859771.000000,13.521462,11.775942,15.546959,,,
 "A, threshold P66.7",zone unknown,631.000000,1.288360,,,,,,,
-"A, threshold P66.7",ratio hidden / neither,,,,3.656259,2.897518,4.493147,,,
-"A, threshold P90",SFHA,25328.000000,51.714070,97259.000000,260.418059,225.815579,299.109048,,,
+"A, threshold P66.7",ratio hidden / neither,,,,3.656261,2.897511,4.493174,,,
+"A, threshold P90",SFHA,25328.000000,51.714070,97258.000000,260.420737,225.817992,299.112189,,,
 "A, threshold P90",hidden risk,3082.086809,6.292927,54016.000000,57.058775,40.760650,76.583089,,,
-"A, threshold P90",neither,19935.913191,40.704643,1036207.000000,19.239315,16.876686,21.732581,,,
+"A, threshold P90",neither,19935.913191,40.704643,1036198.000000,19.239482,16.876741,21.732794,,,
 "A, threshold P90",zone unknown,631.000000,1.288360,,,,,,,
-"A, threshold P90",ratio hidden / neither,,,,2.965738,2.114642,4.111961,,,
-"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",SFHA,17577.349277,52.563878,72965.000000,240.901107,204.872317,279.253451,,,
-"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",hidden risk,5761.536767,17.229487,121172.000000,47.548417,39.421356,56.184215,,,
-"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",neither,9670.115855,28.917830,614901.000000,15.726297,13.372738,18.184826,,,
+"A, threshold P90",ratio hidden / neither,,,,2.965713,2.114624,4.111925,,,
+"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",SFHA,17577.349277,52.563878,72964.000000,240.904409,204.872321,279.261224,,,
+"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",hidden risk,5761.536767,17.229487,121169.000000,47.549594,39.421761,56.185103,,,
+"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",neither,9670.115855,28.917830,614894.000000,15.726476,13.372905,18.185026,,,
 "A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",zone unknown,430.976136,1.288805,,,,,,,
-"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",ratio hidden / neither,,,,3.023497,2.383788,3.789322,,,
-"Reference (circular): all-years claims trigger, as on the map",SFHA,25328.000000,51.714070,97259.000000,260.418059,225.422611,298.025169,,,
-"Reference (circular): all-years claims trigger, as on the map",hidden risk,10783.237971,22.016943,164104.000000,65.709781,54.691341,78.662996,,,
-"Reference (circular): all-years claims trigger, as on the map",neither,12234.762029,24.980628,926119.000000,13.210788,11.735110,14.781286,,,
+"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",ratio hidden / neither,,,,3.023538,2.383837,3.789428,,,
+"Reference (circular): all-years claims trigger, as on the map",SFHA,25328.000000,51.714070,97258.000000,260.420737,225.422836,298.027932,,,
+"Reference (circular): all-years claims trigger, as on the map",hidden risk,10783.237973,22.016943,164103.000000,65.710182,54.692279,78.662588,,,
+"Reference (circular): all-years claims trigger, as on the map",neither,12234.762027,24.980628,926111.000000,13.210902,11.735166,14.781373,,,
 "Reference (circular): all-years claims trigger, as on the map",zone unknown,631.000000,1.288360,,,,,,,
-"Reference (circular): all-years claims trigger, as on the map",ratio hidden / neither,,,,4.973949,3.983159,6.128489,,,
-"Tract-level, tracts > 50% outside SFHA (no claim zone used)",triggered (pre-2017 claims),17285.570360,,171155.000000,100.993663,,,195.000000,,
-"Tract-level, tracts > 50% outside SFHA (no claim zone used)",not triggered,20140.712993,,952320.000000,21.149102,,,819.000000,,
-"Tract-level, tracts > 50% outside SFHA (no claim zone used)",ratio triggered / not,,,,4.775317,,,,,
-"Copernicus EMSR229 extent, parcel inside (no claims used)",SFHA,,,97259.000000,,1.174477,88.262605,,3432.000000,35.287223
-"Copernicus EMSR229 extent, parcel inside (no claims used)",hidden risk,,,162804.000000,,0.006302,1.850736,,100.000000,0.614236
-"Copernicus EMSR229 extent, parcel inside (no claims used)",neither,,,927419.000000,,2.842431,33.881864,,14617.000000,15.760945
-"Copernicus EMSR229 extent, parcel inside (no claims used)",ratio hidden / neither,,,,,0.000401,0.261381,,,0.038972
-"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",SFHA,,,97259.000000,,6.615904,97.851710,,4300.000000,44.211847
-"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",hidden risk,,,162804.000000,,0.389223,6.447842,,438.000000,2.690352
-"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",neither,,,927419.000000,,6.722242,49.441750,,24035.000000,25.916010
-"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",ratio hidden / neither,,,,,0.013015,0.514489,,,0.103810
-"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",SFHA,,,87469.000000,,0.525845,6.823948,,241.000000,2.755262
-"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.000000,,0.006421,1.831124,,95.000000,0.613977
-"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",neither,,,801307.000000,,0.737010,3.024910,,1374.000000,1.714699
-"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,0.003902,1.633328,,,0.358067
+"Reference (circular): all-years claims trigger, as on the map",ratio hidden / neither,,,,4.973936,3.983166,6.128505,,,
+"Tract-level, tracts > 50% outside SFHA (no claim zone used)",triggered (pre-2017 claims),17285.570360,,171154.000000,100.994253,,,195.000000,,
+"Tract-level, tracts > 50% outside SFHA (no claim zone used)",not triggered,20140.712993,,952311.000000,21.149302,,,819.000000,,
+"Tract-level, tracts > 50% outside SFHA (no claim zone used)",ratio triggered / not,,,,4.775300,,,,,
+"Copernicus EMSR229 extent, parcel inside (no claims used)",SFHA,,,97258.000000,,1.174500,88.262650,,3432.000000,35.287586
+"Copernicus EMSR229 extent, parcel inside (no claims used)",hidden risk,,,162803.000000,,0.006302,1.850797,,100.000000,0.614239
+"Copernicus EMSR229 extent, parcel inside (no claims used)",neither,,,927411.000000,,2.842459,33.881972,,14617.000000,15.761081
+"Copernicus EMSR229 extent, parcel inside (no claims used)",ratio hidden / neither,,,,,0.000401,0.261375,,,0.038972
+"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",SFHA,,,97258.000000,,6.615906,97.852670,,4300.000000,44.212301
+"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",hidden risk,,,162803.000000,,0.389226,6.447840,,438.000000,2.690368
+"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",neither,,,927411.000000,,6.722327,49.441899,,24035.000000,25.916233
+"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",ratio hidden / neither,,,,,0.013015,0.514485,,,0.103810
+"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",SFHA,,,87468.000000,,0.525856,6.823948,,241.000000,2.755293
+"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",hidden risk,,,154727.000000,,0.006421,1.831124,,95.000000,0.613985
+"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",neither,,,801302.000000,,0.737012,3.024929,,1374.000000,1.714709
+"Copernicus EMSR229 extent, parcel inside, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,0.003902,1.633343,,,0.358069
 "USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",SFHA,,,7089.000000,,575.224514,841.891815,,5179.000000,730.568486
-"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",hidden risk,,,14137.000000,,104.646496,335.405349,,2854.000000,201.881587
-"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",neither,,,235978.000000,,67.953149,133.135427,,23357.000000,98.979566
-"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.023099,3.816370,,,2.039629
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",hidden risk,,,14136.000000,,104.652161,335.405349,,2854.000000,201.895869
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",neither,,,235974.000000,,67.954178,133.142285,,23357.000000,98.981244
+"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.023213,3.816357,,,2.039739
 "USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",SFHA,,,4966.000000,,530.008473,794.911430,,3283.000000,661.095449
-"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",hidden risk,,,13795.000000,,104.068942,328.112335,,2810.000000,203.696992
-"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",neither,,,195633.000000,,65.588313,133.984328,,18999.000000,97.115517
-"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.013013,3.975637,,,2.097471
-"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",SFHA,,,97259.000000,,20.689375,38.164530,,2809.000000,28.881646
-"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",hidden risk,,,162804.000000,,17.210926,50.154529,,5325.000000,32.708042
-"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",neither,,,927419.000000,,6.406440,10.536574,,7774.000000,8.382403
-"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",ratio hidden / neither,,,,,1.976788,6.528136,,,3.901989
-"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",SFHA,,,87469.000000,,21.358990,38.704830,,2553.000000,29.187484
-"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.000000,,17.263552,51.405073,,5090.000000,32.896225
-"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",neither,,,801307.000000,,6.868070,11.757892,,7369.000000,9.196226
-"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.738123,6.098774,,,3.577144
-"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",SFHA,,,97259.000000,,74.845458,123.473460,,9417.000000,96.823944
-"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",hidden risk,,,162804.000000,,68.337712,143.704164,,16648.000000,102.257930
-"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",neither,,,927419.000000,,30.219611,43.579564,,33949.000000,36.605892
-"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",ratio hidden / neither,,,,,1.797838,4.175017,,,2.793483
-"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",SFHA,,,87469.000000,,76.880791,126.457664,,8696.000000,99.418080
-"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154729.000000,,68.742111,142.714686,,16052.000000,103.742673
-"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",neither,,,801307.000000,,32.585446,46.758800,,31543.000000,39.364438
-"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.690372,3.820525,,,2.635441
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",hidden risk,,,13794.000000,,104.077842,328.112807,,2810.000000,203.711759
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",neither,,,195632.000000,,65.588640,133.985091,,18999.000000,97.116014
+"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",ratio hidden / neither,,,,,1.013009,3.976240,,,2.097612
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",SFHA,,,97258.000000,,20.689375,38.165328,,2809.000000,28.881943
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",hidden risk,,,162803.000000,,17.211040,50.154560,,5325.000000,32.708242
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",neither,,,927411.000000,,6.406489,10.536031,,7773.000000,8.381397
+"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",ratio hidden / neither,,,,,1.976808,6.529467,,,3.902481
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",SFHA,,,87468.000000,,21.358990,38.704963,,2553.000000,29.187817
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154727.000000,,17.263799,51.405790,,5090.000000,32.896650
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",neither,,,801302.000000,,6.868079,11.757540,,7368.000000,9.195035
+"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.738135,6.099032,,,3.577654
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",SFHA,,,97258.000000,,74.804123,123.455411,,9416.000000,96.814658
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",hidden risk,,,162803.000000,,68.338147,143.705074,,16648.000000,102.258558
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",neither,,,927411.000000,,30.218793,43.578839,,33948.000000,36.605130
+"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",ratio hidden / neither,,,,,1.797850,4.175052,,,2.793558
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",SFHA,,,87468.000000,,76.865174,126.446778,,8695.000000,99.407783
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",hidden risk,,,154727.000000,,68.743456,142.717350,,16052.000000,103.744014
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",neither,,,801302.000000,,32.585685,46.757929,,31542.000000,39.363436
+"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",ratio hidden / neither,,,,,1.690539,3.820728,,,2.635543

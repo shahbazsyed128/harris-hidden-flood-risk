@@ -29,9 +29,9 @@ WGS 84 (EPSG:4326).
 
 An HCAD parcel is residential when at least one linked account (`LOWPARCELID` or `HCAD_NUM_1` joined to the
 account table) has state class A1, A2, A4, B1, B2, B3, B4, Z1, Z2, Z3, Z4 or Z5 (single-family, mobile home,
-multifamily and residential condominium classes). Polygons that share a `LOWPARCELID` were merged (2,569 groups).
+multifamily and residential condominium classes). Polygons that share a `LOWPARCELID` were merged (2,570 groups).
 Invalid geometries were repaired, and parcels whose interior point lies outside the county were dropped (183).
-The result is **1,187,482 residential parcels**, representing 1,251,964 residential accounts (units). 97.1% of
+The result is **1,187,472 residential parcels**, representing 1,251,953 residential accounts (units). 97.1% of
 the parcels are class A1 (single-family). Each parcel gets one interior point (`point_on_surface`), which always
 lies inside the polygon.
 
@@ -45,8 +45,8 @@ Hazard polygons from `S_FLD_HAZ_AR` are grouped into three classes:
 
 The main method assigns the class of the polygon containing the parcel's interior point. As a check, each parcel's
 area share in each class was also computed; the class with at least 50% of the area agrees with the interior-point
-class for **99.65%** of parcels. By interior point, 97,259 parcels (8.19%) are in the SFHA, 147,874 (12.45%) in
-the 500-year zone and 942,349 (79.36%) in neither.
+class for **99.65%** of parcels. By interior point, 97,258 parcels (8.19%) are in the SFHA, 147,875 (12.45%) in
+the 500-year zone and 942,339 (79.36%) in neither.
 
 ## 4. Tract-level flood history and risk
 
@@ -135,7 +135,7 @@ earlier claims history, so it cannot test the flag for existing homes (Table 3, 
 
 A second claims-independent check uses USGS data built from water levels on the ground (Table 3, panel C). The
 USGS inundation polygon for the San Jacinto basin was made by adding each surveyed high-water mark's height above
-ground to a terrain model. Inside its mapped boundary (north Harris; 257,204 residential parcels in 152 tracts, 16
+ground to a terrain model. Inside its mapped boundary (north Harris; 257,199 residential parcels in 152 tracts, 16
 of them flagged), 201.9 per 1,000 hidden-risk parcels were inside the polygon vs 99.0 per 1,000 other parcels outside
 the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels improved by 2017. County-wide, the
 share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
@@ -143,8 +143,8 @@ share of residential parcels within 250 m of one of the 586 USGS STN Harvey high
 
 **Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots to the residential parcels by HCAD account and
 by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them
-leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 164,103 (published
-164,104). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
+leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 164,102 (published
+164,103). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
 to 3.717 (`outputs/notes/buyouts.md`).
 
 **Renter extension.** `src/06_renter_exposure.py` joins ACS 2020-2024 table B25003 to the 2020 tracts and compares

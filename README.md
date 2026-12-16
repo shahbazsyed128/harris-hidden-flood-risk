@@ -163,7 +163,7 @@ mostly built on after Harvey. Among parcels improved by 2017 the comparison is i
 
 Two USGS sources give a check based on water levels on the ground, again without claims. The USGS Harvey inundation
 polygon for the San Jacinto basin (doi:10.5066/F7VH5N3N) was built from surveyed high-water marks on a terrain
-model. It covers north Harris only: 257,204 residential parcels in 152 tracts, 16 of them flagged. Inside its mapped
+model. It covers north Harris only: 257,199 residential parcels in 152 tracts, 16 of them flagged. Inside its mapped
 boundary, 201.9 per 1,000 hidden-risk parcels were inside the flood polygon vs 99.0 per 1,000 other parcels outside
 the SFHA, a ratio of 2.04 (95% interval 1.02-3.82; 2.10 among parcels improved by 2017). County-wide, hidden-risk
 parcels were within 250 m of one of the 586 USGS Harvey high-water marks 3.90 times as often (1.98-6.53; 500 m:
@@ -187,7 +187,7 @@ per-parcel signal is insurance, and flagged areas also flooded more per insured 
 District's right-of-way layer (4,559 lots, `PROGRAM` LIKE 'BUYOUT%'; only the account, program, deed date and lot
 outline are requested) and runs `src/06_buyouts.py`. Bought-out lots barely touch the results: 4,459 of them are now
 exempt (HCAD state class X1) and so are not residential parcels. Only 21 residential parcels match a lot (20 in the
-SFHA, 1 hidden risk). Without them the main rule flags 164,103 parcels instead of 164,104, with the same threshold
+SFHA, 1 hidden risk). Without them the main rule flags 164,102 parcels instead of 164,103, with the same threshold
 and triggered tracts. Adding the 1,238 lots bought out after Harvey back to the Harvey denominators moves the
 hidden / neither ratio from 3.718 to 3.717. The layer is used only to identify lots and is not redistributed (HCFCD
 states no licence). Details: [outputs/notes/buyouts.md](outputs/notes/buyouts.md).

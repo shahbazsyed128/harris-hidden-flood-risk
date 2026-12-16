@@ -31,10 +31,10 @@ buyout parcels by group,other outside SFHA,0.0000
 buyout parcels by state_class,A1,18.0000
 buyout parcels by state_class,A2,2.0000
 buyout parcels by state_class,Z4,1.0000
-main rule,residential_parcels: published,1187482.0000
-main rule,residential_parcels: without buyout parcels,1187461.0000
-main rule,hidden_risk_parcels: published,164104.0000
-main rule,hidden_risk_parcels: without buyout parcels,164103.0000
+main rule,residential_parcels: published,1187472.0000
+main rule,residential_parcels: without buyout parcels,1187451.0000
+main rule,hidden_risk_parcels: published,164103.0000
+main rule,hidden_risk_parcels: without buyout parcels,164102.0000
 main rule,pct_hidden: published,13.8195
 main rule,pct_hidden: without buyout parcels,13.8197
 main rule,claims_threshold_per1k: published,203.4204
@@ -43,14 +43,14 @@ main rule,tracts_claims_trigger: published,255.0000
 main rule,tracts_claims_trigger: without buyout parcels,255.0000
 main rule,"claims-trigger tracts, Jaccard published vs without",1.0000
 "Harvey, post-Harvey buyout lots added",SFHA: lots added,1182.0000
-"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, published",260.4181
-"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, with lots",257.2912
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, published",260.4207
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, with lots",257.2938
 "Harvey, post-Harvey buyout lots added",hidden risk: lots added,43.0000
-"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, published",55.8352
-"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, with lots",55.8205
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, published",55.8355
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, with lots",55.8208
 "Harvey, post-Harvey buyout lots added",neither: lots added,13.0000
-"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, published",15.0178
-"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, with lots",15.0176
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, published",15.0179
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, with lots",15.0177
 "Harvey, post-Harvey buyout lots added",post-Harvey lots without a 2020 tract,0.0000
 "Harvey, post-Harvey buyout lots added",post-Harvey lots still residential parcels (not added),17.0000
 "Harvey, post-Harvey buyout lots added","ratio hidden / neither, published",3.7179

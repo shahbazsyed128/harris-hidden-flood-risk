@@ -3,399 +3,399 @@ spatial,0,0,302,81,FEMA 100-yr share only,-,0.801017,
 spatial,0,0,302,81,NRI inland score only,-,0.647673,
 spatial,0,0,302,81,Random forest,P,0.662477,0.182514
 spatial,0,0,302,81,Logistic regression,P,0.609351,0.192683
-spatial,0,0,302,81,Random forest,A,0.805151,0.15027
-spatial,0,0,302,81,Logistic regression,A,0.757779,0.153959
+spatial,0,0,302,81,Random forest,A,0.805206,0.150272
+spatial,0,0,302,81,Logistic regression,A,0.757723,0.153959
 spatial,0,0,302,81,Random forest,B,0.812357,0.145972
 spatial,0,0,302,81,Logistic regression,B,0.762024,0.153328
 spatial,0,1,106,17,FEMA 100-yr share only,-,0.790152,
 spatial,0,1,106,17,NRI inland score only,-,0.437541,
 spatial,0,1,106,17,Random forest,P,0.765367,0.119133
 spatial,0,1,106,17,Logistic regression,P,0.701256,0.129731
-spatial,0,1,106,17,Random forest,A,0.76735,0.113386
-spatial,0,1,106,17,Logistic regression,A,0.793787,0.114951
-spatial,0,1,106,17,Random forest,B,0.754131,0.110252
-spatial,0,1,106,17,Logistic regression,B,0.79577,0.11549
+spatial,0,1,106,17,Random forest,A,0.766689,0.113357
+spatial,0,1,106,17,Logistic regression,A,0.793787,0.114959
+spatial,0,1,106,17,Random forest,B,0.754131,0.110256
+spatial,0,1,106,17,Logistic regression,B,0.79577,0.115498
 spatial,0,2,156,27,FEMA 100-yr share only,-,0.809647,
 spatial,0,2,156,27,NRI inland score only,-,0.585128,
 spatial,0,2,156,27,Random forest,P,0.665518,0.180207
 spatial,0,2,156,27,Logistic regression,P,0.570772,0.209862
-spatial,0,2,156,27,Random forest,A,0.809934,0.128417
-spatial,0,2,156,27,Logistic regression,A,0.772897,0.14727
-spatial,0,2,156,27,Random forest,B,0.794717,0.136747
-spatial,0,2,156,27,Logistic regression,B,0.785243,0.145709
+spatial,0,2,156,27,Random forest,A,0.809934,0.128475
+spatial,0,2,156,27,Logistic regression,A,0.772897,0.147269
+spatial,0,2,156,27,Random forest,B,0.79443,0.136777
+spatial,0,2,156,27,Logistic regression,B,0.785243,0.145708
 spatial,0,3,271,75,FEMA 100-yr share only,-,0.673061,
 spatial,0,3,271,75,NRI inland score only,-,0.581224,
 spatial,0,3,271,75,Random forest,P,0.656259,0.187241
 spatial,0,3,271,75,Logistic regression,P,0.670884,0.193926
-spatial,0,3,271,75,Random forest,A,0.675306,0.187932
+spatial,0,3,271,75,Random forest,A,0.675306,0.187925
 spatial,0,3,271,75,Logistic regression,A,0.715034,0.19883
-spatial,0,3,271,75,Random forest,B,0.670884,0.187098
+spatial,0,3,271,75,Random forest,B,0.670884,0.187105
 spatial,0,3,271,75,Logistic regression,B,0.721361,0.198765
 spatial,0,4,182,55,FEMA 100-yr share only,-,0.706514,
 spatial,0,4,182,55,NRI inland score only,-,0.493772,
 spatial,0,4,182,55,Random forest,P,0.779957,0.196091
 spatial,0,4,182,55,Logistic regression,P,0.730136,0.185926
-spatial,0,4,182,55,Random forest,A,0.806586,0.164618
-spatial,0,4,182,55,Logistic regression,A,0.804438,0.164026
-spatial,0,4,182,55,Random forest,B,0.802434,0.165195
-spatial,0,4,182,55,Logistic regression,B,0.791124,0.17365
+spatial,0,4,182,55,Random forest,A,0.806586,0.164626
+spatial,0,4,182,55,Logistic regression,A,0.804438,0.164028
+spatial,0,4,182,55,Random forest,B,0.802434,0.165212
+spatial,0,4,182,55,Logistic regression,B,0.791124,0.173652
 random,0,0,204,51,FEMA 100-yr share only,-,0.766372,
 random,0,0,204,51,NRI inland score only,-,0.564911,
 random,0,0,204,51,Random forest,P,0.694092,0.169627
 random,0,0,204,51,Logistic regression,P,0.621428,0.184645
-random,0,0,204,51,Random forest,A,0.788927,0.144348
-random,0,0,204,51,Logistic regression,A,0.754838,0.146439
-random,0,0,204,51,Random forest,B,0.792516,0.1437
-random,0,0,204,51,Logistic regression,B,0.755607,0.148588
+random,0,0,204,51,Random forest,A,0.788927,0.144355
+random,0,0,204,51,Logistic regression,A,0.754838,0.146444
+random,0,0,204,51,Random forest,B,0.792516,0.143705
+random,0,0,204,51,Logistic regression,B,0.755607,0.148594
 random,0,1,204,51,FEMA 100-yr share only,-,0.773164,
 random,0,1,204,51,NRI inland score only,-,0.646034,
 random,0,1,204,51,Random forest,P,0.69768,0.171888
 random,0,1,204,51,Logistic regression,P,0.65116,0.180227
-random,0,1,204,51,Random forest,A,0.790081,0.142664
-random,0,1,204,51,Logistic regression,A,0.778803,0.14996
-random,0,1,204,51,Random forest,B,0.79085,0.14223
-random,0,1,204,51,Logistic regression,B,0.781622,0.149134
+random,0,1,204,51,Random forest,A,0.790465,0.14261
+random,0,1,204,51,Logistic regression,A,0.778803,0.149958
+random,0,1,204,51,Random forest,B,0.790593,0.142201
+random,0,1,204,51,Logistic regression,B,0.781622,0.149132
 random,0,2,203,51,FEMA 100-yr share only,-,0.679438,
 random,0,2,203,51,NRI inland score only,-,0.504902,
 random,0,2,203,51,Random forest,P,0.670666,0.1769
 random,0,2,203,51,Logistic regression,P,0.645769,0.179852
-random,0,2,203,51,Random forest,A,0.696078,0.168723
-random,0,2,203,51,Logistic regression,A,0.707688,0.173087
-random,0,2,203,51,Random forest,B,0.698529,0.168397
-random,0,2,203,51,Logistic regression,B,0.711429,0.174315
+random,0,2,203,51,Random forest,A,0.696207,0.168742
+random,0,2,203,51,Logistic regression,A,0.707559,0.173085
+random,0,2,203,51,Random forest,B,0.6984,0.168416
+random,0,2,203,51,Logistic regression,B,0.711429,0.174313
 random,0,3,203,51,FEMA 100-yr share only,-,0.696852,
 random,0,3,203,51,NRI inland score only,-,0.592492,
 random,0,3,203,51,Random forest,P,0.725103,0.165826
 random,0,3,203,51,Logistic regression,P,0.724587,0.169901
-random,0,3,203,51,Random forest,A,0.799407,0.144548
+random,0,3,203,51,Random forest,A,0.799665,0.144614
 random,0,3,203,51,Logistic regression,A,0.777606,0.151271
-random,0,3,203,51,Random forest,B,0.803148,0.142906
-random,0,3,203,51,Logistic regression,B,0.781992,0.150173
+random,0,3,203,51,Random forest,B,0.803019,0.142957
+random,0,3,203,51,Logistic regression,B,0.782121,0.150173
 random,0,4,203,51,FEMA 100-yr share only,-,0.81308,
 random,0,4,203,51,NRI inland score only,-,0.585913,
 random,0,4,203,51,Random forest,P,0.746001,0.159953
 random,0,4,203,51,Logistic regression,P,0.71775,0.170741
-random,0,4,203,51,Random forest,A,0.855779,0.12971
-random,0,4,203,51,Logistic regression,A,0.849587,0.132422
-random,0,4,203,51,Random forest,B,0.863261,0.127351
-random,0,4,203,51,Logistic regression,B,0.833462,0.135011
+random,0,4,203,51,Random forest,A,0.855779,0.129731
+random,0,4,203,51,Logistic regression,A,0.849587,0.132424
+random,0,4,203,51,Random forest,B,0.863132,0.127345
+random,0,4,203,51,Logistic regression,B,0.833462,0.135013
 spatial,1,0,238,45,FEMA 100-yr share only,-,0.755325,
 spatial,1,0,238,45,NRI inland score only,-,0.605987,
 spatial,1,0,238,45,Random forest,P,0.735521,0.135997
 spatial,1,0,238,45,Logistic regression,P,0.672193,0.147035
-spatial,1,0,238,45,Random forest,A,0.820725,0.115909
-spatial,1,0,238,45,Logistic regression,A,0.760507,0.124704
+spatial,1,0,238,45,Random forest,A,0.82061,0.11595
+spatial,1,0,238,45,Logistic regression,A,0.760507,0.124703
 spatial,1,0,238,45,Random forest,B,0.806448,0.117756
-spatial,1,0,238,45,Logistic regression,B,0.764076,0.123582
+spatial,1,0,238,45,Logistic regression,B,0.764076,0.123581
 spatial,1,1,256,74,FEMA 100-yr share only,-,0.690154,
 spatial,1,1,256,74,NRI inland score only,-,0.590659,
 spatial,1,1,256,74,Random forest,P,0.627339,0.198805
 spatial,1,1,256,74,Logistic regression,P,0.553757,0.210458
-spatial,1,1,256,74,Random forest,A,0.657559,0.200592
-spatial,1,1,256,74,Logistic regression,A,0.645976,0.211473
-spatial,1,1,256,74,Random forest,B,0.650505,0.200433
-spatial,1,1,256,74,Logistic regression,B,0.658672,0.212009
+spatial,1,1,256,74,Random forest,A,0.65741,0.200616
+spatial,1,1,256,74,Logistic regression,A,0.64605,0.211474
+spatial,1,1,256,74,Random forest,B,0.650505,0.200473
+spatial,1,1,256,74,Logistic regression,B,0.658672,0.21201
 spatial,1,2,220,51,FEMA 100-yr share only,-,0.807866,
 spatial,1,2,220,51,NRI inland score only,-,0.626755,
 spatial,1,2,220,51,Random forest,P,0.700777,0.162118
 spatial,1,2,220,51,Logistic regression,P,0.741037,0.163434
-spatial,1,2,220,51,Random forest,A,0.78559,0.136287
+spatial,1,2,220,51,Random forest,A,0.786054,0.136288
 spatial,1,2,220,51,Logistic regression,A,0.833043,0.125061
-spatial,1,2,220,51,Random forest,B,0.789767,0.13591
+spatial,1,2,220,51,Random forest,B,0.789303,0.136083
 spatial,1,2,220,51,Logistic regression,B,0.830491,0.12384
 spatial,1,3,150,59,FEMA 100-yr share only,-,0.732352,
 spatial,1,3,150,59,NRI inland score only,-,0.50922,
 spatial,1,3,150,59,Random forest,P,0.56193,0.263927
 spatial,1,3,150,59,Logistic regression,P,0.534364,0.240419
-spatial,1,3,150,59,Random forest,A,0.773328,0.205049
-spatial,1,3,150,59,Logistic regression,A,0.716707,0.200401
-spatial,1,3,150,59,Random forest,B,0.78022,0.205149
-spatial,1,3,150,59,Logistic regression,B,0.674614,0.234592
+spatial,1,3,150,59,Random forest,A,0.773328,0.205065
+spatial,1,3,150,59,Logistic regression,A,0.716707,0.200408
+spatial,1,3,150,59,Random forest,B,0.78022,0.205155
+spatial,1,3,150,59,Logistic regression,B,0.674614,0.2346
 spatial,1,4,153,26,FEMA 100-yr share only,-,0.794367,
 spatial,1,4,153,26,NRI inland score only,-,0.565718,
 spatial,1,4,153,26,Random forest,P,0.714113,0.154085
 spatial,1,4,153,26,Logistic regression,P,0.692308,0.137237
-spatial,1,4,153,26,Random forest,A,0.799213,0.124606
-spatial,1,4,153,26,Logistic regression,A,0.834949,0.110325
-spatial,1,4,153,26,Random forest,B,0.798304,0.124544
-spatial,1,4,153,26,Logistic regression,B,0.830709,0.110623
+spatial,1,4,153,26,Random forest,A,0.79891,0.124756
+spatial,1,4,153,26,Logistic regression,A,0.834949,0.110323
+spatial,1,4,153,26,Random forest,B,0.798001,0.124584
+spatial,1,4,153,26,Logistic regression,B,0.830406,0.110621
 random,1,0,204,51,FEMA 100-yr share only,-,0.671216,
 random,1,0,204,51,NRI inland score only,-,0.515827,
 random,1,0,204,51,Random forest,P,0.635909,0.182497
 random,1,0,204,51,Logistic regression,P,0.609253,0.188728
-random,1,0,204,51,Random forest,A,0.706267,0.16806
+random,1,0,204,51,Random forest,A,0.706139,0.168055
 random,1,0,204,51,Logistic regression,A,0.690632,0.175505
-random,1,0,204,51,Random forest,B,0.706523,0.169403
+random,1,0,204,51,Random forest,B,0.706779,0.16938
 random,1,0,204,51,Logistic regression,B,0.69281,0.176153
 random,1,1,204,51,FEMA 100-yr share only,-,0.796745,
 random,1,1,204,51,NRI inland score only,-,0.681276,
 random,1,1,204,51,Random forest,P,0.783673,0.153856
 random,1,1,204,51,Logistic regression,P,0.734846,0.168447
-random,1,1,204,51,Random forest,A,0.841856,0.129232
-random,1,1,204,51,Logistic regression,A,0.85339,0.12914
-random,1,1,204,51,Random forest,B,0.842112,0.127686
-random,1,1,204,51,Logistic regression,B,0.854031,0.129117
+random,1,1,204,51,Random forest,A,0.841856,0.129229
+random,1,1,204,51,Logistic regression,A,0.853518,0.129138
+random,1,1,204,51,Random forest,B,0.842112,0.127652
+random,1,1,204,51,Logistic regression,B,0.854031,0.129114
 random,1,2,203,51,FEMA 100-yr share only,-,0.724136,
 random,1,2,203,51,NRI inland score only,-,0.602941,
 random,1,2,203,51,Random forest,P,0.702528,0.168804
 random,1,2,203,51,Logistic regression,P,0.649639,0.18157
-random,1,2,203,51,Random forest,A,0.802632,0.141555
-random,1,2,203,51,Logistic regression,A,0.757482,0.154234
-random,1,2,203,51,Random forest,B,0.794118,0.143415
-random,1,2,203,51,Logistic regression,B,0.764319,0.152704
+random,1,2,203,51,Random forest,A,0.802632,0.141591
+random,1,2,203,51,Logistic regression,A,0.757482,0.154237
+random,1,2,203,51,Random forest,B,0.793989,0.143405
+random,1,2,203,51,Logistic regression,B,0.764319,0.152707
 random,1,3,203,51,FEMA 100-yr share only,-,0.765802,
 random,1,3,203,51,NRI inland score only,-,0.513287,
 random,1,3,203,51,Random forest,P,0.691305,0.172576
 random,1,3,203,51,Logistic regression,P,0.623452,0.182094
-random,1,3,203,51,Random forest,A,0.793602,0.143036
-random,1,3,203,51,Logistic regression,A,0.748968,0.14377
-random,1,3,203,51,Random forest,B,0.806631,0.139664
-random,1,3,203,51,Logistic regression,B,0.735423,0.147705
+random,1,3,203,51,Random forest,A,0.793731,0.143016
+random,1,3,203,51,Logistic regression,A,0.748839,0.143772
+random,1,3,203,51,Random forest,B,0.806889,0.139669
+random,1,3,203,51,Logistic regression,B,0.735423,0.147708
 random,1,4,203,51,FEMA 100-yr share only,-,0.758127,
 random,1,4,203,51,NRI inland score only,-,0.583978,
 random,1,4,203,51,Random forest,P,0.751677,0.160958
 random,1,4,203,51,Logistic regression,P,0.740067,0.168128
-random,1,4,203,51,Random forest,A,0.816305,0.143013
-random,1,4,203,51,Logistic regression,A,0.807534,0.151467
-random,1,4,203,51,Random forest,B,0.819401,0.141103
-random,1,4,203,51,Logistic regression,B,0.810372,0.152587
+random,1,4,203,51,Random forest,A,0.816305,0.143022
+random,1,4,203,51,Logistic regression,A,0.807534,0.151469
+random,1,4,203,51,Random forest,B,0.819401,0.141101
+random,1,4,203,51,Logistic regression,B,0.810372,0.152589
 spatial,2,0,184,50,FEMA 100-yr share only,-,0.778284,
 spatial,2,0,184,50,NRI inland score only,-,0.58194,
 spatial,2,0,184,50,Random forest,P,0.630896,0.190723
 spatial,2,0,184,50,Logistic regression,P,0.60403,0.19429
-spatial,2,0,184,50,Random forest,A,0.743582,0.166412
+spatial,2,0,184,50,Random forest,A,0.743582,0.166418
 spatial,2,0,184,50,Logistic regression,A,0.777015,0.154975
-spatial,2,0,184,50,Random forest,B,0.744925,0.166812
-spatial,2,0,184,50,Logistic regression,B,0.777761,0.153489
+spatial,2,0,184,50,Random forest,B,0.744328,0.166799
+spatial,2,0,184,50,Logistic regression,B,0.777612,0.153488
 spatial,2,1,332,94,FEMA 100-yr share only,-,0.701658,
 spatial,2,1,332,94,NRI inland score only,-,0.589263,
 spatial,2,1,332,94,Random forest,P,0.669632,0.189263
 spatial,2,1,332,94,Logistic regression,P,0.628643,0.202828
-spatial,2,1,332,94,Random forest,A,0.70767,0.187642
-spatial,2,1,332,94,Logistic regression,A,0.699893,0.199462
+spatial,2,1,332,94,Random forest,A,0.70767,0.187643
+spatial,2,1,332,94,Logistic regression,A,0.699893,0.199463
 spatial,2,1,332,94,Random forest,B,0.708028,0.18558
-spatial,2,1,332,94,Logistic regression,B,0.706106,0.199191
+spatial,2,1,332,94,Logistic regression,B,0.706106,0.199192
 spatial,2,2,131,27,FEMA 100-yr share only,-,0.871617,
 spatial,2,2,131,27,NRI inland score only,-,0.567664,
 spatial,2,2,131,27,Random forest,P,0.790598,0.139787
 spatial,2,2,131,27,Logistic regression,P,0.737892,0.147705
-spatial,2,2,131,27,Random forest,A,0.861467,0.11375
-spatial,2,2,131,27,Logistic regression,A,0.867521,0.111084
-spatial,2,2,131,27,Random forest,B,0.873932,0.111364
-spatial,2,2,131,27,Logistic regression,B,0.868234,0.111981
+spatial,2,2,131,27,Random forest,A,0.861467,0.113784
+spatial,2,2,131,27,Logistic regression,A,0.867521,0.111087
+spatial,2,2,131,27,Random forest,B,0.873219,0.111386
+spatial,2,2,131,27,Logistic regression,B,0.868234,0.111985
 spatial,2,3,180,33,FEMA 100-yr share only,-,0.820862,
 spatial,2,3,180,33,NRI inland score only,-,0.635745,
 spatial,2,3,180,33,Random forest,P,0.743764,0.135708
 spatial,2,3,180,33,Logistic regression,P,0.671408,0.150258
-spatial,2,3,180,33,Random forest,A,0.857349,0.0990926
+spatial,2,3,180,33,Random forest,A,0.857143,0.0990937
 spatial,2,3,180,33,Logistic regression,A,0.813853,0.111324
-spatial,2,3,180,33,Random forest,B,0.843331,0.106393
-spatial,2,3,180,33,Logistic regression,B,0.820656,0.109834
+spatial,2,3,180,33,Random forest,B,0.843537,0.106382
+spatial,2,3,180,33,Logistic regression,B,0.820656,0.109835
 spatial,2,4,190,51,FEMA 100-yr share only,-,0.690224,
 spatial,2,4,190,51,NRI inland score only,-,0.492876,
 spatial,2,4,190,51,Random forest,P,0.753421,0.173259
 spatial,2,4,190,51,Logistic regression,P,0.693328,0.178466
-spatial,2,4,190,51,Random forest,A,0.78911,0.155808
-spatial,2,4,190,51,Logistic regression,A,0.778389,0.155887
-spatial,2,4,190,51,Random forest,B,0.788828,0.15543
-spatial,2,4,190,51,Logistic regression,B,0.766822,0.163204
+spatial,2,4,190,51,Random forest,A,0.78911,0.155812
+spatial,2,4,190,51,Logistic regression,A,0.778389,0.15589
+spatial,2,4,190,51,Random forest,B,0.788828,0.155444
+spatial,2,4,190,51,Logistic regression,B,0.766822,0.163207
 random,2,0,204,51,FEMA 100-yr share only,-,0.754453,
 random,2,0,204,51,NRI inland score only,-,0.555684,
 random,2,0,204,51,Random forest,P,0.725106,0.165377
 random,2,0,204,51,Logistic regression,P,0.675381,0.177166
-random,2,0,204,51,Random forest,A,0.791619,0.143104
-random,2,0,204,51,Logistic regression,A,0.812252,0.136827
-random,2,0,204,51,Random forest,B,0.794182,0.142965
-random,2,0,204,51,Logistic regression,B,0.820326,0.136225
+random,2,0,204,51,Random forest,A,0.791619,0.143107
+random,2,0,204,51,Logistic regression,A,0.812252,0.136831
+random,2,0,204,51,Random forest,B,0.794182,0.142968
+random,2,0,204,51,Logistic regression,B,0.820326,0.136228
 random,2,1,204,51,FEMA 100-yr share only,-,0.707484,
 random,2,1,204,51,NRI inland score only,-,0.526977,
 random,2,1,204,51,Random forest,P,0.717288,0.166079
 random,2,1,204,51,Logistic regression,P,0.672049,0.177715
-random,2,1,204,51,Random forest,A,0.768807,0.151336
+random,2,1,204,51,Random forest,A,0.768679,0.151333
 random,2,1,204,51,Logistic regression,A,0.755094,0.157112
-random,2,1,204,51,Random forest,B,0.781494,0.148604
-random,2,1,204,51,Logistic regression,B,0.757529,0.157801
+random,2,1,204,51,Random forest,B,0.781494,0.148607
+random,2,1,204,51,Logistic regression,B,0.757529,0.1578
 random,2,2,203,51,FEMA 100-yr share only,-,0.776445,
 random,2,2,203,51,NRI inland score only,-,0.592363,
 random,2,2,203,51,Random forest,P,0.751419,0.160653
 random,2,2,203,51,Logistic regression,P,0.710268,0.170717
-random,2,2,203,51,Random forest,A,0.804954,0.148254
-random,2,2,203,51,Logistic regression,A,0.785346,0.160383
-random,2,2,203,51,Random forest,B,0.798117,0.148119
-random,2,2,203,51,Logistic regression,B,0.786249,0.16008
+random,2,2,203,51,Random forest,A,0.804825,0.148243
+random,2,2,203,51,Logistic regression,A,0.785346,0.160387
+random,2,2,203,51,Random forest,B,0.798246,0.148139
+random,2,2,203,51,Logistic regression,B,0.786249,0.160084
 random,2,3,203,51,FEMA 100-yr share only,-,0.739809,
 random,2,3,203,51,NRI inland score only,-,0.604102,
 random,2,3,203,51,Random forest,P,0.642157,0.182227
 random,2,3,203,51,Logistic regression,P,0.577786,0.197259
-random,2,3,203,51,Random forest,A,0.782895,0.143754
-random,2,3,203,51,Logistic regression,A,0.727683,0.154395
-random,2,3,203,51,Random forest,B,0.776187,0.146153
-random,2,3,203,51,Logistic regression,B,0.73323,0.1526
+random,2,3,203,51,Random forest,A,0.782766,0.14381
+random,2,3,203,51,Logistic regression,A,0.727683,0.154396
+random,2,3,203,51,Random forest,B,0.776316,0.146123
+random,2,3,203,51,Logistic regression,B,0.73323,0.152601
 random,2,4,203,51,FEMA 100-yr share only,-,0.754966,
 random,2,4,203,51,NRI inland score only,-,0.614938,
 random,2,4,203,51,Random forest,P,0.740454,0.162753
 random,2,4,203,51,Logistic regression,P,0.713106,0.170339
-random,2,4,203,51,Random forest,A,0.793215,0.145689
+random,2,4,203,51,Random forest,A,0.793215,0.145751
 random,2,4,203,51,Logistic regression,A,0.792183,0.144646
-random,2,4,203,51,Random forest,B,0.793086,0.146825
-random,2,4,203,51,Logistic regression,B,0.766125,0.150712
+random,2,4,203,51,Random forest,B,0.792957,0.146825
+random,2,4,203,51,Logistic regression,B,0.766125,0.150711
 spatial,3,0,240,36,FEMA 100-yr share only,-,0.750885,
 spatial,3,0,240,36,NRI inland score only,-,0.606618,
 spatial,3,0,240,36,Random forest,P,0.690904,0.124892
 spatial,3,0,240,36,Logistic regression,P,0.656046,0.144445
-spatial,3,0,240,36,Random forest,A,0.743192,0.114193
-spatial,3,0,240,36,Logistic regression,A,0.718546,0.134925
+spatial,3,0,240,36,Random forest,A,0.743192,0.114206
+spatial,3,0,240,36,Logistic regression,A,0.718546,0.134923
 spatial,3,0,240,36,Random forest,B,0.748638,0.112545
-spatial,3,0,240,36,Logistic regression,B,0.723448,0.132257
+spatial,3,0,240,36,Logistic regression,B,0.723448,0.132254
 spatial,3,1,240,83,FEMA 100-yr share only,-,0.731563,
 spatial,3,1,240,83,NRI inland score only,-,0.548078,
 spatial,3,1,240,83,Random forest,P,0.61983,0.221075
 spatial,3,1,240,83,Logistic regression,P,0.60993,0.223012
-spatial,3,1,240,83,Random forest,A,0.736091,0.188839
-spatial,3,1,240,83,Logistic regression,A,0.758422,0.186211
-spatial,3,1,240,83,Random forest,B,0.740158,0.188047
-spatial,3,1,240,83,Logistic regression,B,0.739084,0.191948
+spatial,3,1,240,83,Random forest,A,0.736091,0.188838
+spatial,3,1,240,83,Logistic regression,A,0.758422,0.186214
+spatial,3,1,240,83,Random forest,B,0.740081,0.188051
+spatial,3,1,240,83,Logistic regression,B,0.739007,0.191951
 spatial,3,2,173,33,FEMA 100-yr share only,-,0.822944,
 spatial,3,2,173,33,NRI inland score only,-,0.631169,
 spatial,3,2,173,33,Random forest,P,0.754113,0.136932
 spatial,3,2,173,33,Logistic regression,P,0.674242,0.152765
-spatial,3,2,173,33,Random forest,A,0.858009,0.100651
+spatial,3,2,173,33,Random forest,A,0.858225,0.100718
 spatial,3,2,173,33,Logistic regression,A,0.815152,0.11362
-spatial,3,2,173,33,Random forest,B,0.847403,0.107921
+spatial,3,2,173,33,Random forest,B,0.847403,0.107922
 spatial,3,2,173,33,Logistic regression,B,0.821212,0.11246
 spatial,3,3,231,76,FEMA 100-yr share only,-,0.652674,
 spatial,3,3,231,76,NRI inland score only,-,0.539559,
 spatial,3,3,231,76,Random forest,P,0.600679,0.217559
 spatial,3,3,231,76,Logistic regression,P,0.592105,0.226651
-spatial,3,3,231,76,Random forest,A,0.638455,0.217622
-spatial,3,3,231,76,Logistic regression,A,0.635229,0.22965
-spatial,3,3,231,76,Random forest,B,0.63073,0.218137
-spatial,3,3,231,76,Logistic regression,B,0.635314,0.229532
+spatial,3,3,231,76,Random forest,A,0.63854,0.217661
+spatial,3,3,231,76,Logistic regression,A,0.635229,0.229651
+spatial,3,3,231,76,Random forest,B,0.630475,0.218218
+spatial,3,3,231,76,Logistic regression,B,0.635314,0.229533
 spatial,3,4,133,27,FEMA 100-yr share only,-,0.872816,
 spatial,3,4,133,27,NRI inland score only,-,0.580363,
 spatial,3,4,133,27,Random forest,P,0.795597,0.138567
 spatial,3,4,133,27,Logistic regression,P,0.743536,0.145705
-spatial,3,4,133,27,Random forest,A,0.867575,0.110979
-spatial,3,4,133,27,Logistic regression,A,0.870021,0.109457
-spatial,3,4,133,27,Random forest,B,0.87072,0.110253
-spatial,3,4,133,27,Logistic regression,B,0.873166,0.110185
+spatial,3,4,133,27,Random forest,A,0.866177,0.110917
+spatial,3,4,133,27,Logistic regression,A,0.870021,0.109461
+spatial,3,4,133,27,Random forest,B,0.87037,0.110277
+spatial,3,4,133,27,Logistic regression,B,0.873166,0.110188
 random,3,0,204,51,FEMA 100-yr share only,-,0.764706,
 random,3,0,204,51,NRI inland score only,-,0.548507,
 random,3,0,204,51,Random forest,P,0.720492,0.166936
 random,3,0,204,51,Logistic regression,P,0.710111,0.170749
-random,3,0,204,51,Random forest,A,0.808791,0.13595
-random,3,0,204,51,Logistic regression,A,0.793541,0.142872
-random,3,0,204,51,Random forest,B,0.815456,0.134394
-random,3,0,204,51,Logistic regression,B,0.802768,0.143609
+random,3,0,204,51,Random forest,A,0.808407,0.135976
+random,3,0,204,51,Logistic regression,A,0.793541,0.142871
+random,3,0,204,51,Random forest,B,0.815584,0.134389
+random,3,0,204,51,Logistic regression,B,0.80264,0.143608
 random,3,1,204,51,FEMA 100-yr share only,-,0.677624,
 random,3,1,204,51,NRI inland score only,-,0.632705,
 random,3,1,204,51,Random forest,P,0.68448,0.174235
 random,3,1,204,51,Logistic regression,P,0.621043,0.188539
-random,3,1,204,51,Random forest,A,0.731514,0.167815
+random,3,1,204,51,Random forest,A,0.732026,0.167801
 random,3,1,204,51,Logistic regression,A,0.704985,0.171403
-random,3,1,204,51,Random forest,B,0.731898,0.168169
-random,3,1,204,51,Logistic regression,B,0.694605,0.174981
+random,3,1,204,51,Random forest,B,0.731642,0.168205
+random,3,1,204,51,Logistic regression,B,0.694605,0.174982
 random,3,2,203,51,FEMA 100-yr share only,-,0.783411,
 random,3,2,203,51,NRI inland score only,-,0.555857,
 random,3,2,203,51,Random forest,P,0.752064,0.15915
 random,3,2,203,51,Logistic regression,P,0.714267,0.169661
-random,3,2,203,51,Random forest,A,0.841976,0.132059
-random,3,2,203,51,Logistic regression,A,0.830495,0.136055
-random,3,2,203,51,Random forest,B,0.849716,0.128836
-random,3,2,203,51,Logistic regression,B,0.819917,0.138752
+random,3,2,203,51,Random forest,A,0.841847,0.132065
+random,3,2,203,51,Logistic regression,A,0.830495,0.136057
+random,3,2,203,51,Random forest,B,0.849716,0.128832
+random,3,2,203,51,Logistic regression,B,0.819917,0.138754
 random,3,3,203,51,FEMA 100-yr share only,-,0.74871,
 random,3,3,203,51,NRI inland score only,-,0.576109,
 random,3,3,203,51,Random forest,P,0.689757,0.172934
 random,3,3,203,51,Logistic regression,P,0.634675,0.182677
-random,3,3,203,51,Random forest,A,0.778896,0.146881
+random,3,3,203,51,Random forest,A,0.778767,0.146856
 random,3,3,203,51,Logistic regression,A,0.771414,0.144955
-random,3,3,203,51,Random forest,B,0.772188,0.151559
-random,3,3,203,51,Logistic regression,B,0.776445,0.143157
+random,3,3,203,51,Random forest,B,0.772317,0.151558
+random,3,3,203,51,Logistic regression,B,0.776574,0.143157
 random,3,4,203,51,FEMA 100-yr share only,-,0.7609,
 random,3,4,203,51,NRI inland score only,-,0.593524,
 random,3,4,203,51,Random forest,P,0.712719,0.170004
 random,3,4,203,51,Logistic regression,P,0.669505,0.177527
-random,3,4,203,51,Random forest,A,0.819659,0.142313
-random,3,4,203,51,Logistic regression,A,0.757998,0.155483
-random,3,4,203,51,Random forest,B,0.827012,0.139442
-random,3,4,203,51,Logistic regression,B,0.762384,0.154391
+random,3,4,203,51,Random forest,A,0.819659,0.142321
+random,3,4,203,51,Logistic regression,A,0.757998,0.155488
+random,3,4,203,51,Random forest,B,0.827012,0.139443
+random,3,4,203,51,Logistic regression,B,0.762384,0.154396
 spatial,4,0,217,75,FEMA 100-yr share only,-,0.694178,
 spatial,4,0,217,75,NRI inland score only,-,0.5677,
 spatial,4,0,217,75,Random forest,P,0.523286,0.241616
 spatial,4,0,217,75,Logistic regression,P,0.508075,0.245621
-spatial,4,0,217,75,Random forest,A,0.673521,0.210518
-spatial,4,0,217,75,Logistic regression,A,0.644413,0.223372
-spatial,4,0,217,75,Random forest,B,0.670704,0.209296
-spatial,4,0,217,75,Logistic regression,B,0.649765,0.224463
+spatial,4,0,217,75,Random forest,A,0.673427,0.210523
+spatial,4,0,217,75,Logistic regression,A,0.644413,0.223377
+spatial,4,0,217,75,Random forest,B,0.670704,0.209249
+spatial,4,0,217,75,Logistic regression,B,0.649765,0.224469
 spatial,4,1,164,57,FEMA 100-yr share only,-,0.723725,
 spatial,4,1,164,57,NRI inland score only,-,0.477947,
 spatial,4,1,164,57,Random forest,P,0.540744,0.237526
 spatial,4,1,164,57,Logistic regression,P,0.6283,0.217002
-spatial,4,1,164,57,Random forest,A,0.736186,0.191666
-spatial,4,1,164,57,Logistic regression,A,0.740777,0.183466
-spatial,4,1,164,57,Random forest,B,0.727988,0.193623
-spatial,4,1,164,57,Logistic regression,B,0.64568,0.203795
+spatial,4,1,164,57,Random forest,A,0.736022,0.191665
+spatial,4,1,164,57,Logistic regression,A,0.740777,0.183469
+spatial,4,1,164,57,Random forest,B,0.727988,0.193647
+spatial,4,1,164,57,Logistic regression,B,0.64568,0.203798
 spatial,4,2,161,18,FEMA 100-yr share only,-,0.699883,
 spatial,4,2,161,18,NRI inland score only,-,0.461538,
 spatial,4,2,161,18,Random forest,P,0.612665,0.0946265
 spatial,4,2,161,18,Logistic regression,P,0.559441,0.10445
-spatial,4,2,161,18,Random forest,A,0.576146,0.108071
-spatial,4,2,161,18,Logistic regression,A,0.733489,0.0978741
-spatial,4,2,161,18,Random forest,B,0.569542,0.109575
-spatial,4,2,161,18,Logistic regression,B,0.741259,0.0963307
+spatial,4,2,161,18,Random forest,A,0.576146,0.108102
+spatial,4,2,161,18,Logistic regression,A,0.733489,0.0978732
+spatial,4,2,161,18,Random forest,B,0.569542,0.109589
+spatial,4,2,161,18,Logistic regression,B,0.741259,0.0963299
 spatial,4,3,262,36,FEMA 100-yr share only,-,0.770772,
 spatial,4,3,262,36,NRI inland score only,-,0.600049,
 spatial,4,3,262,36,Random forest,P,0.741765,0.129386
 spatial,4,3,262,36,Logistic regression,P,0.627335,0.152998
-spatial,4,3,262,36,Random forest,A,0.796583,0.11335
-spatial,4,3,262,36,Logistic regression,A,0.72677,0.131729
-spatial,4,3,262,36,Random forest,B,0.787734,0.114242
-spatial,4,3,262,36,Logistic regression,B,0.731563,0.129375
+spatial,4,3,262,36,Random forest,A,0.796583,0.113403
+spatial,4,3,262,36,Logistic regression,A,0.72677,0.131726
+spatial,4,3,262,36,Random forest,B,0.787611,0.114258
+spatial,4,3,262,36,Logistic regression,B,0.731563,0.129372
 spatial,4,4,213,69,FEMA 100-yr share only,-,0.771337,
 spatial,4,4,213,69,NRI inland score only,-,0.636171,
 spatial,4,4,213,69,Random forest,P,0.590882,0.216888
 spatial,4,4,213,69,Logistic regression,P,0.624799,0.220773
-spatial,4,4,213,69,Random forest,A,0.770028,0.172081
-spatial,4,4,213,69,Logistic regression,A,0.776872,0.173632
-spatial,4,4,213,69,Random forest,B,0.774557,0.174916
-spatial,4,4,213,69,Logistic regression,B,0.769827,0.174221
+spatial,4,4,213,69,Random forest,A,0.77033,0.172128
+spatial,4,4,213,69,Logistic regression,A,0.776671,0.173633
+spatial,4,4,213,69,Random forest,B,0.774557,0.174957
+spatial,4,4,213,69,Logistic regression,B,0.769827,0.174223
 random,4,0,204,51,FEMA 100-yr share only,-,0.729143,
 random,4,0,204,51,NRI inland score only,-,0.533256,
 random,4,0,204,51,Random forest,P,0.741253,0.163326
 random,4,0,204,51,Logistic regression,P,0.717673,0.168996
-random,4,0,204,51,Random forest,A,0.820582,0.13688
+random,4,0,204,51,Random forest,A,0.82071,0.136932
 random,4,0,204,51,Logistic regression,A,0.773677,0.146294
-random,4,0,204,51,Random forest,B,0.819941,0.138109
-random,4,0,204,51,Logistic regression,B,0.779187,0.145419
+random,4,0,204,51,Random forest,B,0.819557,0.138113
+random,4,0,204,51,Logistic regression,B,0.779187,0.145418
 random,4,1,204,51,FEMA 100-yr share only,-,0.824875,
 random,4,1,204,51,NRI inland score only,-,0.612969,
 random,4,1,204,51,Random forest,P,0.745226,0.164182
 random,4,1,204,51,Logistic regression,P,0.696271,0.172327
-random,4,1,204,51,Random forest,A,0.833013,0.133561
-random,4,1,204,51,Logistic regression,A,0.83186,0.134129
-random,4,1,204,51,Random forest,B,0.827759,0.133912
-random,4,1,204,51,Logistic regression,B,0.836473,0.134178
+random,4,1,204,51,Random forest,A,0.833013,0.133568
+random,4,1,204,51,Logistic regression,A,0.83186,0.134132
+random,4,1,204,51,Random forest,B,0.827759,0.133913
+random,4,1,204,51,Logistic regression,B,0.836473,0.134181
 random,4,2,203,51,FEMA 100-yr share only,-,0.770833,
 random,4,2,203,51,NRI inland score only,-,0.589267,
 random,4,2,203,51,Random forest,P,0.683179,0.173432
 random,4,2,203,51,Logistic regression,P,0.679438,0.179085
-random,4,2,203,51,Random forest,A,0.820691,0.144235
-random,4,2,203,51,Logistic regression,A,0.812564,0.141434
-random,4,2,203,51,Random forest,B,0.823658,0.141704
-random,4,2,203,51,Logistic regression,B,0.815918,0.141379
+random,4,2,203,51,Random forest,A,0.820433,0.144278
+random,4,2,203,51,Logistic regression,A,0.812693,0.141432
+random,4,2,203,51,Random forest,B,0.823787,0.141745
+random,4,2,203,51,Logistic regression,B,0.815918,0.141377
 random,4,3,203,51,FEMA 100-yr share only,-,0.705753,
 random,4,3,203,51,NRI inland score only,-,0.563209,
 random,4,3,203,51,Random forest,P,0.731424,0.162257
 random,4,3,203,51,Logistic regression,P,0.716589,0.169824
-random,4,3,203,51,Random forest,A,0.792312,0.146984
-random,4,3,203,51,Logistic regression,A,0.773478,0.157124
-random,4,3,203,51,Random forest,B,0.783669,0.146884
-random,4,3,203,51,Logistic regression,B,0.779928,0.156107
+random,4,3,203,51,Random forest,A,0.792183,0.146984
+random,4,3,203,51,Logistic regression,A,0.773478,0.157129
+random,4,3,203,51,Random forest,B,0.783669,0.146925
+random,4,3,203,51,Logistic regression,B,0.779928,0.156112
 random,4,4,203,51,FEMA 100-yr share only,-,0.690402,
 random,4,4,203,51,NRI inland score only,-,0.605392,
 random,4,4,203,51,Random forest,P,0.621388,0.187657
 random,4,4,203,51,Logistic regression,P,0.552761,0.203468
-random,4,4,203,51,Random forest,A,0.704334,0.166407
-random,4,4,203,51,Logistic regression,A,0.644092,0.182646
-random,4,4,203,51,Random forest,B,0.694659,0.168151
-random,4,4,203,51,Logistic regression,B,0.636868,0.184562
+random,4,4,203,51,Random forest,A,0.704205,0.166404
+random,4,4,203,51,Logistic regression,A,0.644092,0.182647
+random,4,4,203,51,Random forest,B,0.694659,0.168134
+random,4,4,203,51,Logistic regression,B,0.636868,0.184564

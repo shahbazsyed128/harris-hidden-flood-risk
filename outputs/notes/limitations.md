@@ -44,7 +44,7 @@ information and tested as a sensitivity variant. The reasons:
 - The NRI is a **modelled** risk score (expected annual loss combined with social vulnerability and community
   resilience), not observed flooding. In Phase 9 the NRI inland flood score alone separated high-claims tracts
   from the rest only weakly (held-out AUC 0.566 ± 0.058, where 0.5 is chance), and adding it to the model did
-  not improve it. Under claims OR *Very High*, 92,717 of 256,821 parcels (36.1%) would be flagged by the NRI
+  not improve it. Under claims OR *Very High*, 92,717 of 256,820 parcels (36.1%) would be flagged by the NRI
   alone, on modelled national risk rather than local loss history, and the Harvey ratio would fall from 3.72 to 3.14.
   Leaving the NRI out means the flag cannot point to tracts rated risky by a model but without a claims history;
   the map's optional NRI layer shows them.

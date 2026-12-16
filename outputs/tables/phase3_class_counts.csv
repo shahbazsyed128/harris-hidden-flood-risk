@@ -1,7 +1,7 @@
 method,class,parcels,pct_parcels,res_accounts,pct_res_accounts
-interior point,SFHA_100YR,97259,8.19,105035,8.39
-interior point,ZONE_500YR,147874,12.45,156123,12.47
-interior point,MINIMAL,942349,79.36,990806,79.14
-area overlap >= 50%,SFHA_100YR,97759,8.23,105500,8.43
-area overlap >= 50%,ZONE_500YR,148213,12.48,156188,12.48
-area overlap >= 50%,MINIMAL,941510,79.29,990276,79.1
+interior point,SFHA_100YR,97258,8.19,105034,8.39
+interior point,ZONE_500YR,147875,12.45,156124,12.47
+interior point,MINIMAL,942339,79.36,990795,79.14
+area overlap >= 50%,SFHA_100YR,97758,8.23,105499,8.43
+area overlap >= 50%,ZONE_500YR,148214,12.48,156189,12.48
+area overlap >= 50%,MINIMAL,941500,79.29,990265,79.1

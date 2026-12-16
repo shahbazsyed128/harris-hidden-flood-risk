@@ -34,34 +34,34 @@ Residential state classes: `A1, A2, A4, B1, B2, B3, B4, Z1, Z2, Z3, Z4, Z5`.
 | nfip | Harris claims | 170,862 |
 | nfip | claims without censusGeoid | 909 |
 | output | nfip_harris.parquet | 170,862 rows, 3.3 MB |
-| hcad_accounts | accounts | 1,628,431 |
-| hcad_accounts | residential accounts | 1,253,638 |
+| hcad_accounts | accounts | 1,628,427 |
+| hcad_accounts | residential accounts | 1,253,625 |
 | parcels | polygons read | 1,546,850 |
 | parcels | null/empty geometries (dropped) | 0 |
 | parcels | polygons without LOWPARCELID (dropped) | 0 |
 | parcels | HCAD_NUM_1 not found in real_acct | 57 |
-| parcels | LOWPARCELID not found in real_acct | 122 |
+| parcels | LOWPARCELID not found in real_acct | 121 |
 | parcels | unique LOWPARCELID groups | 1,470,272 |
 | parcels | groups with >1 polygon | 5,608 |
-| parcels | residential polygons (before merge) | 1,254,087 |
+| parcels | residential polygons (before merge) | 1,254,078 |
 | parcels | invalid geometries before repair | 9 |
 | parcels | non-polygon geometries converted to polygonal parts | 0 |
 | parcels | invalid geometries after repair | 0 |
-| parcels | multi-polygon groups merged | 2,569 |
+| parcels | multi-polygon groups merged | 2,570 |
 | parcels | residential parcels with area <= 1 m2 (dropped) | 0 |
 | parcels | residential parcels whose interior point is outside Harris County (dropped) | 183 |
-| parcels | RESIDENTIAL PARCELS (final) | 1,187,482 |
-| parcels | residential accounts represented | 1,251,964 |
-| output | parcels_res.parquet | 1,187,482 rows, 165.8 MB |
+| parcels | RESIDENTIAL PARCELS (final) | 1,187,472 |
+| parcels | residential accounts represented | 1,251,953 |
+| output | parcels_res.parquet | 1,187,472 rows, 165.8 MB |
 | parcels | parcels whose geometric centroid falls outside the parcel | 311 |
-| output | parcel_points.parquet | 1,187,482 rows, 66.4 MB |
+| output | parcel_points.parquet | 1,187,472 rows, 66.4 MB |
 
 ## Residential parcels by state class (of the attribute account)
 
 | state_class | parcels |
 |---|---|
-| A1 | 1,153,342 |
-| A2 | 11,932 |
+| A1 | 1,153,334 |
+| A2 | 11,930 |
 | B2 | 9,866 |
 | B1 | 5,734 |
 | A4 | 3,858 |

@@ -13,14 +13,14 @@
 
 | measure | value | note |
 |---|---|---|
-| Residential parcels (Harris County) | 1,187,482.00 |  |
-| Inside SFHA_100YR (interior point) | 97,259.00 | 8.19% of residential parcels |
-| Outside SFHA_100YR | 1,090,223.00 | 91.81% |
-| HIDDEN_RISK parcels | 164,104.00 | 13.82% of all residential; 15.05% of parcels outside the SFHA |
-| HIDDEN_RISK residential accounts (units) | 180,223.00 | of 1,251,964 accounts |
+| Residential parcels (Harris County) | 1,187,472.00 |  |
+| Inside SFHA_100YR (interior point) | 97,258.00 | 8.19% of residential parcels |
+| Outside SFHA_100YR | 1,090,214.00 | 91.81% |
+| HIDDEN_RISK parcels | 164,103.00 | 13.82% of all residential; 15.05% of parcels outside the SFHA |
+| HIDDEN_RISK residential accounts (units) | 180,222.00 | of 1,251,953 accounts |
 | HIDDEN_RISK parcels per SFHA parcel | 1.69 | ratio |
-|   of which in ZONE_500YR | 44,678.00 |  |
-|   of which MINIMAL | 119,426.00 |  |
+|   of which in ZONE_500YR | 44,680.00 |  |
+|   of which MINIMAL | 119,423.00 |  |
 | Claims-density threshold (claims per 1,000 res. parcels, P75) | 203.40 | over tracts with >= 50 residential parcels |
 | Tracts meeting the claims trigger | 255.00 |  |
 | Tracts rated NRI 'Very High' (not part of the definition) | 73.00 | see Phase 6 variants |
@@ -31,8 +31,8 @@
 
 | trigger | class_point | parcels | res_accounts | pct_of_hidden |
 |---|---|---|---|---|
-| claims only | MINIMAL | 119,426 | 132,665 | 72.77 |
-| claims only | ZONE_500YR | 44,678 | 47,558 | 27.23 |
+| claims only | MINIMAL | 119,423 | 132,662 | 72.77 |
+| claims only | ZONE_500YR | 44,680 | 47,560 | 27.23 |
 
 ## NFIP claims by tract type
 
@@ -40,7 +40,7 @@ Shares use all 170,862 Harris County claims (assigned: 169,941).
 
 | tract_type | tracts | res_parcels | claims_all | claims_2000p | bldg_paid_total | pct_of_assigned_claims | pct_of_all_harris_claims | pct_of_claims_2000p |
 |---|---|---|---|---|---|---|---|---|
-| non-SFHA-dominated (> 50% of res. parcels outside SFHA) | 1,014 | 1,123,475 | 132,804.06 | 97,854.90 | 5,109,277,188.0 | 78.15 | 77.73 | 77.39 |
+| non-SFHA-dominated (> 50% of res. parcels outside SFHA) | 1,014 | 1,123,465 | 132,804.06 | 97,854.90 | 5,109,277,188.0 | 78.15 | 77.73 | 77.39 |
 | SFHA-dominated (>= 50% inside SFHA) | 95 | 64,007 | 37,068.13 | 28,573.14 | 1,681,720,184.7 | 21.81 | 21.69 | 22.60 |
 | no residential parcels | 6 | 0 | 68.81 | 20.96 | 5,076,175.9 | 0.04 | 0.04 | 0.02 |
 
@@ -57,7 +57,7 @@ Shares use all 170,862 Harris County claims (assigned: 169,941).
 
 ## Reading the results
 
-- 164,104 residential parcels (15.1% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history. That is 1.69 hidden-risk parcels for every parcel inside the SFHA.
+- 164,103 residential parcels (15.1% of those outside the 100-year floodplain) sit in tracts with a top-quartile claims history. That is 1.69 hidden-risk parcels for every parcel inside the SFHA.
 - 77.7% of all Harris County NFIP claims occurred in tracts where most residential parcels are outside the SFHA, and 53.7% of claims were on policies rated outside the SFHA.
 - Tract-level measures describe the neighborhood, not the individual parcel: a hidden-risk flag means the surrounding tract has a significant flood history or modelled risk, not that the parcel itself has flooded.
 

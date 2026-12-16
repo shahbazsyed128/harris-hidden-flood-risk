@@ -1,6 +1,6 @@
 # Phase 3 - FEMA flood-zone classification of residential parcels
 
-NFHL source: FEMA MSC NFHL_48201C (official) (10,806 polygons). Parcels: 1,187,482 residential (Phase 2). Hazard polygons were cut into 500 m tiles (70,347 tiles).
+NFHL source: FEMA MSC NFHL_48201C (official) (10,806 polygons). Parcels: 1,187,472 residential (Phase 2). Hazard polygons were cut into 500 m tiles (70,347 tiles).
 
 ## Class rules
 
@@ -14,46 +14,46 @@ Hazard polygons by class: {'ZONE_500YR': 5213, 'SFHA_100YR': 4370, 'MINIMAL': 12
 
 | method | class | parcels | pct_parcels | res_accounts | pct_res_accounts |
 |---|---|---|---|---|---|
-| interior point | SFHA_100YR | 97,259 | 8.19 | 105,035 | 8.39 |
-| interior point | ZONE_500YR | 147,874 | 12.45 | 156,123 | 12.47 |
-| interior point | MINIMAL | 942,349 | 79.36 | 990,806 | 79.14 |
-| area overlap >= 50% | SFHA_100YR | 97,759 | 8.23 | 105,500 | 8.43 |
-| area overlap >= 50% | ZONE_500YR | 148,213 | 12.48 | 156,188 | 12.48 |
-| area overlap >= 50% | MINIMAL | 941,510 | 79.29 | 990,276 | 79.1 |
+| interior point | SFHA_100YR | 97,258 | 8.19 | 105,034 | 8.39 |
+| interior point | ZONE_500YR | 147,875 | 12.45 | 156,124 | 12.47 |
+| interior point | MINIMAL | 942,339 | 79.36 | 990,795 | 79.14 |
+| area overlap >= 50% | SFHA_100YR | 97,758 | 8.23 | 105,499 | 8.43 |
+| area overlap >= 50% | ZONE_500YR | 148,214 | 12.48 | 156,189 | 12.48 |
+| area overlap >= 50% | MINIMAL | 941,500 | 79.29 | 990,265 | 79.1 |
 
 ## Interior-point vs area-overlap (>= 50%) method
 
-Agreement: **99.65%** of parcels get the same class. Parcels touching the SFHA at all: 131,057; partly inside the SFHA (0 < share < 1): 51,000. Interior points touching more than one class (on a boundary): 0.
+Agreement: **99.65%** of parcels get the same class. Parcels touching the SFHA at all: 131,055; partly inside the SFHA (0 < share < 1): 50,998. Interior points touching more than one class (on a boundary): 0.
 
 | point \ overlap50 | SFHA_100YR | ZONE_500YR | MINIMAL |
 |---|---|---|---|
-| SFHA_100YR | 96,527 | 628 | 104 |
-| ZONE_500YR | 1,144 | 146,085 | 645 |
-| MINIMAL | 88 | 1,500 | 940,761 |
+| SFHA_100YR | 96,526 | 628 | 104 |
+| ZONE_500YR | 1,144 | 146,086 | 645 |
+| MINIMAL | 88 | 1,500 | 940,751 |
 
 ## Area-overlap classes at other thresholds
 
 | threshold | SFHA_100YR | ZONE_500YR | MINIMAL |
 |---|---|---|---|
-| 0.01 | 126,464 | 151,182 | 909,836 |
-| 0.1 | 116,590 | 149,660 | 921,232 |
-| 0.25 | 106,845 | 148,893 | 931,744 |
-| 0.5 | 97,759 | 148,213 | 941,510 |
-| 0.75 | 93,191 | 146,538 | 947,753 |
+| 0.01 | 126,462 | 151,184 | 909,826 |
+| 0.1 | 116,589 | 149,661 | 921,222 |
+| 0.25 | 106,844 | 148,894 | 931,734 |
+| 0.5 | 97,758 | 148,214 | 941,500 |
+| 0.75 | 93,190 | 146,539 | 947,743 |
 
 ## Parcels by mapped zone (interior-point method)
 
 | class_point | zone_point | ZONE_SUBTY | parcels |
 |---|---|---|---|
-| MINIMAL | X | AREA OF MINIMAL FLOOD HAZARD | 934,575 |
-| ZONE_500YR | X | 0.2 PCT ANNUAL CHANCE FLOOD HAZARD | 147,874 |
+| MINIMAL | X | AREA OF MINIMAL FLOOD HAZARD | 934,565 |
+| ZONE_500YR | X | 0.2 PCT ANNUAL CHANCE FLOOD HAZARD | 147,875 |
 | SFHA_100YR | AE |  | 88,581 |
 | SFHA_100YR | AE | FLOODWAY | 4,178 |
 | MINIMAL | AREA NOT INCLUDED |  | 3,818 |
 | MINIMAL | <no mapped hazard> |  | 3,797 |
 | SFHA_100YR | A |  | 1,989 |
 | SFHA_100YR | AO |  | 1,755 |
-| SFHA_100YR | VE |  | 743 |
+| SFHA_100YR | VE |  | 742 |
 | MINIMAL | X | AREA WITH REDUCED FLOOD RISK DUE TO LEVEE | 159 |
 | SFHA_100YR | VE | RIVERINE FLOODWAY SHOWN IN COASTAL ZONE | 13 |
 

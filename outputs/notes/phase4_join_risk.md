@@ -24,8 +24,8 @@ Residential-occupancy claims (codes [1, 2, 3, 11, 12, 13, 14, 15, 16]): 159,715.
 | claims_2000p | 1,109.0 | 114.0 | 185.5 | 0.0 | 18.0 | 49.0 | 124.1 | 282.9 | 1,770.0 |
 | claims_all_per1k | 1,109.0 | 350.1 | 1,437.9 | 0.0 | 35.6 | 99.2 | 245.6 | 639.3 | 32,600.0 |
 | claims_2000p_per1k | 1,109.0 | 262.0 | 1,251.8 | 0.0 | 27.1 | 73.3 | 170.4 | 451.8 | 30,400.0 |
-| bldg_paid_total | 1,109.0 | 6,123,532.3 | 14,800,828.5 | 0.0 | 313,844.2 | 1,371,839.2 | 5,166,101.3 | 15,085,267.4 | 217,241,496.3 |
-| bldg_paid_median | 1,099.0 | 28,325.1 | 44,709.4 | 323.1 | 7,857.0 | 15,521.8 | 31,439.4 | 59,396.3 | 500,000.0 |
+| bldg_paid_total | 1,109.0 | 6,123,532.3 | 14,800,828.4 | 0.0 | 313,844.2 | 1,371,839.2 | 5,166,101.3 | 15,085,267.4 | 217,241,496.3 |
+| bldg_paid_median | 1,099.0 | 28,325.7 | 44,709.2 | 323.1 | 7,857.0 | 15,521.8 | 31,439.4 | 59,396.3 | 500,000.0 |
 
 Claims density quartile cut-points (claims_all_per1k): Q1: 35.6, Q2: 99.2, Q3: 245.6
 
@@ -44,5 +44,5 @@ Tracts without an NRI row: 0.
 
 ## Parcels
 
-Residential parcels: 1,187,482; without a 2020 tract: 0. Each parcel carries its tract's claims metrics and NRI ratings (data/processed/parcels_risk.parquet).
+Residential parcels: 1,187,472; without a 2020 tract: 0. Each parcel carries its tract's claims metrics and NRI ratings (data/processed/parcels_risk.parquet).
 

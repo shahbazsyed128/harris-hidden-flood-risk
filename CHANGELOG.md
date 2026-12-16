@@ -15,6 +15,11 @@ shows it next to the build ID (git commit).
   the SFHA); renter / owner ratio 0.96 -> 1.13. `HiddenRiskRule.use_nri` defaults to False; claims OR NRI variants
   are in `06_sensitivity.py` and the grid's NRI dimension is now none / OR *Very High*. Table of triggers rebuilt
   (main, parcels an NRI trigger would add, old definition).
+- HCAD account table updated to HCAD's 13 December 2026 file (`Real_acct_owner.zip` and `Code_description_real.zip`
+  are published at undated URLs and had been replaced; checksums in `data/download_manifest.csv`, version noted in
+  DATA_SOURCES.md). A few state classes changed: 1,187,472 residential parcels (was 1,187,482), 97,258 in the SFHA,
+  164,103 hidden-risk parcels (was 164,104). Everything rerun; tract-level results (claims threshold, 255 tracts,
+  renters, Harvey ratios) unchanged. The Esri NFHL development copy (never used for published results) was deleted and removed from the manifest.
 - Web map: legend and popup describe the claims history only; the NRI rating is shown "for information, not part
   of the flag", and a new optional layer outlines NRI *Very High* tracts. `meta.json` records `nri_in_definition`.
 

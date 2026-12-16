@@ -58,7 +58,7 @@ Drop in held-out AUC when one predictor is shuffled; mean ± SD over 25 folds. C
 | B | Share of parcels in the FEMA 500-year zone | 0.011 ± 0.013 |
 | B | NRI coastal flood risk score | 0.003 ± 0.005 |
 | B | Share of land < 2 m above nearest stream | 0.002 ± 0.007 |
-| B | Mean height above nearest stream (m) | 0.002 ± 0.008 |
+| B | Mean height above nearest stream (m) | 0.001 ± 0.008 |
 | B | Stream and ditch density (km/km²) | 0.001 ± 0.009 |
 | B | Mean slope (degrees) | 0.001 ± 0.006 |
 | B | Mean impervious surface (%) | 0.000 ± 0.013 |
@@ -95,7 +95,7 @@ Drop in held-out AUC when one predictor is shuffled; mean ± SD over 25 folds. C
 
 ## Map layer
 
-The web map's "Model estimate" layer shows the set-A random-forest probability. For the modelled tracts it is the out-of-fold value averaged over the 5 repeats (no tract is scored by a model that saw it). Tracts with < 50 residential parcels get the prediction of a model fitted on all modelled tracts. Set A is mapped because it does not use the NRI, which the hidden-risk rule already uses.
+The web map's "Model estimate" layer shows the set-A random-forest probability. For the modeled tracts it is the out-of-fold value averaged over the 5 repeats (no tract is scored by a model that saw it). Tracts with < 50 residential parcels get the prediction of a model fitted on all modeled tracts. Set A is mapped because it does not use the NRI, which the hidden-risk rule already uses.
 
 ## Caveats
 
