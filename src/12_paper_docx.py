@@ -284,6 +284,20 @@ def add_front_matter(doc: Document, tpl_path: Path, front: dict) -> None:
         body.insert(i, p)
 
 
+def writable(path: Path) -> Path:
+    """If the file is open in Word (locked), write next to it with a numbered name instead."""
+    candidates = [path] + [path.with_name(f"{path.stem}_{i}{path.suffix}") for i in range(2, 20)]
+    for c in candidates:
+        try:
+            if c.exists():
+                with open(c, "r+b"):
+                    pass
+            return c
+        except PermissionError:
+            print(f"{c.name} is open in another program; trying the next name")
+    sys.exit("all output names are locked: close the open copies in Word")
+
+
 def main() -> int:
     if not DRAFT.exists():
         sys.exit("outputs/paper_draft.md is missing: run src/11_paper.py first")
@@ -293,7 +307,7 @@ def main() -> int:
     ref = template_as_docx(work / "reference.docx")
 
     front, body_md, supp_md = build_markdown(DRAFT.read_text(encoding="utf-8"))
-    out = OUTDIR / "paper_ijgi.docx"
+    out = writable(OUTDIR / "paper_ijgi.docx")
     pypandoc.convert_text(body_md, "docx", format="markdown+pipe_tables+fenced_divs", outputfile=str(out),
                           extra_args=[f"--reference-doc={ref}", f"--resource-path={ROOT}"])
     doc = Document(str(out))
@@ -301,7 +315,7 @@ def main() -> int:
     add_front_matter(doc, ref, front)
     doc.save(str(out))
 
-    supp = OUTDIR / "supplementary.docx"
+    supp = writable(OUTDIR / "supplementary.docx")
     pypandoc.convert_text(supp_md.replace("## Supplementary material", "# Supplementary Materials"), "docx",
                           format="markdown+pipe_tables", outputfile=str(supp), extra_args=[f"--reference-doc={ref}"])
     shutil.rmtree(work)
