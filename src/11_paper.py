@@ -78,7 +78,7 @@ def shift_sub(text: str) -> str:
 
 def discussion() -> tuple[str, str]:
     text = body("discussion.md")
-    text, _, refs = text.partition("## References cited in this section")
+    text, _, refs = text.partition("## References\n")
     refs = refs.split("\n", 1)[1].strip() if refs else ""
     text = re.sub(r"\(`limitations\.md`, section (\d+)\)", r"(Section 4.8.\1)", text)
     text = text.replace("`limitations.md`", "Section 4.8")
