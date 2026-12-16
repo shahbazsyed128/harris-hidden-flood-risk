@@ -82,134 +82,104 @@ does little to separate neighbourhoods within the county.
 
 ## 6. Analysis and sensitivity
 
-`src/05_analysis.py` counts hidden-risk parcels and accounts by trigger and FEMA class, and measures how NFIP
-claims split between tracts where most residential parcels are outside the SFHA and the rest. As an independent,
-claim-level check it also tabulates the flood zone each claimed policy was rated in (`ratedFloodZone`).
+`src/05_analysis.py` counts hidden-risk parcels by trigger and FEMA class and measures how NFIP claims split between
+tracts where most residential parcels are outside the SFHA and the rest. As a claim-level check independent of
+tracts, it also tabulates the flood zone each claimed policy was rated in (`ratedFloodZone`).
 
-`src/06_sensitivity.py` reruns the rule 21 times, changing one parameter at a time: the claims percentile (P66.7,
-P90), the claims measure (since 2000, residential occupancy, per account), the minimum tract size (none, 25, 100),
-the NRI threshold, which triggers are used (claims only, NRI only, both required), and the SFHA test (area overlap
-of ≥ 1%, ≥ 50%, ≥ 75% instead of the interior point).
+`src/06_sensitivity.py` reruns the rule 21 times, changing one parameter at a time:
 
-`src/06_sensitivity_grid.py` crosses the three choices that matter most: claims threshold (P66.7, P75, P90) × NRI
-threshold (*Very High*; *Relatively High* or above) × SFHA test (interior point; ≥ 50% area overlap), 12 runs. The
-script checks that the runs changing a single choice equal the matching rows of the one-at-a-time analysis and stops
-if they differ. The hidden-risk share of residential parcels ranges from 12.9% to 57.7% across the grid, and from
-12.9% to 26.4% when the NRI threshold is *Very High*. The SFHA test hardly matters (≥ 50% overlap instead of the
-interior point: -269 parcels, Jaccard agreement 0.996). Tracts meeting the claims trigger hold 77.7% of the county's
-assigned claims in every run (Table 2).
+- the claims percentile (P66.7, P90);
+- the claims measure (since 2000, residential occupancy, per account);
+- the minimum tract size (none, 25, 100);
+- the NRI threshold;
+- the triggers used (claims only, NRI only, both required);
+- the SFHA test (area overlap of ≥ 1%, ≥ 50% or ≥ 75%).
 
-**Hurricane Harvey validation.** `src/06_validation_harvey.py` asks whether the flag would have pointed to the
-right places before Harvey (landfall 25 August 2017). It rebuilds the claims trigger from claims with `yearOfLoss`
-before 2017 only (same rule and 50-parcel minimum; the P75 threshold becomes 135.9 claims per 1,000 parcels; 255
-tracts, Jaccard agreement 0.771 with the all-years trigger), using the same tract assignment functions as Phase 4. The
-outcome is the 48,993 Harris County claims with `floodEvent` "Hurricane Harvey" (48,977 placed in a tract). Each
-Harvey claim is grouped by `floodZoneCurrent` ("flood zone derived from the FIRM where the insured property is
-currently located"): A or V zones count as SFHA; B, C or X zones count as hidden risk if the claim's tract meets
-the pre-2017 trigger, otherwise as neither. The rate divides by the residential parcels in the same group (today's
-interior-point class). 95% intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825).
-Outside the SFHA, Harvey claims per 1,000 parcels were 55.8 in the pre-2017 hidden-risk group and 15.0 in the rest,
-a rate ratio of **3.72 (95% CI 2.95-4.69)**; inside the SFHA the rate was 260.4. The hidden-risk group holds 14.9%
-of residential parcels outside the SFHA and received 39.5% of the Harvey claims made outside it. Robustness
-variants keep the ratio between 2.97 and 3.93: `ratedFloodZone` instead of the current zone, residential-occupancy
-claims only, thresholds P66.7 and P90, adding the NRI trigger, and only tracts where at least 95% of parcels lie
-on FIRM panels effective before Harvey. A tract-level version that uses no claim flood zone gives 4.78. The
-all-years trigger shown on the map gives 4.97, but it includes Harvey and is reported only to size that circularity.
+`src/06_sensitivity_grid.py` crosses the three choices that matter most in 12 runs: claims threshold (P66.7, P75,
+P90), NRI threshold (*Very High*; *Relatively High* or above) and SFHA test (interior point; ≥ 50% overlap). The
+script checks that runs changing a single choice equal the matching one-at-a-time runs.
 
-**Claims per insured home.** `src/06_policies.py` (optional, OpenFEMA NFIP Redacted Policies v3 [@nfip_policies], 4,952,201 Harris
-records from 2009) counts residential policies in force (`policyCount`, effective date ≤ day < termination date)
-on 25 August 2017, placed in 2020 tracts with the same functions as the claims. Outside the SFHA, flagged tracts had
-270 residential policies per 1,000 parcels and other tracts 137. Harvey claims per 1,000 policies in force were 198
-in the flagged group and 102 in the rest, a ratio of 1.95 (95% CI 1.56-2.41), against 3.72 per parcel; an
-insurance-adjusted trigger (2010-2016 claims per 1,000 policy-years, P75) gives 1.79 (1.44-2.24).
+**Hurricane Harvey validation.** `src/06_validation_harvey.py` asks whether the flag would have pointed to the right
+places before Harvey made landfall on 25 August 2017.
 
-As a claims-independent check, the same groups were compared on the observed flood extent of Copernicus EMS
-activation EMSR229 (COSMO-SkyMed radar, 28 August 2017, 100 m source resolution). Only 1.5% of residential parcels
-fall inside it, 90.6% of those have an HCAD year improved (`yr_impr`) after 2017, and 5 tracts in far west Harris
-County hold 90% of them. Hidden-risk parcels were less often inside the extent than other parcels outside the SFHA
-(ratio 0.04, 95% CI 0.00-0.26). Among parcels improved by 2017 (1,710 inside the extent) the result is inconclusive
-(0.36, 0.00-1.63). The radar layer mostly records flooding of land that was built on after Harvey and that had no
-earlier claims history, so it cannot test the flag for existing homes (Table 3, panel B;
-`outputs/notes/validation.md`).
+- **Trigger.** The claims trigger is rebuilt from claims with `yearOfLoss` before 2017 only, with the same rule,
+  50-parcel minimum and tract assignment.
+- **Outcome.** The outcome is the Harris County claims with `floodEvent` "Hurricane Harvey".
+- **Grouping.** Each Harvey claim is grouped by `floodZoneCurrent`. A or V zones count as SFHA. B, C or X zones count
+  as hidden risk if the claim's tract meets the pre-2017 trigger, otherwise as neither.
+- **Rates and intervals.** Rates divide by the residential parcels in the same group, using today's interior-point
+  class. 95% intervals come from a cluster bootstrap over tracts (2,000 resamples).
+- **Robustness variants:** the rated instead of the current flood zone; residential-occupancy claims only;
+  thresholds P66.7 and P90; adding the NRI trigger; only tracts where at least 95% of parcels lie on FIRM panels
+  effective before Harvey; and a tract-level version that uses no claim flood zone.
 
-A second claims-independent check uses USGS data built from water levels on the ground (Table 3, panel C). The
-USGS inundation polygon for the San Jacinto basin was made by adding each surveyed high-water mark's height above
-ground to a terrain model. Inside its mapped boundary (north Harris; 257,204 residential parcels in 152 tracts, 16
-of them flagged), 201.9 per 1,000 hidden-risk parcels were inside the polygon vs 99.0 per 1,000 other parcels outside
-the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels improved by 2017. County-wide, the
-share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
-(1.98-6.53); within 500 m, 2.79 (1.80-4.18).
+**Insurance take-up.** `src/06_policies.py` uses the OpenFEMA NFIP Redacted Policies v3 [@nfip_policies]: 4,952,201
+Harris County records from 2009 onwards. It counts residential policies in force on 25 August 2017 (effective date ≤
+day < termination date) and places them in tracts with the same functions as the claims. This gives Harvey claims
+per policy in force, and an insurance-adjusted trigger based on 2010-2016 claims per 1,000 policy-years.
 
-**Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots [@hcfcd] to the residential parcels by HCAD account and
-by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them
-leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 256,820 (published
-256,821). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
-to 3.717 (`outputs/notes/buyouts.md`).
+**Independent flood extents.** Three sources use no claims:
+
+- **Copernicus radar.** The Copernicus EMS EMSR229 radar flood extent (COSMO-SkyMed, 28 August 2017, 100 m):
+  whether a parcel's interior point lies inside it, or within 100 m of it.
+- **USGS inundation polygon.** The USGS Harvey inundation polygon for the San Jacinto basin, compared within its
+  mapped boundary.
+- **USGS high-water marks.** Whether a parcel lies within 250 m or 500 m of one of the county's USGS STN Harvey
+  high-water marks.
+
+For the first two sources, the comparison is also repeated for parcels whose HCAD year improved (`yr_impr`) is 2017
+or earlier.
+
+**Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots [@hcfcd] to residential parcels by HCAD account
+and interior point. Only 21 residential parcels match, because most lots are now exempt land. Removing them changes
+the hidden-risk count by one parcel and leaves the claims trigger and the Harvey ratio unchanged.
 
 **Renter extension.** `src/06_renter_exposure.py` joins ACS 2020-2024 table B25003 to the 2020 tracts and compares
-the share of the county's renter and owner households living in tracts that contain at least one hidden-risk
-parcel. Margins of error use the Census Bureau's formulas for sums and proportions; tract renter shares with a
-coefficient of variation above 30% are flagged as unreliable.
+the share of the county's renter and owner households living in tracts with at least one hidden-risk parcel. Margins
+of error follow the Census Bureau's formulas. Tract renter shares with a coefficient of variation above 30% are
+flagged as unreliable.
 
 ## 7. Web map
 
-`src/08_export.py` writes one record per parcel: its polygon, FEMA class, hidden-risk flag, trigger,
-zone label and tract ID, and nothing else (no owner, address or account number). `src/08_tiles.sh` builds
-vector tiles with tippecanoe 2.79.0 into a single PMTiles archive (58.4 MB, 5,150 tiles, zooms 6-15). Parcels
-appear from zoom 12 (only SFHA and hidden-risk parcels at zooms 12-13; all parcels from zoom 14); tracts are a
-separate layer. Tract statistics for the popups are a small JSON file keyed by tract ID.
+`src/08_export.py` writes one record per parcel: its polygon, FEMA class, hidden-risk flag, trigger, zone label and
+tract ID. Owner names, addresses and account numbers are not included. `src/08_tiles.sh` builds vector tiles with
+tippecanoe 2.79.0 into a single PMTiles archive.
 
-The site is static (HTML, CSS and JavaScript with MapLibre GL JS 6.22.0 and the pmtiles 4.5.0 library, both
-vendored, no API keys). It is hosted on GitHub Pages; the tile archive is served from Cloudflare R2, with a copy
-on GitHub Pages used automatically when R2 cannot be reached. The browser fetches only the byte ranges of the
-tiles it needs (HTTP range requests). The basemap is OpenFreeMap (OpenStreetMap data) and address search uses
-Photon (OpenStreetMap). A GitHub Actions workflow rebuilds data, tiles and site from the raw sources and records
-tile statistics (`src/08_tile_stats.py`) and load times (`src/08_measure.mjs`: 5 cold-cache runs in headless
-Chromium on a US runner). Median first load of the first deployed build: map ready 2,558 ms after navigation,
-96 KB of tile data in 7 requests; a jump to street level (zoom 15) was ready in 1,520 ms with 6 tile requests
-(62 KB). With the tract layer off by default (current build), the first load fetches only the archive header
-(1 request, 16 KB). On a phone profile throttled to "Slow 4G" with a 4x slower CPU, the deployed site was ready in
-7.6 s, set mostly by bytes (MapLibre and the basemap); details and accessibility checks (axe-core, keyboard, colour
-contrast) are in `outputs/notes/performance.md`.
+The site is static and needs no API keys. It uses MapLibre GL JS 6.22.0 and the pmtiles 4.5.0 library and is hosted
+on GitHub Pages. The tile archive is served from Cloudflare R2, with a GitHub Pages copy as fallback, and browsers
+fetch only the tile byte ranges they need. The basemap is OpenFreeMap and address search uses Photon (both built on
+OpenStreetMap). A GitHub Actions workflow rebuilds data, tiles and site from the raw sources. It also measures load
+times: 5 cold-cache runs in headless Chromium.
 
-On the map the hidden-risk class is labelled "Elevated tract-level flood history or risk rating (outside FEMA
-100-year floodplain)", because the flag describes the tract and 36.1% of flagged parcels are flagged by the NRI
-rating alone. The parcel layer is on by default; the tract claims, renter and model layers are off. Each parcel popup
-states the FEMA zone, the hidden-risk trigger (claims history, NRI rating, or both), the tract's claims, payments
-and NRI rating, and a plain-language explanation, with the note that tract figures describe the neighbourhood and
-are not an official flood determination. Popups open by click, by keyboard (Enter on the parcel under the centre
-crosshair) and from address search.
+On the map, the hidden-risk class is labelled "Elevated tract-level flood history or risk rating (outside FEMA
+100-year floodplain)", because the flag describes the tract, not the parcel.
 
-## 8. Model estimate (Phase 9, optional)
+## 8. Model estimate
 
-`src/09_ml_optional.py` asks whether public physical data can tell which tracts have a high claims history.
-The unit is the 1,017 tracts with at least 50 residential parcels; the target is the claims trigger of the rule
-(255 positive, 25.1%). Predictors are computed on a 30 m grid in EPSG:3081 and averaged per tract: mean
-elevation, slope, height above the nearest mapped stream (DEM minus the DEM value of the nearest stream cell,
-a simple proxy for HAND, not flow-routed), share of land less than 2 m above the nearest stream, distance to the
-nearest stream, stream and ditch density (NHD StreamRiver, ArtificialPath, CanalDitch, Drainageway and Connector
-lines), mean impervious surface (NLCD 2021), and the shares of the tract's residential parcels in the SFHA and
-the 500-year zone. Three feature sets are compared: **P** (physical predictors only), **A** (P plus the two FEMA
-shares) and **B** (A plus the NRI inland and coastal scores).
+`src/09_ml_optional.py` asks whether public physical data can tell which tracts have a heavy claims history. The
+unit is the 1,017 tracts with at least 50 residential parcels; the target is the rule's claims trigger.
 
-Models are a random forest (500 trees, at least 5 tracts per leaf) and a logistic regression on standardized
-predictors. Validation is **spatial**: tract centroids are grouped into 10 k-means clusters and whole clusters are
-held out (5 folds), repeated with 5 seeds, so a tract is never scored by a model trained on its neighbours.
-Random stratified 5-fold CV is reported only to show the optimism of ignoring spatial structure. AUC, Brier
-score and permutation importance are all computed on held-out folds.
+Predictors are computed on a 30 m grid and averaged per tract:
 
-Under spatial CV the random forest reaches AUC 0.762 ± 0.075 with set A, 0.759 ± 0.076 with set B and
-0.677 ± 0.080 with set P. The SFHA share alone reaches 0.757 ± 0.060 and the NRI inland score alone
-0.566 ± 0.058. Random CV gives 0.79 for the random forest, so ignoring spatial structure overstates skill by
-about 0.03. The web map shows the set-A out-of-fold probability as an optional layer labelled "Model estimate
-(experimental)"; it states that it is an estimate and not an official flood determination.
+- mean elevation and slope;
+- height above the nearest mapped stream (the DEM minus the DEM value of the nearest stream cell; a simple proxy for
+  HAND, not flow-routed);
+- share of land less than 2 m above the nearest stream;
+- distance to the nearest stream;
+- stream and ditch density (NHD lines);
+- mean impervious surface;
+- the shares of the tract's residential parcels in the SFHA and the 500-year zone.
+
+Three feature sets are compared: **P** (physical predictors only), **A** (P plus the two FEMA shares) and **B** (A
+plus the NRI inland and coastal scores).
+
+The models are a random forest (500 trees, at least 5 tracts per leaf) and a logistic regression on standardized
+predictors. Validation is **spatial**: tract centroids are grouped into 10 k-means clusters, and whole clusters are
+held out in 5 folds, repeated with 5 seeds. Random stratified cross-validation is reported only for comparison. AUC,
+Brier score and permutation importance are computed on held-out folds.
 
 ## 9. Reproducibility
 
-Every step is a script; there are no manual GIS steps. Package versions are pinned (`requirements.txt`,
-`requirements.lock`; Python 3.11). Raw files are downloaded by `src/01_download.py`, which records URL, UTC time,
-size and SHA-256 of each file. `make all` (or `python tasks.py all` on Windows) rebuilds every table, figure and
-note of Phases 1-7 and 10 (figures are written byte-identically on reruns); `make ml` adds the optional model (about 16 minutes on a laptop); the GitHub
-Actions workflow `build-site.yml` rebuilds the web map from scratch. The official FEMA NFHL
-product could not be downloaded from the development network (outside the US), so it was fetched by the
-`fetch-nfhl.yml` workflow on a US runner; its SHA-256 is recorded in the manifest.
+Every step is a script; there are no manual GIS steps. Package versions are pinned (Python 3.11). `src/01_download.py`
+records the URL, time, size and SHA-256 checksum of each raw file. `make all` (or `python tasks.py all` on Windows)
+rebuilds every table and figure, and a GitHub Actions workflow rebuilds the web map from scratch.
