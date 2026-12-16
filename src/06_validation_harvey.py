@@ -364,7 +364,7 @@ def main() -> None:
     top_pre = (claims[claims.yearOfLoss < BASE_YEAR].floodEvent.fillna("(no event name)").value_counts().head(3))
     top_pre_txt = "; ".join(f"{k} ({v:,} claims)" for k, v in top_pre.items())
     out = pd.DataFrame(rows)
-    out.to_csv(TABLES / "validation.csv", index=False, float_format="%.4f")
+    out.to_csv(TABLES / "validation.csv", index=False, float_format="%.6f")
     prim = summ[0]
     unassigned = n_harvey_all - hv.w.sum()
     summary = {
@@ -520,10 +520,10 @@ def main() -> None:
          "the `ratedFloodZone` variant shows the effect of using the map the policy was rated on instead.",
          "- **Flood extent.** Two claims-independent outcomes are used: the Copernicus EMSR229 radar delineation, "
          "which under-detects urban and canopy flooding, and the USGS San Jacinto basin inundation polygon and STN "
-         "high-water marks, which cover north Harris (polygon) or are not randomly placed (marks); see above. Other "
-         "public Harvey extents were reviewed and not used: the FEMA 3 m depth grid is about 39 GB and is no longer on "
-         "FEMA's own host; the PRIMo hindcast (doi:10.7280/D1NX1W) was calibrated against NFIP claims, which would make "
-         "the check circular.", ""]
+         "high-water marks, which cover north Harris (polygon) or are not randomly placed (marks); see above. Modeled "
+         "Harvey depth grids were not used; the 3 m PRIMo hindcast for Harris County (doi:10.7280/D1NX1W) had its "
+         "forecasts evaluated against FEMA damage claims (Schubert et al. 2022, doi:10.1029/2021WR031279), so it is "
+         "not fully independent of the claims record.", ""]
     (NOTES / "validation.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     say("wrote validation.csv, validation.md, validation_summary.json")
 

@@ -38,7 +38,7 @@ VARIANTS: list[tuple[str, HiddenRiskRule]] = [
                              density_col="claims_all_per1k_acct")),
     # NRI threshold / triggers
     ("NRI", replace(BASE, name="NRI threshold >= Relatively Moderate", nri_min="Relatively Moderate")),
-    ("NRI", replace(BASE, name="NRI threshold >= Relatively High (original brief)", nri_min="Relatively High")),
+    ("NRI", replace(BASE, name="NRI threshold >= Relatively High (initial threshold)", nri_min="Relatively High")),
     ("NRI", replace(BASE, name="inland NRI rating only (no coastal)", nri_col="IFLD_RISKR")),
     ("triggers", replace(BASE, name="claims trigger only (no NRI)", use_nri=False)),
     ("triggers", replace(BASE, name="NRI trigger only (no claims)", use_claims=False)),
@@ -51,7 +51,7 @@ VARIANTS: list[tuple[str, HiddenRiskRule]] = [
     ("SFHA", replace(BASE, name="SFHA by area overlap >= 75%", sfha_share_min=0.75)),
     # combined candidate definitions (more than one parameter changed)
     ("candidate", replace(BASE, name="claims P90 only (no NRI)", claims_quantile=0.90, use_nri=False)),
-    ("candidate", replace(BASE, name="original brief + area overlap >= 1%", nri_min="Relatively High",
+    ("candidate", replace(BASE, name="initial NRI threshold (>= Relatively High) + area overlap >= 1%", nri_min="Relatively High",
                           sfha_share_min=0.01)),
 ]
 

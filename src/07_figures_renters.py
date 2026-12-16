@@ -77,7 +77,7 @@ def main() -> None:
     rel = res["reliability"]
     cap = (f"**Figure 5.** Renter share of occupied housing units (households) in the {rel['hidden_tracts']} hidden-risk "
            f"census tracts of Harris County, Texas (2020 tracts containing at least one hidden-risk residential parcel, "
-           f"main definition); other tracts in grey. Source: {res['acs']['dataset']}, table B25003 (Tenure). "
+           f"main definition); other tracts in gray. Source: {res['acs']['dataset']}, table B25003 (Tenure). "
            f"Hatched: low-reliability estimate (coefficient of variation of the renter share > 30%; "
            f"{rel['low_reliability_hidden_tracts']} hidden-risk tracts). Hidden-risk tracts hold "
            f"{m['pct_renters_in_hidden']:.1f}% (±{m['pct_renters_in_hidden_moe']:.1f}) of the county's renter households "

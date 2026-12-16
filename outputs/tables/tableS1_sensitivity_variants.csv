@@ -9,7 +9,7 @@ small tracts,min. parcels: 25,252973,21.3,23.2,2.6,-1.5,205.2,97259,77.7
 small tracts,min. parcels: 100,259740,21.9,23.8,2.67,1.1,199.4,97259,77.7
 small tracts,"density per 1,000 res. accounts (option C)",266698,22.5,24.5,2.74,3.8,190.4,97259,77.7
 NRI,NRI threshold >= Relatively Moderate,969860,81.7,89.0,9.97,277.6,203.4,97259,77.7
-NRI,NRI threshold >= Relatively High (original brief),655719,55.2,60.1,6.74,155.3,203.4,97259,77.7
+NRI,NRI threshold >= Relatively High (initial threshold),655719,55.2,60.1,6.74,155.3,203.4,97259,77.7
 NRI,inland NRI rating only (no coastal),256821,21.6,23.6,2.64,0.0,203.4,97259,77.7
 triggers,claims trigger only (no NRI),164104,13.8,15.1,1.69,-36.1,203.4,97259,77.7
 triggers,NRI trigger only (no claims),112359,9.5,10.3,1.16,-56.2,,97259,77.7
@@ -19,4 +19,4 @@ SFHA,SFHA by area overlap >= 50%,256552,21.6,23.5,2.62,-0.1,203.4,97759,77.7
 SFHA,SFHA by area overlap >= 1% (any),243262,20.5,22.9,1.92,-5.3,203.4,126464,74.8
 SFHA,SFHA by area overlap >= 75%,258887,21.8,23.7,2.78,0.8,203.4,93191,77.8
 candidate,claims P90 only (no NRI),52129,4.4,4.8,0.54,-79.7,453.3,97259,77.7
-candidate,original brief + area overlap >= 1%,632162,53.2,59.6,5.0,146.1,203.4,126464,74.8
+candidate,initial NRI threshold (>= Relatively High) + area overlap >= 1%,632162,53.2,59.6,5.0,146.1,203.4,126464,74.8

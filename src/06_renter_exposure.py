@@ -205,8 +205,8 @@ def main() -> None:
         "Ratio": [f"{a:.2f} (±{b:.2f})" for a, b in zip(tab.ratio, tab.ratio_moe)],
         "Majority tracts: ratio": [f"{a:.2f} ({n} tracts)" for a, n in zip(tab.majority_ratio, tab.majority_tracts)],
     })
-    md = ["**Table 4.** Renter and owner households in hidden-risk census tracts, Harris County, TX "
-          f"({acs_meta['dataset']}, table B25003). Hidden-risk tract: a 2020 tract containing at least one "
+    md = ["# Table 4. Renter and owner households in hidden-risk census tracts, Harris County, Texas", "",
+          f"{acs_meta['dataset']}, table B25003. Hidden-risk tract: a 2020 tract containing at least one "
           "hidden-risk residential parcel under the given definition. % of county renters (owners) = renter (owner) "
           "households in hidden-risk tracts / all renter (owner) households in the county. Ratio = % of renters / "
           "% of owners (> 1: renters over-represented). ± = 90% margin of error (ACS approximation formulas). "

@@ -225,7 +225,7 @@ def fig3() -> None:
                                        "GitHub Pages: web/"])
     box(27, 17, 72, 15, "5  Browser (home buyer)", [
         "Static site: MapLibre GL JS + pmtiles.js; no server or database.",
-        "Parcels coloured by FEMA class and hidden-risk flag; tract layer with claims density.",
+        "Parcels colored by FEMA class and hidden-risk flag; tract layer with claims density.",
         "Popup (click or keyboard): FEMA zone, which trigger applies, tract claims, NRI rating, limits.",
         "Open basemap (no API key); open geocoder for address search."], accent=True)
     arrow(24.4, 51, 26.6, 51)
@@ -410,14 +410,14 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
          f"a census tract whose NFIP claims per 1,000 residential parcels are in the top quartile (among tracts "
          f"with at least {rule.min_parcels} residential parcels) or whose FEMA National Risk Index flood rating is "
          f"'{rule.nri_min}'. Parcels (interior points) are aggregated to hexagons 1 km across "
-         f"(~{hex_km2:.2f} km²); both panels share one colour scale (capped at the 99th percentile of hexagon "
+         f"(~{hex_km2:.2f} km²); both panels share one color scale (capped at the 99th percentile of hexagon "
          f"counts, {f1['hex_vmax']:.0f} parcels). (c) Parcel-level detail for northeast Houston (box c in a and b; "
          f"{f1['inset_parcels']:,} residential parcels, each drawn at its interior point). Projection EPSG:3081.{prov}", "",
          f"**Figure 2.** Residential parcels by FEMA flood-zone class (interior-point method). Bars outside the "
          f"SFHA are split into hidden-risk parcels and parcels not flagged. Hidden-risk: "
          f"{int(tab.get('hidden', pd.Series(dtype=int)).sum()):,} parcels.{prov}", "",
          "**Figure 3.** Architecture of the reproducible pipeline and the open web map: public data are "
-         "downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarised for the paper and "
+         "downloaded with checksums, processed in Python (GeoParquet, EPSG:3081), summarized for the paper and "
          "exported to vector tiles (PMTiles) served from object storage to a static MapLibre GL JS site. "
          "HCAD, Harris Central Appraisal District; FEMA, Federal Emergency Management Agency; NFHL, National "
          "Flood Hazard Layer; NFIP, National Flood Insurance Program; NRI, National Risk Index; ACS, American "
@@ -426,7 +426,7 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
          "only and compared with the claims tagged \"Hurricane Harvey\". (a) Harvey claims per 1,000 residential "
          "parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by "
          "their current flood zone and 2020 tract). (b) Rate ratio, hidden-risk vs not flagged, for the primary "
-         f"classification ({f4['ratio']:.2f}) and robustness variants; grey: the all-years trigger used on the map, "
+         f"classification ({f4['ratio']:.2f}) and robustness variants; gray: the all-years trigger used on the map, "
          "which includes Harvey (circular, for reference). Whiskers: 95% intervals from a cluster bootstrap over "
          "tracts.", ""]
     (FIG / "captions.md").write_text("\n".join(L) + "\n", encoding="utf-8")

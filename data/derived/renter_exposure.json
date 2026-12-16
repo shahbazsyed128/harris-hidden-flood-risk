@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
- "commit": "07aab9d",
- "built_utc": "2026-12-15T08:46:15+00:00",
+ "version": "1.1.0",
+ "commit": "4a748ba",
+ "built_utc": "2026-12-16T13:42:33+00:00",
  "nfhl_source": "FEMA MSC NFHL_48201C (official)",
  "nfhl_official": true,
  "acs": {
@@ -359,7 +359,7 @@
   },
   {
    "group": "NRI",
-   "variant": "NRI threshold >= Relatively High (original brief)",
+   "variant": "NRI threshold >= Relatively High (initial threshold)",
    "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')",
    "tracts": 579,
    "renters_hidden": 425954.0,
@@ -629,7 +629,7 @@
   },
   {
    "group": "candidate",
-   "variant": "original brief + area overlap >= 1%",
+   "variant": "initial NRI threshold (>= Relatively High) + area overlap >= 1%",
    "rule": "NOT (sfha_share >= 1%) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')",
    "tracts": 573,
    "renters_hidden": 421541.0,

@@ -14,5 +14,5 @@ C,"USGS San Jacinto inundation polygon, parcel inside (mapped boundary only; no 
 C,"USGS San Jacinto inundation polygon, parcel inside, yr_impr <= 2017 (mapped boundary only; no claims used)",661.1,203.7,97.1,2.1,1.01-3.98
 C,"USGS STN Harvey high-water marks, parcel within 250 m (no claims used)",28.9,32.7,8.4,3.9,1.98-6.53
 C,"USGS STN Harvey high-water marks, parcel within 250 m, yr_impr <= 2017 (no claims used)",29.2,32.9,9.2,3.58,1.74-6.10
-C,"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",96.8,102.3,36.6,2.79,1.80-4.17
+C,"USGS STN Harvey high-water marks, parcel within 500 m (no claims used)",96.8,102.3,36.6,2.79,1.80-4.18
 C,"USGS STN Harvey high-water marks, parcel within 500 m, yr_impr <= 2017 (no claims used)",99.4,103.7,39.4,2.64,1.69-3.82

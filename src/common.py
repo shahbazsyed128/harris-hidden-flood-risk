@@ -41,7 +41,7 @@ class HiddenRiskRule:
     claims_quantile: float = 0.75             # top quartile
     min_parcels: int = 50
     nri_col: str = "nri_flood_rating"
-    # Main definition chosen after Phase 6: NRI "Very High" (the brief's original ">= Relatively High" flagged
+    # Main definition chosen after Phase 6: NRI "Very High" (the initial ">= Relatively High" threshold flagged
     # 55% of residential parcels because most Harris tracts rate high nationally; kept as a Phase 6 variant).
     nri_min: str = "Very High"
     use_claims: bool = True
@@ -102,15 +102,21 @@ def apply_rule(parcels: pd.DataFrame, tracts: pd.DataFrame, rule: HiddenRiskRule
 
 def md_table(df: pd.DataFrame) -> list[str]:
     out = ["| " + " | ".join(map(str, df.columns)) + " |", "|" + "---|" * len(df.columns)]
+
+    def places(col) -> int:  # decimals a float column actually carries (at most 2): 13.0 is not shown as 13.00
+        v = pd.to_numeric(col, errors="coerce").dropna()
+        return 1 if len(v) and bool(np.allclose(v, v.round(1))) else 2
+
+    nd = [places(df[c]) if pd.api.types.is_float_dtype(df[c]) else 2 for c in df.columns]
     for r in df.itertuples(index=False):
         cells = []
-        for v in r:
+        for v, d in zip(r, nd):
             if isinstance(v, (bool, np.bool_)):
                 cells.append(str(v))
             elif isinstance(v, (int, np.integer)):
                 cells.append(f"{v:,}")
             elif isinstance(v, (float, np.floating)):
-                cells.append("" if np.isnan(v) else f"{v:,.2f}")
+                cells.append("" if np.isnan(v) else f"{v:,.{d}f}")
             else:
                 cells.append(str(v))
         out.append("| " + " | ".join(cells) + " |")

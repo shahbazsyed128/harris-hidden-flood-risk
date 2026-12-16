@@ -18,7 +18,7 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 | small tracts | min. parcels: 100 | 259,740 | 21.87 | 23.82 | 2.67 | 1.14 | 199.41 | 248 | 73 | 97,259 | 77.73 |
 | small tracts | density per 1,000 res. accounts (option C) | 266,698 | 22.46 | 24.46 | 2.74 | 3.85 | 190.36 | 255 | 73 | 97,259 | 77.73 |
 | NRI | NRI threshold >= Relatively Moderate | 969,860 | 81.67 | 88.96 | 9.97 | 277.64 | 203.42 | 255 | 876 | 97,259 | 77.73 |
-| NRI | NRI threshold >= Relatively High (original brief) | 655,719 | 55.22 | 60.15 | 6.74 | 155.32 | 203.42 | 255 | 476 | 97,259 | 77.73 |
+| NRI | NRI threshold >= Relatively High (initial threshold) | 655,719 | 55.22 | 60.15 | 6.74 | 155.32 | 203.42 | 255 | 476 | 97,259 | 77.73 |
 | NRI | inland NRI rating only (no coastal) | 256,821 | 21.63 | 23.56 | 2.64 | 0.00 | 203.42 | 255 | 73 | 97,259 | 77.73 |
 | triggers | claims trigger only (no NRI) | 164,104 | 13.82 | 15.05 | 1.69 | -36.10 | 203.42 | 255 | 0 | 97,259 | 77.73 |
 | triggers | NRI trigger only (no claims) | 112,359 | 9.46 | 10.31 | 1.16 | -56.25 |  | 0 | 73 | 97,259 | 77.73 |
@@ -28,7 +28,7 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 | SFHA | SFHA by area overlap >= 1% (any) | 243,262 | 20.49 | 22.93 | 1.92 | -5.28 | 203.42 | 255 | 73 | 126,464 | 74.79 |
 | SFHA | SFHA by area overlap >= 75% | 258,887 | 21.80 | 23.66 | 2.78 | 0.80 | 203.42 | 255 | 73 | 93,191 | 77.79 |
 | candidate | claims P90 only (no NRI) | 52,129 | 4.39 | 4.78 | 0.54 | -79.70 | 453.30 | 102 | 0 | 97,259 | 77.73 |
-| candidate | original brief + area overlap >= 1% | 632,162 | 53.24 | 59.58 | 5.00 | 146.15 | 203.42 | 255 | 476 | 126,464 | 74.79 |
+| candidate | initial NRI threshold (>= Relatively High) + area overlap >= 1% | 632,162 | 53.24 | 59.58 | 5.00 | 146.15 | 203.42 | 255 | 476 | 126,464 | 74.79 |
 
 ## Exact rules
 
@@ -42,7 +42,7 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 - **min. parcels: 100**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 100 res. parcels OR nri_flood_rating >= 'Very High')`
 - **density per 1,000 res. accounts (option C)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k_acct >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
 - **NRI threshold >= Relatively Moderate**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively Moderate')`
-- **NRI threshold >= Relatively High (original brief)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
+- **NRI threshold >= Relatively High (initial threshold)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
 - **inland NRI rating only (no coastal)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR IFLD_RISKR >= 'Very High')`
 - **claims trigger only (no NRI)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels)`
 - **NRI trigger only (no claims)**: `NOT (class_point == SFHA_100YR) AND (nri_flood_rating >= 'Very High')`
@@ -52,5 +52,5 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 - **SFHA by area overlap >= 1% (any)**: `NOT (sfha_share >= 1%) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
 - **SFHA by area overlap >= 75%**: `NOT (sfha_share >= 75%) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
 - **claims P90 only (no NRI)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P90 of tracts with >= 50 res. parcels)`
-- **original brief + area overlap >= 1%**: `NOT (sfha_share >= 1%) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
+- **initial NRI threshold (>= Relatively High) + area overlap >= 1%**: `NOT (sfha_share >= 1%) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
 

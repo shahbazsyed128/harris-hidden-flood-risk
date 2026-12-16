@@ -70,8 +70,8 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   so the interval is wide and nearly reaches 1. It also uses a terrain model, as FEMA studies do. The high-water-mark
   check is county-wide (ratio 3.90 within 250 m) but marks are placed where flooding left evidence that could be
   surveyed, so it measures nearness to recorded flooding rather than flooding.
-- Other public Harvey extents were not usable as a county-wide, independent check: the FEMA 3 m depth grid (about 39 GB) is no longer on FEMA's host, and the PRIMo
-  hindcast was calibrated against NFIP claims.
+- Modeled Harvey depth grids were not used. The 3 m PRIMo hindcast for Harris County (doi:10.7280/D1NX1W) had its
+  forecasts evaluated against FEMA damage claims (Schubert et al. 2022), so it is not fully independent of the claims record.
 
 ## 4. FEMA flood maps are old and incomplete
 

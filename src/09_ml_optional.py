@@ -515,9 +515,9 @@ def write_note(info, d, dropped, thr, auc, imp, coefs, overlap, groups) -> None:
         f"{overlap['positives_in_top_quartile']:.1%}.", "",
         "## Map layer", "",
         f"The web map's \"Model estimate\" layer shows the set-{MAP_SET} random-forest probability. For the "
-        "modelled tracts it is the out-of-fold value averaged over the 5 repeats (no tract is scored by a "
+        "modeled tracts it is the out-of-fold value averaged over the 5 repeats (no tract is scored by a "
         "model that saw it). Tracts with < 50 residential parcels get the prediction of a model fitted on all "
-        "modelled tracts. Set A is mapped because it does not use the NRI, which the hidden-risk rule "
+        "modeled tracts. Set A is mapped because it does not use the NRI, which the hidden-risk rule "
         "already uses.", "",
         "## Caveats", "",
         "- The estimate predicts a tract's past claims history, not the future flood chance of any home.",

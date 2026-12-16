@@ -25,6 +25,8 @@ Tract-level (ecological) result: it says where renter and owner households live 
 
 ## Table 4
 
+ACS 2020-2024 5-year, table B25003. Hidden-risk tract: a 2020 tract containing at least one hidden-risk residential parcel under the given definition. % of county renters (owners) = renter (owner) households in hidden-risk tracts / all renter (owner) households in the county. Ratio = % of renters / % of owners (> 1: renters over-represented). ± = 90% margin of error (ACS approximation formulas). Last column: the same ratio for tracts where >= 50% of residential parcels are hidden risk.
+
 | Definition variant | Hidden-risk tracts | Renter households | Owner households | % of county renters | % of county owners | Ratio | Majority tracts: ratio |
 |---|---|---|---|---|---|---|---|
 | main definition | 283 | 210,225 (±3,832) | 264,865 (±3,709) | 26.4 (±0.4) | 27.5 (±0.3) | 0.96 (±0.02) | 0.94 (231 tracts) |
@@ -37,7 +39,7 @@ Tract-level (ecological) result: it says where renter and owner households live 
 | min. parcels: 100 | 278 | 199,860 (±3,791) | 266,906 (±3,712) | 25.1 (±0.4) | 27.8 (±0.3) | 0.90 (±0.02) | 0.90 (228 tracts) |
 | density per 1,000 res. accounts (option C) | 283 | 200,899 (±3,805) | 269,958 (±3,741) | 25.2 (±0.4) | 28.1 (±0.3) | 0.90 (±0.02) | 0.88 (230 tracts) |
 | NRI threshold >= Relatively Moderate | 884 | 633,776 (±6,720) | 860,253 (±6,960) | 79.6 (±0.5) | 89.5 (±0.3) | 0.89 (±0.01) | 0.87 (814 tracts) |
-| NRI threshold >= Relatively High (original brief) | 579 | 425,954 (±5,596) | 605,949 (±5,885) | 53.5 (±0.5) | 63.0 (±0.4) | 0.85 (±0.01) | 0.82 (517 tracts) |
+| NRI threshold >= Relatively High (initial threshold) | 579 | 425,954 (±5,596) | 605,949 (±5,885) | 53.5 (±0.5) | 63.0 (±0.4) | 0.85 (±0.01) | 0.82 (517 tracts) |
 | inland NRI rating only (no coastal) | 283 | 210,225 (±3,832) | 264,865 (±3,709) | 26.4 (±0.4) | 27.5 (±0.3) | 0.96 (±0.02) | 0.94 (231 tracts) |
 | claims trigger only (no NRI) | 243 | 174,452 (±3,294) | 187,043 (±2,965) | 21.9 (±0.4) | 19.5 (±0.3) | 1.13 (±0.02) | 1.15 (193 tracts) |
 | NRI trigger only (no claims) | 69 | 55,073 (±2,253) | 107,976 (±2,463) | 6.9 (±0.3) | 11.2 (±0.2) | 0.62 (±0.03) | 0.60 (54 tracts) |
@@ -47,5 +49,5 @@ Tract-level (ecological) result: it says where renter and owner households live 
 | SFHA by area overlap >= 1% (any) | 279 | 207,751 (±3,817) | 261,921 (±3,697) | 26.1 (±0.4) | 27.2 (±0.3) | 0.96 (±0.02) | 0.94 (220 tracts) |
 | SFHA by area overlap >= 75% | 285 | 211,936 (±3,848) | 265,676 (±3,711) | 26.6 (±0.4) | 27.6 (±0.3) | 0.96 (±0.02) | 0.94 (232 tracts) |
 | claims P90 only (no NRI) | 93 | 59,690 (±1,924) | 72,102 (±1,789) | 7.5 (±0.2) | 7.5 (±0.2) | 1.00 (±0.04) | 1.00 (61 tracts) |
-| original brief + area overlap >= 1% | 573 | 421,541 (±5,580) | 602,897 (±5,876) | 53.0 (±0.5) | 62.7 (±0.4) | 0.84 (±0.01) | 0.81 (501 tracts) |
+| initial NRI threshold (>= Relatively High) + area overlap >= 1% | 573 | 421,541 (±5,580) | 602,897 (±5,876) | 53.0 (±0.5) | 62.7 (±0.4) | 0.84 (±0.01) | 0.81 (501 tracts) |
 

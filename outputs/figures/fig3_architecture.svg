@@ -238,7 +238,7 @@ z
    </g>
    <g id="text_14">
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 169.110654)">Static site: MapLibre GL JS + pmtiles.js; no server or database.</text>
-    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 177.210654)">Parcels coloured by FEMA class and hidden-risk flag; tract layer with claims density.</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 177.210654)">Parcels colored by FEMA class and hidden-risk flag; tract layer with claims density.</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 185.310654)">Popup (click or keyboard): FEMA zone, which trigger applies, tract claims, NRI rating, limits.</text>
     <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #666666" transform="translate(119.6928 193.410654)">Open basemap (no API key); open geocoder for address search.</text>
    </g>
