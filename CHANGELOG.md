@@ -6,6 +6,10 @@ The version number lives in [`VERSION`](VERSION). The build writes it into `web/
 shows it next to the build ID (git commit).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-16
+Claims per insured home, USGS Harvey checks and a buyout check. The headline results are unchanged.
+
 ### Added
 - Buyouts: `src/06_buyouts.py` with the HCFCD buyout lots (new optional download `hcfcd_buyouts`, a paged ArcGIS
   query that requests only account, program, deed date and outline; Make/tasks target `buyouts`). Outputs

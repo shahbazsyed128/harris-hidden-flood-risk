@@ -17,7 +17,7 @@ Only public data is used. See [DATA_SOURCES.md](DATA_SOURCES.md).
 ORCID [0009-0003-4559-691X](https://orcid.org/0009-0003-4559-691X) ·
 contact via [GitHub](https://github.com/shahbazsyed128)
 
-**Version:** 1.0.1 (see [CHANGELOG.md](CHANGELOG.md)). The web map shows its version and build ID (git commit) in
+**Version:** 1.1.0 (see [CHANGELOG.md](CHANGELOG.md)). The web map shows its version and build ID (git commit) in
 *About the data*.
 
 > **Status:** all 10 phases are done: download, preparation, flood-zone classification, risk join, analysis,
@@ -293,11 +293,11 @@ Cite the version and build you used. The web map's *About the data* dialog shows
 GitHub's *Cite this repository* button reads [CITATION.cff](CITATION.cff).
 
 **Web map**
-> Syed, S. A. (2026). *Hidden flood risk outside the floodplain: Harris County, Texas* [Web map]. Version 1.0.1,
+> Syed, S. A. (2026). *Hidden flood risk outside the floodplain: Harris County, Texas* [Web map]. Version 1.1.0,
 > build `<commit>`. https://shahbazsyed128.github.io/harris-hidden-flood-risk/
 
 **Code**
-> Syed, S. A. (2026). *harris-hidden-flood-risk* (Version 1.0.1) [Computer software]. Zenodo.
+> Syed, S. A. (2026). *harris-hidden-flood-risk* (Version 1.1.0) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.25237213
 
 Archived on Zenodo. **DOI for all versions: [10.5281/zenodo.25237213](https://doi.org/10.5281/zenodo.25237213)** (always resolves to the latest release).
