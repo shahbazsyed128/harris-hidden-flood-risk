@@ -140,6 +140,12 @@ the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels
 share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
 (1.98-6.53); within 500 m, 2.79 (1.80-4.18).
 
+**Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots to the residential parcels by HCAD account and
+by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them
+leaves the threshold and the 255 claims-trigger tracts unchanged and the hidden-risk count at 256,820 (published
+256,821). Adding the 1,238 lots bought out after Harvey back to the Harvey denominators changes the ratio from 3.718
+to 3.717 (`outputs/notes/buyouts.md`).
+
 **Renter extension.** `src/06_renter_exposure.py` joins ACS 2020-2024 table B25003 to the 2020 tracts and compares
 the share of the county's renter and owner households living in tracts that contain at least one hidden-risk
 parcel. Margins of error use the Census Bureau's formulas for sums and proportions; tract renter shares with a

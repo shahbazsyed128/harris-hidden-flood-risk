@@ -1,0 +1,57 @@
+section,measure,value
+lots,buyout lots (PROGRAM LIKE 'BUYOUT%'),4559.0000
+lots,with a 13-digit TAXIDNO,4554.0000
+lots,distinct TAXIDNO,4548.0000
+lots,deed executed before 2017-08-25,3299.0000
+lots,deed executed on or after 2017-08-25,1255.0000
+lots,no DATE_EXE,5.0000
+program,BUYOUT - HMGP,2378.0000
+program,BUYOUT - DISTRICT,855.0000
+program,BUYOUT - CDBG,368.0000
+program,BUYOUT - TSA DISTRICT,299.0000
+program,BUYOUT - PDM,278.0000
+program,BUYOUT - FMAP,175.0000
+program,BUYOUT - SRL,172.0000
+program,BUYOUT - COE,34.0000
+hcad 2026,TAXIDNO found in 2026 accounts,4545.0000
+hcad 2026 state_class,X1,4459.0000
+hcad 2026 state_class,C3,28.0000
+hcad 2026 state_class,C1,26.0000
+hcad 2026 state_class,A1,17.0000
+hcad 2026 state_class,(not found),14.0000
+hcad 2026 state_class,C2,5.0000
+hcad 2026 state_class,J1,2.0000
+hcad 2026 state_class,X3,2.0000
+residential parcels,matched by account,19.0000
+residential parcels,matched by interior point in a lot,19.0000
+residential parcels,matched either way (buyout parcels),21.0000
+buyout parcels by group,SFHA,20.0000
+buyout parcels by group,hidden risk,1.0000
+buyout parcels by group,other outside SFHA,0.0000
+buyout parcels by state_class,A1,18.0000
+buyout parcels by state_class,A2,2.0000
+buyout parcels by state_class,Z4,1.0000
+main rule,residential_parcels: published,1187482.0000
+main rule,residential_parcels: without buyout parcels,1187461.0000
+main rule,hidden_risk_parcels: published,256821.0000
+main rule,hidden_risk_parcels: without buyout parcels,256820.0000
+main rule,pct_hidden: published,21.6274
+main rule,pct_hidden: without buyout parcels,21.6277
+main rule,claims_threshold_per1k: published,203.4204
+main rule,claims_threshold_per1k: without buyout parcels,203.4204
+main rule,tracts_claims_trigger: published,255.0000
+main rule,tracts_claims_trigger: without buyout parcels,255.0000
+main rule,"claims-trigger tracts, Jaccard published vs without",1.0000
+"Harvey, post-Harvey buyout lots added",SFHA: lots added,1182.0000
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, published",260.4181
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, with lots",257.2912
+"Harvey, post-Harvey buyout lots added",hidden risk: lots added,43.0000
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, published",55.8352
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, with lots",55.8205
+"Harvey, post-Harvey buyout lots added",neither: lots added,13.0000
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, published",15.0178
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, with lots",15.0176
+"Harvey, post-Harvey buyout lots added",post-Harvey lots without a 2020 tract,0.0000
+"Harvey, post-Harvey buyout lots added",post-Harvey lots still residential parcels (not added),17.0000
+"Harvey, post-Harvey buyout lots added","ratio hidden / neither, published",3.7179
+"Harvey, post-Harvey buyout lots added","ratio hidden / neither, with lots",3.7170

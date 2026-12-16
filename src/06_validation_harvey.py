@@ -374,6 +374,7 @@ def main() -> None:
         "baseline": f"yearOfLoss < {BASE_YEAR}", "pre2017_threshold_per1k": round(thr_pre, 1),
         "allyears_threshold_per1k": round(thr_all, 1),
         "tracts_triggered_pre2017": int(trig_pre.sum()), "tracts_triggered_allyears": int(trig_all.sum()),
+        "tracts_triggered_pre2017_geoids": sorted(trig_pre.index[trig_pre].astype(str)),
         "trigger_jaccard_pre_vs_allyears": round(agree[0] / agree[1], 3),
         "pct_parcels_on_pre_harvey_panels": round(pct_parcels_pre_panel, 1),
         "variants": summ,

@@ -19,7 +19,10 @@ The two signals behind the hidden-risk flag describe a **census tract**, not a h
   policies, as the denominator, because policy counts by tract are not part of the claims data.
 - **The claims history is long and mixed.** Years of loss run from 1978 to 2026. Some claimed homes have since
   been elevated, bought out or rebuilt, and flood-control projects have changed some areas. The "since 2000"
-  variant changes the hidden-risk count by only -2.7%, but no variant can account for later mitigation.
+  variant changes the hidden-risk count by only -2.7%. Buyouts are checked with the HCFCD buyout lots
+  (`outputs/notes/buyouts.md`): almost all bought-out lots are now exempt and so are not residential parcels; only 21
+  residential parcels match a lot, and removing them changes the hidden-risk count by 1. Elevation and other
+  mitigation of individual homes cannot be checked with public data.
 - **The crosswalk adds uncertainty.** The census vintage of the claims' `censusGeoid` is undocumented and the IDs
   mix 2010 and 2020 tracts. 49,721 claims with 2010 IDs were split over 2020 tracts by residential-parcel shares,
   and 921 claims (0.54%) could not be placed. Assignments of individual claims near changed tract boundaries may

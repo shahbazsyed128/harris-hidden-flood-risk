@@ -7,6 +7,7 @@ Usage:
     python src/01_download.py --nfhl-fallback esri   # see NFHL note below
     python src/01_download.py --only dem nhd nlcd    # Phase 9 (optional model) predictors
     python src/01_download.py --only nfip_policies   # NFIP policies (2.5 GB) for src/06_policies.py
+    python src/01_download.py --only hcfcd_buyouts   # HCFCD buyout lots for src/06_buyouts.py
 
 Every file is written to data/raw/<dataset>/ and logged to data/download_manifest.csv
 (tracked in git) with URL, UTC download time, byte size, SHA-256 and server Last-Modified.
@@ -89,6 +90,16 @@ SOURCES: dict[str, list[dict]] = {
                 "?event=180&states=TX&county=Harris%20County&format=json",
          "file": "stn_hwms_harvey_harris.json"},
     ],
+    # Harris County Flood Control District right-of-way layer, buyout lots only (PROGRAM LIKE 'BUYOUT%'). Paged from
+    # the ArcGIS FeatureServer with a fixed field list: no owner/grantor, deed or legal-description fields are
+    # requested. No licence is stated by HCFCD; used only to identify bought-out lots, and only counts are published
+    # (src/06_buyouts.py). The service is live, so the checksum in the manifest pins the copy used. Checked 2026-12-16.
+    "hcfcd_buyouts": [
+        {"url": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_All_ROW/FeatureServer/0",
+         "file": "hcfcd_buyout_lots.geojson",
+         "arcgis": {"where": "PROGRAM LIKE 'BUYOUT%'",
+                    "fields": "OBJECTID,PROGRAM,TAXIDNO,DATE_EXE,ACQUIRED,HISTORICAL"}},
+    ],
     # ---- Phase 9 (optional model) predictors. URLs checked 2026-12-15.
     # USGS 3DEP 1 arc-second DEM, the four 1x1 degree tiles covering Harris County (29-31 N, 94-96 W).
     # Dated file names under historical/ are fixed snapshots (the current/ copies are replaced in place).
@@ -112,7 +123,7 @@ SOURCES: dict[str, list[dict]] = {
     ],
 }
 # Optional datasets are only downloaded when named with --only (the core pipeline does not need them).
-OPTIONAL = {"dem", "nhd", "nlcd", "nfip_policies"}
+OPTIONAL = {"dem", "nhd", "nlcd", "nfip_policies", "hcfcd_buyouts"}
 
 ESRI_NFHL_LAYER = ("https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/"
                    "USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0")
@@ -251,6 +262,36 @@ def esri_nfhl_fallback(dest: Path) -> dict:
                     "official MSC product unreachable. Not for publication results."}
 
 
+# ---------------------------------------------------------------------------- ArcGIS FeatureServer query
+def arcgis_fetch(layer: str, where: str, fields: str, dest: Path) -> str:
+    """Page a FeatureServer layer (ordered by OBJECTID) to GeoJSON in EPSG:4326 with only `fields`."""
+    s = requests.Session()
+    s.headers["User-Agent"] = USER_AGENT
+    q = f"{layer}/query"
+    n = s.get(q, params={"where": where, "returnCountOnly": "true", "f": "json"}, timeout=120).json()["count"]
+    features, step = [], 1000
+    for off in range(0, n, step):
+        for attempt in range(5):
+            try:
+                r = s.get(q, timeout=300, params={
+                    "where": where, "outFields": fields, "orderByFields": "OBJECTID", "resultOffset": off,
+                    "resultRecordCount": step, "returnGeometry": "true", "outSR": "4326", "geometryPrecision": "7",
+                    "f": "geojson"})
+                r.raise_for_status()
+                features.extend(r.json()["features"])
+                break
+            except (requests.RequestException, KeyError, ValueError) as e:
+                print(f"    offset {off}: retry {attempt + 1} ({e})")
+                time.sleep(5 * (attempt + 1))
+        else:
+            raise RuntimeError(f"ArcGIS query failed at offset {off}")
+    if len(features) != n:
+        raise RuntimeError(f"expected {n} features, got {len(features)}")
+    dest.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
+    print(f"    {n} features")
+    return f"{q}?where={where}&outFields={fields}&orderByFields=OBJECTID&outSR=4326&f=geojson"
+
+
 # ---------------------------------------------------------------------------- main
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -288,7 +329,11 @@ def main(argv: list[str] | None = None) -> int:
             note = ""
             url = item["url"]
             try:
-                headers = stream_download(url, dest)
+                if "arcgis" in item:
+                    url = arcgis_fetch(item["url"], item["arcgis"]["where"], item["arcgis"]["fields"], dest)
+                    headers = {}
+                else:
+                    headers = stream_download(url, dest)
                 check_payload(dest)
                 last_mod = headers.get("Last-Modified", "")
             except Exception as e:  # noqa: BLE001 - report and maybe fall back

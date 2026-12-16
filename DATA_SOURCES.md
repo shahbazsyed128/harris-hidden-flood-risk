@@ -138,6 +138,19 @@ Downloaded with `python src/01_download.py --only dem nhd nlcd` (not part of the
 Reviewed and not used for the validation: FEMA Harvey 3 m flood-depth grid (about 39 GB, original FEMA host gone, available only
 from third-party mirrors); PRIMo hindcast (doi:10.7280/D1NX1W; calibrated against NFIP claims, so circular here).
 
+## 10. Harris County Flood Control District (HCFCD) buyout lots (optional, `src/06_buyouts.py`)
+
+| Item | Value |
+|---|---|
+| Layer | HCFCD right-of-way, ArcGIS FeatureServer: https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_All_ROW/FeatureServer/0 (EPSG:3857, max 2,000 records per request) |
+| Query | `where=PROGRAM LIKE 'BUYOUT%'`, `outFields=OBJECTID,PROGRAM,TAXIDNO,DATE_EXE,ACQUIRED,HISTORICAL`, ordered by `OBJECTID`, `outSR=4326`, GeoJSON, paged 1,000 at a time (`hcfcd_buyout_lots.geojson`, 4,559 lots on 2026-12-16; checksum in the manifest, since the service is live) |
+| Fields used | `TAXIDNO` (13-digit HCAD account of the lot; present on 4,554 lots), `DATE_EXE` (date the deed was executed, epoch ms), `PROGRAM` (buyout program: HMGP, District, CDBG, TSA District, PDM, FMAP, SRL, COE), lot outline |
+| Fields not requested | The layer also holds `GRANTOR` (seller), `GRANTEE`, `LEGAL_DESC`, deed and clerk file references and editor names. They are personal or not needed and are never downloaded. The separate HCFCD Voluntary Buyout Assistance Program layer contains applicant data and is not used. |
+| Use | Match lots to residential parcels by account and by interior point; rerun the main rule and the Harvey denominators without them. Only counts are published. |
+| License | None stated by HCFCD (publicly accessible service). Used with the project owner's approval for identification only; not redistributed. |
+| Not used | OpenFEMA "HMA Mitigated Properties" (retired); its replacement `HmaSubapplicationsProjectSiteInventories` gives ZIP codes only. |
+| Suggested citation | Harris County Flood Control District. *HCFCD_All_ROW* (right-of-way, buyout lots). Retrieved [download date] from https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HCFCD_All_ROW/FeatureServer/0 |
+
 ## Required attribution
 Use these credit lines wherever the map, figures or derived tables are shown. They follow the terms recorded above.
 
@@ -150,6 +163,7 @@ Use these credit lines wherever the map, figures or derived tables are shown. Th
 | Census TIGER/Line | Census tracts: U.S. Census Bureau, TIGER/Line Shapefiles 2020. |
 | Census ACS | Renter and owner households: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, table B25003. This product uses Census Bureau data but is not endorsed or certified by the Census Bureau. |
 | Copernicus EMS (Harvey validation only) | Harvey flood extent: Copernicus Emergency Management Service (© 2017 European Union), EMSR229. |
+| HCFCD (buyout check only) | Buyout lots: Harris County Flood Control District right-of-way layer. |
 | USGS Harvey data (Harvey validation only) | Harvey inundation and high-water marks: U.S. Geological Survey (doi:10.5066/F7VH5N3N; Short-Term Network). |
 | USGS 3DEP, NHD; NLCD (model estimate only) | Model predictors: USGS 3DEP 1 arc-second DEM; USGS National Hydrography Dataset; NLCD 2021 percent impervious (MRLC). |
 | Basemap and search (web map only) | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Search: Photon by komoot (OpenStreetMap data). |

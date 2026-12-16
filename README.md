@@ -161,6 +161,17 @@ filed 1.95 times as many Harvey claims (95% interval 1.56-2.41), against 3.72 pe
 per-parcel signal is insurance, and flagged areas also flooded more per insured home. An insurance-adjusted trigger
 (claims per policy-year, 2010-2016) gives 1.79. Details: [outputs/notes/policies.md](outputs/notes/policies.md).
 
+### Buyouts (HCFCD, optional)
+
+`make buyouts` (or `python tasks.py buyouts`) downloads the buyout lots from the Harris County Flood Control
+District's right-of-way layer (4,559 lots, `PROGRAM` LIKE 'BUYOUT%'; only the account, program, deed date and lot
+outline are requested) and runs `src/06_buyouts.py`. Bought-out lots barely touch the results: 4,459 of them are now
+exempt (HCAD state class X1) and so are not residential parcels. Only 21 residential parcels match a lot (20 in the
+SFHA, 1 hidden risk). Without them the main rule flags 256,820 parcels instead of 256,821, with the same threshold
+and triggered tracts. Adding the 1,238 lots bought out after Harvey back to the Harvey denominators moves the
+hidden / neither ratio from 3.718 to 3.717. The layer is used only to identify lots and is not redistributed (HCFCD
+states no licence). Details: [outputs/notes/buyouts.md](outputs/notes/buyouts.md).
+
 ### Renter exposure (extension)
 Who lives in hidden-risk tracts: renter vs owner households, from ACS 2020-2024 5-year table B25003 (Tenure).
 The hidden-risk definition and every earlier output are unchanged.
@@ -258,6 +269,7 @@ data/derived/                   small derived results that are tracked (renter e
 src/01_download.py              Phase 1: downloads with checksums
 src/01_inspect_raw.py           Phase 1: inventory of the raw data
 src/01_download_acs.py          renter extension: ACS B25003 tenure for Harris tracts
+src/06_buyouts.py               HCFCD buyout lots among the parcels; results without them (optional)
 src/06_policies.py              claims per insured home: NFIP policies, take-up, Harvey claims per policy (optional)
 src/06_validation_harvey.py     Hurricane Harvey validation: pre-2017 trigger vs Harvey claims (Figure 4, Table 3)
 src/06_renter_exposure.py       renter extension: renter vs owner households in hidden-risk tracts

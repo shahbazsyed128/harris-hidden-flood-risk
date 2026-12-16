@@ -7,6 +7,12 @@ shows it next to the build ID (git commit).
 
 ## [Unreleased]
 ### Added
+- Buyouts: `src/06_buyouts.py` with the HCFCD buyout lots (new optional download `hcfcd_buyouts`, a paged ArcGIS
+  query that requests only account, program, deed date and outline; Make/tasks target `buyouts`). Outputs
+  `outputs/tables/buyouts.csv`, `outputs/notes/buyouts.md`, `outputs/buyouts_summary.json`. 21 residential parcels
+  match a lot; without them 256,820 hidden-risk parcels (published 256,821), triggers unchanged; Harvey ratio with
+  post-Harvey buyout lots added back 3.717 (published 3.718). `validation_summary.json` now lists the pre-2017
+  triggered tracts. README, DATA_SOURCES (section 10, attribution), methods and limitations updated.
 - USGS Harvey checks in `src/06_validation_harvey.py` (no claims used): parcels inside the USGS San Jacinto basin
   inundation polygon (doi:10.5066/F7VH5N3N) within its mapped boundary, and parcels within 250 m / 500 m of the 586
   USGS STN Harvey high-water marks in Harris County. New core download `usgs_harvey` (`San_Jacinto.zip`,
