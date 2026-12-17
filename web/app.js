@@ -330,7 +330,7 @@ function explanation(p, t) {
 
 function popupHtml(p, t) {
   const color = p.c === 0 ? COLORS.sfha : p.h === 1 ? COLORS.hidden : COLORS.other;
-  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Heavy tract-level flood-claims history (outside FEMA 100-year floodplain)" : "Outside the floodplain";
+  const head = p.c === 0 ? "Inside the 100-year floodplain" : p.h === 1 ? "Elevated tract-level flood history (outside FEMA 100-year floodplain)" : "Outside the floodplain";
   const tractRows = t ? `
       <dt>Flood claims in tract</dt><dd>${fmt(t.claims)} since 1978 · ${fmt(t.claims_2000)} since 2000</dd>
       <dt>Claims per 1,000 homes</dt><dd>${fmt(t.per1k)} (county top-quarter threshold ${fmt(threshold)})</dd>
