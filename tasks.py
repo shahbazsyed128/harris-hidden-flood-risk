@@ -32,7 +32,7 @@ TASKS: dict[str, list[list[str]]] = {
     "facts": [[PY, "src/10_facts.py"]],
     "mldata": [[PY, "src/01_download.py", "--only", "dem", "nhd", "nlcd"]],
     "ml": [[PY, "src/01_download.py", "--only", "dem", "nhd", "nlcd"], [PY, "src/09_ml_optional.py"],
-           [PY, "src/09_ml_harvey.py"]],
+           [PY, "src/09_ml_harvey.py"], [PY, "src/09_capture_curve.py"]],
     "policies": [[PY, "src/01_download.py", "--only", "nfip_policies"], [PY, "src/06_policies.py"]],
     "buyouts": [[PY, "src/01_download.py", "--only", "hcfcd_buyouts"], [PY, "src/06_buyouts.py"]],
     "reservoirs": [[PY, "src/01_download.py", "--only", "reservoirs"], [PY, "src/06_reservoirs.py"]],

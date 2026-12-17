@@ -30,7 +30,7 @@ def md_table(df: pd.DataFrame) -> list[str]:
 
 def triggers() -> None:
     """Main definition (claims trigger) by FEMA class, and the parcels an NRI 'Very High' trigger would add
-    (the definition used before December 2026), both from the shared rule engine (src/common.py)."""
+    (the alternative definition), both from the shared rule engine (src/common.py)."""
     import sys
     from dataclasses import replace
     sys.path.insert(0, str(ROOT / "src"))
@@ -43,7 +43,7 @@ def triggers() -> None:
     thr = a.attrs["claims_threshold"]
     groups = [("Main definition: claims trigger", a.hidden_risk),
               ("Added by an NRI Very High trigger (not flagged)", b.hidden_risk & ~a.hidden_risk),
-              ("Claims OR NRI Very High (definition before December 2026)", b.hidden_risk)]
+              ("Claims OR NRI Very High (alternative definition)", b.hidden_risk)]
     rows = []
     for label, m in groups:
         cls = a.loc[m, "class_point"]
@@ -100,7 +100,8 @@ SCRIPTS = [
     ("05_analysis.py", "Hidden-risk counts by FEMA class; where claims fall", "outputs/key_findings.json"),
     ("06_sensitivity.py, 06_sensitivity_grid.py", "One-parameter variants; 12-run grid",
      "outputs/tables/phase6_sensitivity.csv, sensitivity.csv"),
-    ("06_validation_harvey.py", "Hurricane Harvey test: claims, Copernicus, USGS", "outputs/validation_summary.json"),
+    ("06_validation_harvey.py", "Hurricane Harvey test: claims (incl. housing stock as of 2017, older claims only), "
+     "Copernicus, USGS", "outputs/validation_summary.json"),
     ("06_policies.py", "Policies in force at landfall; claims per insured home", "outputs/tables/policies.csv"),
     ("06_buyouts.py", "HCFCD buyout lots matched to parcels", "outputs/buyouts_summary.json"),
     ("06_reservoirs.py", "Copernicus extent tested against the Addicks and Barker Harvey pools (Figure S3)",
@@ -111,6 +112,8 @@ SCRIPTS = [
     ("08_export.py, 08_tiles.sh", "Web export and PMTiles vector tiles", "web/data/"),
     ("09_ml_optional.py", "Model estimate with spatial cross-validation", "outputs/tables/phase9_*.csv"),
     ("09_ml_harvey.py", "Harvey test of the model estimate (trained on pre-2017 claims)", "outputs/ml_harvey_summary.json"),
+    ("09_capture_curve.py", "Harvey capture curves: the flag's score against simple baselines (Figure 6, Table 5)",
+     "outputs/capture_summary.json"),
     ("10_facts.py", "Facts quoted in the limitations", "outputs/tables/phase10_facts.json"),
 ]
 

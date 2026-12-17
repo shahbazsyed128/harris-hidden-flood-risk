@@ -1,0 +1,3 @@
+# Figure caption (capture curves)
+
+**Figure 6.** Capture curves for Hurricane Harvey NFIP claims outside the SFHA. Tracts with at least 50 residential parcels are ranked by each score, from the highest; the curve gives the cumulative share of residential parcels outside the SFHA (x) against the cumulative share of Harvey claims outside the SFHA (y). The dot marks the pre-2017 hidden-risk flag. Legend: share of claims captured at the flag's share of parcels, and the area under the curve (0.5 for random order). The model estimate is out-of-fold under spatial cross-validation (Supplementary Text S1). 95% intervals: Table 5.

@@ -291,6 +291,12 @@ terrain, streams, impervious and FEMA map; 0.677 without the FEMA map; the SFHA 
 of tracts had 1.71 times as many Harvey claims per home outside the SFHA as the other tracts (95% CI 1.24-2.32),
 against 3.72 for the pre-2017 claims flag. Details: [outputs/notes/phase9_ml_harvey.md](outputs/notes/phase9_ml_harvey.md).
 
+`src/09_capture_curve.py` compares ranking scores on the same test: tracts are added from the highest score down and
+the cumulative share of Harvey claims outside the SFHA is traced against the share of parcels outside it. At the
+flag's 14.9% of parcels, pre-2017 claims capture 39.7% of those claims (95% CI 34.1-45.5); the 500-year-zone share,
+stream distance, NRI score and model estimate capture 13.7-28.4%. Details:
+[outputs/notes/capture_curve.md](outputs/notes/capture_curve.md).
+
 The web map shows the out-of-fold estimate as **Model estimate (experimental)**, off by default and labelled as an
 estimate, not an official determination. The estimates are committed in `data/derived/ml_estimate.csv`, so the
 web build does not re-run the model.
@@ -311,6 +317,7 @@ src/07_figures_renters.py       renter extension: Figure 5
 src/02_prepare.py ... 09_*.py   Phases 2-9
 src/09_ml_optional.py           Phase 9: tract model estimate (spatial CV, AUC, permutation importance)
 src/09_ml_harvey.py             Phase 9: Harvey test of the model estimate (trained on pre-2017 claims)
+src/09_capture_curve.py         Harvey capture curves: the flag's score vs simple ranking baselines
 src/10_facts.py                 Phase 10: facts for the write-up (FEMA map panel dates, claims years)
 src/08_export.py                Phase 8: web data (FlatGeobuf, tracts.json, meta.json)
 src/08_tiles.sh                 Phase 8: vector tiles (tippecanoe -> PMTiles)

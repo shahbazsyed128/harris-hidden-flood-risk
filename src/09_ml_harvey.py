@@ -24,7 +24,8 @@ the FEMA zone shares use today's effective maps, as in the flag's
 own test.
 
     python src/09_ml_harvey.py      (needs Phase 4 outputs and data/processed/ml_tracts.parquet from Phase 9)
-Outputs: outputs/tables/phase9_ml_harvey.csv, outputs/ml_harvey_summary.json, outputs/notes/phase9_ml_harvey.md
+Outputs: outputs/tables/phase9_ml_harvey.csv, outputs/ml_harvey_summary.json, outputs/notes/phase9_ml_harvey.md,
+         data/processed/ml_harvey_oof.parquet (out-of-fold estimates per tract, for src/09_capture_curve.py)
 """
 from __future__ import annotations
 
@@ -48,6 +49,7 @@ def load(name: str, file: str):
 V = load("validation_harvey", "06_validation_harvey.py")
 M = load("ml_optional", "09_ml_optional.py")
 SETS = {"P": M.FEATURE_SETS["P"], "A": M.FEATURE_SETS["A"]}
+OOF_FILE = PROCESSED / "ml_harvey_oof.parquet"
 SET_LABEL = {"P": "physical predictors (set P)", "A": "physical predictors + FEMA zone shares (set A)"}
 
 
@@ -101,6 +103,9 @@ def main() -> None:
     xy = np.column_stack([cent.x, cent.y])
     print(f"modelled tracts: {len(d)} ({int(y.sum())} meet the pre-2017 trigger, threshold {thr_pre:.1f})", flush=True)
     oof = oof_estimates(d, xy, y)
+    # saved for the capture curves (src/09_capture_curve.py)
+    pd.DataFrame({"GEOID": d.GEOID.values, "oof_rf_P": oof["P"], "oof_rf_A": oof["A"], "target_pre2017": y}
+                 ).to_parquet(OOF_FILE, index=False)
 
     scores = {f"model, {SET_LABEL[s]}": pd.Series(oof[s], index=d.GEOID.values) for s in SETS}
     scores["SFHA share alone (no model)"] = pd.Series(d.sfha_share.values, index=d.GEOID.values)
