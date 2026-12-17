@@ -200,17 +200,21 @@ def checks() -> list[tuple[str, str]]:
     # revision 2: housing stock as of 2017, older claims only (validation_summary.json)
     def ci(v):
         return f"{_r(v['ratio_hidden_neither'], 2)} ({_r(v['ratio_ci95'][0], 2)}-{_r(v['ratio_ci95'][1], 2)})"
-    st = next(v for k, v in var.items() if k.startswith("A, parcels improved by 2017 (trigger and rates"))
-    so = next(v for k, v in var.items() if k.startswith("A, parcels improved by 2017 (rates only"))
+    st = next(v for k, v in var.items() if k.startswith("A, today's parcels (trigger and rates"))
+    so = next(v for k, v in var.items() if k.startswith("A, today's parcels in the rates only"))
     e15 = var["A, trigger from claims before 2015"]
     e10 = var["A, trigger from claims before 2010"]
-    out += [(ci(st), "validation housing stock 2017 (trigger and rates)"),
-            (ci(so), "validation housing stock 2017 (rates only)"),
+    out += [(ci(a), "validation primary (housing stock as of 2017)"),
+            (ci(st), "validation today's parcels (trigger and rates)"),
+            (ci(so), "validation today's parcels (rates only)"),
             (ci(e15), "validation trigger from claims before 2015"), (ci(e10), "validation trigger from claims before 2010"),
-            (f"Jaccard {_r(vs['stock_2017']['excl_missing']['jaccard_with_pre2017'], 3)}", "stock-2017 trigger agreement"),
+            (f"agreement {_r(vs['trigger_jaccard_pre_vs_allyears'], 3)}", "primary trigger agreement with all-years"),
             (f"Jaccard {_r(vs['early_trigger']['2015']['jaccard_with_pre2017'], 3)}", "pre-2015 trigger agreement"),
             (f"{vs['yr_impr']['improved_after_2017']:,} homes", "parcels improved after 2017"),
-            (_r(st["pct_outside_parcels_in_hidden"], 1) + "% of parcels outside", "stock-2017 flagged share")]
+            (f"{vs['yr_impr']['parcels_2017']:,}", "housing stock as of 2017"),
+            (_r(vs["pre2017_threshold_per1k"], 1), "pre-2017 threshold"),
+            (_r(u["inside"]["ratio_hidden_neither"], 2) + f" ({_r(u['inside']['ratio_ci95'][0], 2)}-{_r(u['inside']['ratio_ci95'][1], 2)})",
+             "USGS polygon ratio with CI")]
     # revision 2: capture curves (capture_summary.json)
     cs = _j("outputs", "capture_summary.json")
     cm = {m["key"]: m for m in cs["methods"]}
@@ -251,7 +255,10 @@ STALE = ["26.4% to 12.9%", "(56.2%)", "1.80-4.17", "far west Harris",  # values 
          "2.6 homes for every", "ratio of 0.96 (±0.02)", "or a *Very High* NRI",
          # revision 2: revision-history wording and the old map label
          "before December 2026", "definition first planned", "initial threshold", "study plan also used",
-         "or risk rating (outside", "across the six variants", "across seven variants", "Heavy tract-level"]
+         "or risk rating (outside", "across the six variants", "across seven variants", "Heavy tract-level",
+         # headline rebase to the 2017 housing stock (17 Dec 2026)
+         "2.95-4.69", "1.56-2.41", "3.7 times", "14.9%", "39.5%", "39.7%", "1.02-3.82", "1.24-2.32",
+         "nearly reaches 1", "16 tracts are flagged"]
 
 
 def main() -> int:
