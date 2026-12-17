@@ -1,6 +1,6 @@
 # Table 2. Sensitivity of the hidden-risk count (12-run grid)
 
-Every combination of claims threshold, NRI trigger (none in the main definition, or OR NRI Very High as before December 2026) and SFHA test; all else as in the main definition. Source: `outputs/tables/sensitivity.csv` (src/06_sensitivity_grid.py). One-parameter variants: Table S1.
+Every combination of claims threshold, NRI trigger (none in the main definition, or OR NRI Very High, the alternative definition) and SFHA test; all else as in the main definition. Source: `outputs/tables/sensitivity.csv` (src/06_sensitivity_grid.py). One-parameter variants: Table S1.
 
 | Claims threshold | NRI trigger | SFHA test | Hidden-risk parcels | % of residential | % of non-SFHA | Change vs main (%) | Agreement with main (Jaccard) | Claims threshold (per 1,000) | Tracts: claims trigger | Tracts: NRI trigger |
 |---|---|---|---|---|---|---|---|---|---|---|

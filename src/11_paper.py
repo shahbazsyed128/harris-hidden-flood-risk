@@ -106,14 +106,15 @@ def ai_block(name: str) -> str:
 
 
 FIG_FILES = {1: "fig1_map_sfha_vs_hidden", 2: "fig2_parcels_by_class", 3: "fig3_architecture",
-             4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden"}
+             4: "fig4_harvey_validation", 5: "fig5_renter_share_hidden", 6: "fig6_capture_curve"}
+MODEL_TABLE = 7   # the model table's number in the main-text version (Table S3 in the default build)
 SUPP_FILES = {"S1": "phase9_ml_importance", "S2": "phase9_ml_estimate_map", "S3": "figS3_reservoirs"}
 
 
 def captions() -> str:
     """Captions with the figure file in a trailing comment, e.g. '<!-- file: fig3_architecture -->'."""
     out = []
-    for name in ("captions.md", "captions_renters.md"):
+    for name in ("captions.md", "captions_renters.md", "captions_capture.md"):
         for line in (FIGS / name).read_text(encoding="utf-8").splitlines():
             if line.startswith("**Figure"):
                 out.append(line)
@@ -164,9 +165,12 @@ def table(name: str) -> str:
 
 
 # Paper table numbers, in order of first citation in the main text (MDPI). The section drafts cite these numbers.
-TABLE_FILES = [(1, "table1_key_findings.md"), (2, "table_triggers.md"), (3, "table2_sensitivity.md"),
-               (4, "table3_validation.md"), (5, "table4_renter_exposure.md"), (6, "table_model_auc.md")]
+TABLE_FILES = [(1, "table1_key_findings.md"), (2, "table_triggers.md"), (3, "table2_sensitivity_main.md"),
+               (4, "table3_validation.md"), (5, "table_capture.md"), (6, "table4_renter_exposure_main.md"),
+               (MODEL_TABLE, "table_model_auc.md")]
+# S3 (the model table) is appended after these in the default build; S4 and S5 are the full versions of Tables 3 and 6
 SUPP_TABLES = [("S1", "tableS1_sensitivity_variants.md"), ("S2", "tableS2_scripts.md")]
+SUPP_TABLES_AFTER = [("S4", "table2_sensitivity.md"), ("S5", "table4_renter_exposure.md")]
 
 
 CODE_SOURCE = re.compile(r" Source: `[^`]+`(?: \([^)]*\))?(?:; [^`]*`[^`]+`)?\.")
@@ -212,7 +216,8 @@ def model_to_supplement(text: str) -> tuple[str, str]:
     supp = "### Supplementary Text S1. Model estimate\n\n" + "\n\n".join(blocks)
     supp = ref.sub(lambda m: f"Section {new.get(m.group(1), m.group(1))}" if m.group(1) not in removed
                    else f"Section {m.group(1)}", supp)
-    return text.replace("(Table 6)", "(Table S3)"), supp.replace("Table 6", "Table S3")
+    return (text.replace(f"(Table {MODEL_TABLE})", "(Table S3)"),
+            supp.replace(f"Table {MODEL_TABLE}", "Table S3"))
 
 
 def data_citations() -> str:
@@ -303,17 +308,19 @@ def main() -> None:
     out = OUT
     if "--model-in-main" not in sys.argv:
         text, supp = model_to_supplement(text)
-        # the model table moves from the main tables (Table 6) to the end of the supplementary tables (Table S3)
-        k = text.index("### Table 6.")
+        # the model table moves from the main tables (Table 7) to the supplementary tables (Table S3)
+        k = text.index(f"### Table {MODEL_TABLE}.")
         table6 = text[k:text.index("## Supplementary material")].strip()
         text = text[:k].rstrip() + "\n\n" + text[text.index("## Supplementary material"):]
         text = text.replace("## Supplementary material\n\n", "## Supplementary material\n\n" + supp + "\n\n")
-        text = text.rstrip() + "\n\n" + table6.replace("### Table 6.", "### Table S3.") + "\n"
+        text = text.rstrip() + "\n\n" + table6.replace(f"### Table {MODEL_TABLE}.", "### Table S3.") + "\n"
+        text = text.rstrip() + "\n\n" + "\n\n".join(numbered_table(n, f) for n, f in SUPP_TABLES_AFTER) + "\n"
     else:
         text = MODEL_BLOCK.sub(lambda m: m.group(1), text)
         text = MODEL_ALT.sub("", text)
         text = re.sub(r"Text S1: Model estimate; ", "", text)
         text = re.sub(r"; Table S3: Held-out performance of the model estimate", "", text)
+        text = text.rstrip() + "\n\n" + "\n\n".join(numbered_table(n, f) for n, f in SUPP_TABLES_AFTER) + "\n"
         text = re.sub(r" References \[[^\]]+\] are cited in the Supplementary Materials\.", "", text)
         out = OUT.with_name("paper_draft_model_main.md")
     for old, new in REPLACE:

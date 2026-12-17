@@ -6,6 +6,11 @@ A,"A, residential-occupancy claims only",242.8,53.7,14.0,3.83,2.96-4.89
 A,"A, threshold P66.7",260.4,49.4,13.5,3.66,2.90-4.49
 A,"A, threshold P90",260.4,57.1,19.2,2.97,2.11-4.11
 A,"A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",240.9,47.5,15.7,3.02,2.38-3.79
+A,"A, parcels improved by 2017 (trigger and rates; year unknown dropped)",289.6,58.0,17.6,3.3,2.63-4.13
+A,"A, parcels improved by 2017 or year unknown (trigger and rates)",289.5,58.0,17.6,3.3,2.63-4.13
+A,"A, parcels improved by 2017 (rates only; trigger as primary)",289.6,58.7,17.4,3.38,2.69-4.25
+A,"A, trigger from claims before 2015",260.4,51.9,15.4,3.37,2.66-4.30
+A,"A, trigger from claims before 2010",260.4,50.8,15.5,3.29,2.59-4.20
 A,"Reference (circular): all-years claims trigger, as on the map",260.4,65.7,13.2,4.97,3.98-6.13
 B,"Copernicus EMSR229 extent, parcel inside (no claims used)",35.3,0.6,15.8,0.04,0.00-0.26
 B,"Copernicus EMSR229 extent, parcel within 100 m (no claims used)",44.2,2.7,25.9,0.1,0.01-0.51

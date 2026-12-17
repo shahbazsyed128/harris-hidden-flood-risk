@@ -246,10 +246,10 @@ def fig4(src: dict) -> dict:
     v = v[~v.variant.str.startswith(("Copernicus", "USGS"))]  # no-claims checks: Table 3 panels B and C
     prim = "A: pre-2017 claims trigger (primary)"
     a = v[(v.variant == prim) & v.group.isin(["SFHA", "hidden risk", "neither"])].set_index("group")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.45]},
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 4.0), gridspec_kw={"width_ratios": [1, 1.45]},
                                    constrained_layout=True)
-    groups = [("SFHA", "Inside\nSFHA", BLUE), ("hidden risk", "Hidden-risk\n(pre-2017)", ORANGE),
-              ("neither", "Not flagged\n(outside SFHA)", OTHER)]
+    groups = [("SFHA", "Inside\nSFHA", BLUE), ("hidden risk", "Hidden\nrisk\n(pre-2017)", ORANGE),
+              ("neither", "Not\nflagged\n(outside\nSFHA)", OTHER)]
     for i, (g, lab, col) in enumerate(groups):
         r = a.loc[g]
         ax1.bar(i, r.claims_per_1000_parcels, width=0.62, color=col, edgecolor="white", linewidth=2)
@@ -274,7 +274,12 @@ def fig4(src: dict) -> dict:
         ax2.plot(row.claims_per_1000_parcels, yy, "o", color=col, markersize=5, markeredgecolor="white",
                  markeredgewidth=0.8)
         ax2.text(row.ci95_high + 0.12, yy, f"{row.claims_per_1000_parcels:.2f}", va="center", fontsize=7, color=INK)
-    short = {prim: "A: pre-2017 claims (primary)"}
+    short = {prim: "A: pre-2017 claims (primary)",
+             "A, parcels improved by 2017 (trigger and rates; year unknown dropped)": "A, homes improved by 2017",
+             "A, parcels improved by 2017 or year unknown (trigger and rates)": "A, homes improved by 2017 or year unknown",
+             "A, parcels improved by 2017 (rates only; trigger as primary)": "A, homes improved by 2017 (rates only)",
+             "A, trigger from claims before 2015": "A, claims before 2015 only",
+             "A, trigger from claims before 2010": "A, claims before 2010 only"}
     labels = [short.get(t, t.replace("A, ", "A, ").replace("Reference (circular): all-years claims trigger, as on the map",
                                                                "Reference: all-years trigger (circular)")
                         .replace("tracts with >= 95% of parcels on pre-Harvey FIRM panels", "pre-Harvey FIRM panels only"))
@@ -340,11 +345,31 @@ def tables(src: dict) -> None:
         "Tracts: NRI trigger": g.tracts_nri_trigger})
     t2g.to_csv(TABLES / "table2_sensitivity.csv", index=False)
     md = ["# Table 2. Sensitivity of the hidden-risk count (12-run grid)", "",
-          "Every combination of claims threshold, NRI trigger (none in the main definition, or OR NRI Very High as "
-          "before December 2026) and SFHA test; all else as in the main definition. "
+          "Every combination of claims threshold, NRI trigger (none in the main definition, or OR NRI Very High, the "
+          "alternative definition) and SFHA test; all else as in the main definition. "
           "Source: `outputs/tables/sensitivity.csv` (src/06_sensitivity_grid.py). One-parameter variants: Table S1.", ""]
     md += md_table(t2g)
     (TABLES / "table2_sensitivity.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    # main-text version: interior-point runs only (the 50% area-overlap test changes each count by < 0.5%) and the
+    # columns the text uses; the full grid is Supplementary Table S4
+    pt = g[g.sfha_choice == "interior point"]
+    key = ["claims_threshold_choice", "nri_choice"]
+    ov = g[g.sfha_choice != "interior point"].set_index(key).hidden_parcels
+    overlap_max = float((100 * ov / pt.set_index(key).hidden_parcels - 100).abs().max())
+    tm = pd.DataFrame({
+        "Claims threshold": pt.claims_threshold_choice + np.where(pt.is_main, " (main)", ""),
+        "NRI trigger": pt.nri_choice.map(lambda v: "none" if v.startswith("none") else "OR Very High"),
+        "Hidden-risk parcels": pt.hidden_parcels,
+        "% of residential": pt.pct_of_residential.round(1), "Change vs main (%)": pt.pct_change_vs_main.round(1),
+        "Agreement with main (Jaccard)": pt.jaccard_with_main.round(3),
+        "Claims threshold (per 1,000)": pt.claims_threshold_per1k.round(1)})
+    md = ["# Table 2. Sensitivity of the hidden-risk count to the claims threshold and an NRI trigger", "",
+          "Claims threshold crossed with the NRI trigger (none in the main definition, or OR NRI Very High, the "
+          "alternative definition); parcels placed in flood zones by interior point; all else as in the main "
+          f"definition. A 50% area-overlap test instead changes each count by at most {overlap_max:.1f}% (all 12 "
+          "runs: Supplementary Table S4; one-parameter variants: Table S1).", ""]
+    md += md_table(tm)
+    (TABLES / "table2_sensitivity_main.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
     v = pd.read_csv(TABLES / "validation.csv")
 
@@ -386,7 +411,8 @@ def tables(src: dict) -> None:
 
     s = pd.read_csv(TABLES / "phase6_sensitivity.csv")
     t2 = pd.DataFrame({
-        "Group": s.group, "Variant": s.variant, "Hidden-risk parcels": s.hidden_parcels,
+        "Group": s.group, "Variant": s.variant.str.replace(r" \(option [BC]\)", "", regex=True),
+        "Hidden-risk parcels": s.hidden_parcels,
         "% of residential": s.pct_of_residential.round(1), "% of non-SFHA": s.pct_of_non_sfha.round(1),
         "Per SFHA parcel": s.hidden_per_sfha_parcel.round(2), "Change vs main (%)": s.pct_change_vs_baseline.round(1),
         "Claims threshold": s.claims_threshold.round(1), "SFHA parcels": s.sfha_parcels,

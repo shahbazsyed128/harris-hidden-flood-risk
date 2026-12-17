@@ -13,6 +13,11 @@ Hidden-risk flag built from claims before 2017 only (except the reference row). 
 | A, threshold P66.7 | 260.4 | 49.4 | 13.5 | 3.66 | 2.90-4.49 |
 | A, threshold P90 | 260.4 | 57.1 | 19.2 | 2.97 | 2.11-4.11 |
 | A, tracts with >= 95% of parcels on pre-Harvey FIRM panels | 240.9 | 47.5 | 15.7 | 3.02 | 2.38-3.79 |
+| A, parcels improved by 2017 (trigger and rates; year unknown dropped) | 289.6 | 58.0 | 17.6 | 3.30 | 2.63-4.13 |
+| A, parcels improved by 2017 or year unknown (trigger and rates) | 289.5 | 58.0 | 17.6 | 3.30 | 2.63-4.13 |
+| A, parcels improved by 2017 (rates only; trigger as primary) | 289.6 | 58.7 | 17.4 | 3.38 | 2.69-4.25 |
+| A, trigger from claims before 2015 | 260.4 | 51.9 | 15.4 | 3.37 | 2.66-4.30 |
+| A, trigger from claims before 2010 | 260.4 | 50.8 | 15.5 | 3.29 | 2.59-4.20 |
 | Reference (circular): all-years claims trigger, as on the map | 260.4 | 65.7 | 13.2 | 4.97 | 3.98-6.13 |
 
 **Panel B.** Residential parcels inside the Copernicus EMSR229 radar flood extent (2017-08-28) per 1,000 parcels; no claims used. 100 m radar misses most urban flooding, and most parcels inside the extent were improved after 2017 (see the note).
