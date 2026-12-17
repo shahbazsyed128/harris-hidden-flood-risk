@@ -2,7 +2,7 @@
 
   a) claims threshold   top tercile (P66.7) | top quarter (P75, main) | top decile (P90)
                         of claims per 1,000 residential parcels, among tracts with >= 50 residential parcels
-  b) NRI trigger        none: claims trigger only (main) | claims OR NRI 'Very High' (definition before December 2026)
+  b) NRI trigger        none: claims trigger only (main) | claims OR NRI 'Very High' (alternative definition)
   c) SFHA assignment    interior point (main; a point guaranteed to lie inside the parcel, used instead of the
                         geometric centroid, which can fall outside irregular parcels) | >= 50% of parcel area in SFHA
 
@@ -135,7 +135,7 @@ def main() -> None:
          "- **Claims threshold:** quantile of claims per 1,000 residential parcels among tracts with at least "
          f"{BASE.min_parcels} residential parcels: P66.7 (top tercile), P75 (top quarter, main), P90 (top decile).",
          "- **NRI trigger:** none, i.e. the claims trigger alone (main), or claims OR tract NRI flood rating (higher "
-         "of Inland and Coastal) 'Very High' (the definition used before December 2026).",
+         "of Inland and Coastal) 'Very High' (the alternative definition).",
          "- **SFHA assignment:** the parcel's interior point is in the SFHA (main; a point guaranteed to lie inside "
          "the parcel, used instead of the geometric centroid), or at least 50% of the parcel's area is in the SFHA.",
          "",

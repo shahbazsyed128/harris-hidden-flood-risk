@@ -1,7 +1,7 @@
 {
  "version": "1.1.0",
- "commit": "8716ec2",
- "built_utc": "2026-12-16T19:18:36+00:00",
+ "commit": "9f5085c",
+ "built_utc": "2026-12-17T07:02:13+00:00",
  "nfhl_source": "FEMA MSC NFHL_48201C (official)",
  "nfhl_official": true,
  "acs": {
@@ -332,7 +332,7 @@
   },
   {
    "group": "NRI",
-   "variant": "claims OR NRI Very High (definition before December 2026)",
+   "variant": "claims OR NRI Very High (alternative definition)",
    "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')",
    "tracts": 283,
    "renters_hidden": 210225.0,
@@ -359,7 +359,7 @@
   },
   {
    "group": "NRI",
-   "variant": "claims OR NRI >= Relatively High (initial threshold)",
+   "variant": "claims OR NRI >= Relatively High",
    "rule": "NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')",
    "tracts": 579,
    "renters_hidden": 425954.0,

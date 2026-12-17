@@ -21,7 +21,8 @@ ratio formula (ACS General Handbook, ch. 8).
 Inputs   data/raw/acs_b25003.csv (+ .json), data/processed/parcels_risk.parquet, tracts_risk.parquet
 Outputs  data/derived/renter_exposure.json            results + ACS metadata + join/reliability log
          data/derived/renter_tracts.csv               per-tract renter metrics (used by the web export)
-         outputs/tables/table4_renter_exposure.{csv,md}  Table 4 for the paper (main + sensitivity variants)
+         outputs/tables/table4_renter_exposure.{csv,md}  renter table, all definitions (supplementary Table S5)
+         outputs/tables/table4_renter_exposure_main.md   main definition and selected variants (main text)
          outputs/notes/renter_exposure.md
 """
 from __future__ import annotations
@@ -47,6 +48,9 @@ _spec = importlib.util.spec_from_file_location("sens", Path(__file__).with_name(
 sens = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sens)
 VARIANTS = sens.VARIANTS
+MAIN_TABLE_VARIANTS = ["main definition", "claims: top tercile (P66.7)", "claims: top decile (P90)",
+                       "claims: since 2000 only", "min. parcels: none (option B)",
+                       "claims OR NRI Very High (alternative definition)", "NRI Very High only (no claims trigger)"]
 
 
 # ---------------------------------------------------------------------------- ACS MOE helpers
@@ -197,7 +201,8 @@ def main() -> None:
         tab[c] = tab[c].round().astype(int)
     tab.to_csv(TABLES / "table4_renter_exposure.csv", index=False, float_format="%.3f")
     show = pd.DataFrame({
-        "Definition variant": tab.variant, "Hidden-risk tracts": tab.tracts,
+        "Definition variant": tab.variant.str.replace(r" \(option [BC]\)", "", regex=True),
+        "Hidden-risk tracts": tab.tracts,
         "Renter households": [f"{a:,} (±{b:,})" for a, b in zip(tab.renters_hidden, tab.renters_hidden_moe)],
         "Owner households": [f"{a:,} (±{b:,})" for a, b in zip(tab.owners_hidden, tab.owners_hidden_moe)],
         "% of county renters": [f"{a:.1f} (±{b:.1f})" for a, b in zip(tab.pct_renters_in_hidden, tab.pct_renters_in_hidden_moe)],
@@ -213,6 +218,13 @@ def main() -> None:
           f"Last column: the same ratio for tracts where >= {MAJORITY:.0%} of residential parcels are hidden risk.",
           ""] + md_table(show)
     (TABLES / "table4_renter_exposure.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    # shorter version for the main text: the main definition and the variants the text discusses (the full table
+    # with every definition goes to the supplement)
+    keep = tab.variant.isin(MAIN_TABLE_VARIANTS).to_numpy()
+    assert keep.sum() == len(MAIN_TABLE_VARIANTS), "renter main table: variant label not found"
+    md_main = [md[0], "", md[2] + f" Main definition and selected variants; all {len(tab)} definitions: "
+               "Supplementary Table S5.", ""] + md_table(show[keep])
+    (TABLES / "table4_renter_exposure_main.md").write_text("\n".join(md_main) + "\n", encoding="utf-8")
 
     # ---- reliability and join log
     hid_t = t[t.hidden_tract]

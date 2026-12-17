@@ -36,9 +36,9 @@ VARIANTS: list[tuple[str, HiddenRiskRule]] = [
     ("small tracts", replace(BASE, name="min. parcels: 100", min_parcels=100)),
     ("small tracts", replace(BASE, name="density per 1,000 res. accounts (option C)",
                              density_col="claims_all_per1k_acct")),
-    # NRI trigger (not part of the main definition since December 2026; variants add it back)
-    ("NRI", replace(BASE, name="claims OR NRI Very High (definition before December 2026)", use_nri=True)),
-    ("NRI", replace(BASE, name="claims OR NRI >= Relatively High (initial threshold)", use_nri=True,
+    # NRI trigger (not part of the main definition; variants add it)
+    ("NRI", replace(BASE, name="claims OR NRI Very High (alternative definition)", use_nri=True)),
+    ("NRI", replace(BASE, name="claims OR NRI >= Relatively High", use_nri=True,
                     nri_min="Relatively High")),
     ("NRI", replace(BASE, name="claims OR NRI >= Relatively Moderate", use_nri=True, nri_min="Relatively Moderate")),
     ("NRI", replace(BASE, name="claims OR inland NRI rating Very High (no coastal)", use_nri=True,

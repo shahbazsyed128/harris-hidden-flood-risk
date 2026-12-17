@@ -28,14 +28,14 @@ NRI_ORDER = ["Very Low", "Relatively Low", "Relatively Moderate", "Relatively Hi
 
 @dataclass(frozen=True)
 class HiddenRiskRule:
-    """HIDDEN_RISK = parcel outside SFHA_100YR AND claims trigger (main definition, December 2026).
+    """HIDDEN_RISK = parcel outside SFHA_100YR AND claims trigger (main definition).
 
     claims trigger: tract has >= min_parcels residential parcels AND density_col >= the claims_quantile
                     of density_col across tracts with >= min_parcels residential parcels.
     NRI trigger:    tract nri_col rating is at or above nri_min. Used only by variants (use_nri=True): the
-                    definition before December 2026 was claims OR NRI 'Very High'. It was dropped from the main
+                    alternative definition is claims OR NRI 'Very High'. It is not the main
                     definition because the NRI inland score barely separates high-claims tracts (held-out AUC
-                    0.566) and the Harvey test and insurance adjustment already used the claims trigger alone.
+                    0.566) and the Harvey test and insurance adjustment use the claims trigger alone.
     """
     name: str = "main definition"
     class_col: str = "class_point"            # or class_overlap50, or an overlap-share threshold (see below)

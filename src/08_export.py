@@ -168,7 +168,7 @@ def main() -> None:
         "version": version, "parcel_geometry": PARCEL_GEOMETRY,
         "built_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "commit": commit,
         "rule": rule.describe(), "claims_threshold_per1k": round(thr, 1), "min_parcels": rule.min_parcels,
-        "nri_in_definition": rule.use_nri,  # False since December 2026: the NRI is shown for information only
+        "nri_in_definition": rule.use_nri,  # False: the NRI is shown for information only
         "nri_min": rule.nri_min, "nfhl_source": src["source"], "nfhl_official": src["official"],
         "parcels": int(len(out)), "hidden": int(out.h.sum()), "sfha": int((out.c == 0).sum()),
         "density_breaks": [round(float(dens.quantile(q)), 1) for q in (0.25, 0.5, 0.75, 0.9)],

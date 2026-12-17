@@ -17,8 +17,8 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 | small tracts | min. parcels: 25 | 160,255 | 13.50 | 14.70 | 1.65 | -2.34 | 205.25 | 258 | 0 | 97,258 | 77.73 |
 | small tracts | min. parcels: 100 | 167,022 | 14.07 | 15.32 | 1.72 | 1.78 | 199.41 | 248 | 0 | 97,258 | 77.73 |
 | small tracts | density per 1,000 res. accounts (option C) | 173,032 | 14.57 | 15.87 | 1.78 | 5.44 | 190.36 | 255 | 0 | 97,258 | 77.73 |
-| NRI | claims OR NRI Very High (definition before December 2026) | 256,820 | 21.63 | 23.56 | 2.64 | 56.50 | 203.42 | 255 | 73 | 97,258 | 77.73 |
-| NRI | claims OR NRI >= Relatively High (initial threshold) | 655,714 | 55.22 | 60.15 | 6.74 | 299.57 | 203.42 | 255 | 476 | 97,258 | 77.73 |
+| NRI | claims OR NRI Very High (alternative definition) | 256,820 | 21.63 | 23.56 | 2.64 | 56.50 | 203.42 | 255 | 73 | 97,258 | 77.73 |
+| NRI | claims OR NRI >= Relatively High | 655,714 | 55.22 | 60.15 | 6.74 | 299.57 | 203.42 | 255 | 476 | 97,258 | 77.73 |
 | NRI | claims OR NRI >= Relatively Moderate | 969,852 | 81.67 | 88.96 | 9.97 | 491.00 | 203.42 | 255 | 876 | 97,258 | 77.73 |
 | NRI | claims OR inland NRI rating Very High (no coastal) | 256,820 | 21.63 | 23.56 | 2.64 | 56.50 | 203.42 | 255 | 73 | 97,258 | 77.73 |
 | NRI | NRI Very High only (no claims trigger) | 112,357 | 9.46 | 10.31 | 1.16 | -31.53 |  | 0 | 73 | 97,258 | 77.73 |
@@ -39,8 +39,8 @@ Columns: pct_* in %, claims_threshold in claims per 1,000 residential parcels (o
 - **min. parcels: 25**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 25 res. parcels)`
 - **min. parcels: 100**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 100 res. parcels)`
 - **density per 1,000 res. accounts (option C)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k_acct >= P75 of tracts with >= 50 res. parcels)`
-- **claims OR NRI Very High (definition before December 2026)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
-- **claims OR NRI >= Relatively High (initial threshold)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
+- **claims OR NRI Very High (alternative definition)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Very High')`
+- **claims OR NRI >= Relatively High**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively High')`
 - **claims OR NRI >= Relatively Moderate**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR nri_flood_rating >= 'Relatively Moderate')`
 - **claims OR inland NRI rating Very High (no coastal)**: `NOT (class_point == SFHA_100YR) AND (claims_all_per1k >= P75 of tracts with >= 50 res. parcels OR IFLD_RISKR >= 'Very High')`
 - **NRI Very High only (no claims trigger)**: `NOT (class_point == SFHA_100YR) AND (nri_flood_rating >= 'Very High')`

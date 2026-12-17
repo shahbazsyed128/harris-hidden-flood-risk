@@ -176,7 +176,7 @@ def main() -> None:
           f"- Threshold: the {RULE.claims_quantile:.0%} quantile among tracts with at least {RULE.min_parcels} "
           f"residential parcels = **{thr:.1f}**. Tracts with fewer parcels cannot meet the claims trigger "
           "(unstable denominators).",
-          f"- NRI: not part of the main definition (since December 2026). `{RULE.nri_col}` (the higher of the Inland "
+          f"- NRI: not part of the main definition. `{RULE.nri_col}` (the higher of the Inland "
           "and Coastal ratings) is kept for information and for the Phase 6 variants that add it back.",
           "- SFHA: interior point in FLD_ZONE A, AE, AH, AO, AR, A99, V or VE.", "",
           "## Headline", ""] + md_table(head)
