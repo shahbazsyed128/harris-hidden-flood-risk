@@ -78,7 +78,7 @@ and tested as a sensitivity variant. At *Relatively High* or above it flags 55.2
 42.9% of tracts with residential parcels, holding 55.8% of residential parcels, rate that high on the national
 scale (`outputs/sensitivity_summary.json`). Even at *Very High*, the NRI inland score barely separates high-claims
 tracts (Phase 9, AUC 0.566); claims OR *Very High* would add 92,717 parcels (+56.5%) and lowers the Harvey ratio
-(3.14 vs 3.72); and the NRI cannot be rebuilt as of 2016 for the Harvey test.
+(3.11 vs 3.30); and the NRI cannot be rebuilt as of 2016 for the Harvey test.
 
 ## 6. Analysis and sensitivity
 
@@ -102,44 +102,46 @@ assigned claims in every run (Table 2).
 
 **Hurricane Harvey validation.** `src/06_validation_harvey.py` asks whether the flag would have pointed to the
 right places before Harvey (landfall 25 August 2017). It rebuilds the claims trigger from claims with `yearOfLoss`
-before 2017 only (same rule and 50-parcel minimum; the P75 threshold becomes 135.9 claims per 1,000 parcels; 255
-tracts, Jaccard agreement 0.771 with the all-years trigger), using the same tract assignment functions as Phase 4. The
+before 2017 only, on the housing stock as of 2017 (the 1,043,497 residential parcels with HCAD `yr_impr` <= 2017;
+same rule and 50-parcel minimum; the P75 threshold becomes 146.4 claims per 1,000 parcels; 253 tracts, Jaccard
+agreement 0.770 with the all-years trigger), using the same tract assignment functions as Phase 4. The
 outcome is the 48,993 Harris County claims with `floodEvent` "Hurricane Harvey" (48,977 placed in a tract). Each
 Harvey claim is grouped by `floodZoneCurrent` ("flood zone derived from the FIRM where the insured property is
 currently located"): A or V zones count as SFHA; B, C or X zones count as hidden risk if the claim's tract meets
-the pre-2017 trigger, otherwise as neither. The rate divides by the residential parcels in the same group (today's
+the pre-2017 trigger, otherwise as neither. The rate divides by the 2017 residential parcels in the same group (today's
 interior-point class). 95% intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825).
-Outside the SFHA, Harvey claims per 1,000 parcels were 55.8 in the pre-2017 hidden-risk group and 15.0 in the rest,
-a rate ratio of **3.72 (95% CI 2.95-4.69)**; inside the SFHA the rate was 260.4. The hidden-risk group holds 14.9%
-of residential parcels outside the SFHA and received 39.5% of the Harvey claims made outside it. Robustness
-variants keep the ratio between 2.97 and 3.93: `ratedFloodZone` instead of the current zone, residential-occupancy
-claims only, thresholds P66.7 and P90, adding the NRI trigger, and only tracts where at least 95% of parcels lie
-on FIRM panels effective before Harvey. A tract-level version that uses no claim flood zone gives 4.78. The
-all-years trigger shown on the map gives 4.97, but it includes Harvey and is reported only to size that circularity.
+Outside the SFHA, Harvey claims per 1,000 parcels were 58.0 in the pre-2017 hidden-risk group and 17.6 in the rest,
+a rate ratio of **3.30 (95% CI 2.63-4.13)**; inside the SFHA the rate was 289.6. The hidden-risk group holds 16.1%
+of residential parcels outside the SFHA and received 38.8% of the Harvey claims made outside it. Robustness
+variants keep the ratio between 2.55 and 3.72: `ratedFloodZone` instead of the current zone, residential-occupancy
+claims only, thresholds P66.7 and P90, adding the NRI trigger, only tracts where at least 95% of parcels lie
+on FIRM panels effective before Harvey, today's parcels (3.72, 2.91-4.72) and triggers from claims before 2015 or
+2010. A tract-level version that uses no claim flood zone gives 4.33. The
+all-years trigger shown on the map gives 4.56, but it includes Harvey and is reported only to size that circularity.
 
 **Claims per insured home.** `src/06_policies.py` (optional, OpenFEMA NFIP Redacted Policies v3, 4,952,201 Harris
 records from 2009) counts residential policies in force (`policyCount`, effective date ≤ day < termination date)
 on 25 August 2017, placed in 2020 tracts with the same functions as the claims. Outside the SFHA, flagged tracts had
-270 residential policies per 1,000 parcels and other tracts 137. Harvey claims per 1,000 policies in force were 198
-in the flagged group and 102 in the rest, a ratio of 1.95 (95% CI 1.56-2.41), against 3.72 per parcel; an
+282 residential policies per 1,000 parcels and other tracts 160. Harvey claims per 1,000 policies in force were 197
+in the flagged group and 103 in the rest, a ratio of 1.92 (95% CI 1.53-2.37), against 3.30 per parcel; an
 insurance-adjusted trigger (2010-2016 claims per 1,000 policy-years, P75) gives 1.79 (1.44-2.24).
 
 As a claims-independent check, the same groups were compared on the observed flood extent of Copernicus EMS
 activation EMSR229 (COSMO-SkyMed radar, 28 August 2017, 100 m source resolution). Only 1.5% of residential parcels
 fall inside it, 90.6% of those have an HCAD year improved (`yr_impr`) after 2017, and 5 tracts in far west Harris
 County hold 90% of them. Hidden-risk parcels were less often inside the extent than other parcels outside the SFHA
-(ratio 0.04, 95% CI 0.00-0.26). Among parcels improved by 2017 (1,710 inside the extent) the result is inconclusive
-(0.36, 0.00-1.63). The radar layer mostly records flooding of land that was built on after Harvey and that had no
+(ratio 0.04, 95% CI 0.00-0.29). Among parcels improved by 2017 (1,710 inside the extent) the result is inconclusive
+(0.39, 0.01-1.53). The radar layer mostly records flooding of land that was built on after Harvey and that had no
 earlier claims history, so it cannot test the flag for existing homes (Table 3, panel B;
 `outputs/notes/validation.md`).
 
 A second claims-independent check uses USGS data built from water levels on the ground (Table 3, panel C). The
 USGS inundation polygon for the San Jacinto basin was made by adding each surveyed high-water mark's height above
-ground to a terrain model. Inside its mapped boundary (north Harris; 257,199 residential parcels in 152 tracts, 16
-of them flagged), 201.9 per 1,000 hidden-risk parcels were inside the polygon vs 99.0 per 1,000 other parcels outside
-the SFHA: a ratio of 2.04 (95% CI 1.02-3.82), and 2.10 (1.01-3.98) among parcels improved by 2017. County-wide, the
-share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.90
-(1.98-6.53); within 500 m, 2.79 (1.80-4.18).
+ground to a terrain model. Inside its mapped boundary (north Harris; 257,199 residential parcels in 152 tracts, 17
+of them flagged), 190.4 per 1,000 hidden-risk parcels were inside the polygon vs 99.3 per 1,000 other parcels outside
+the SFHA: a ratio of 1.92 (95% CI 0.92-3.49), and 2.01 (1.00-3.75) among parcels improved by 2017. County-wide, the
+share of residential parcels within 250 m of one of the 586 USGS STN Harvey high-water marks gives a ratio of 3.58
+(1.85-6.07); within 500 m, 2.82 (1.84-4.11).
 
 **Buyouts.** `src/06_buyouts.py` matches the 4,559 HCFCD buyout lots to the residential parcels by HCAD account and
 by interior point. Only 21 residential parcels match (4,459 lots are now HCAD state class X1, exempt). Removing them

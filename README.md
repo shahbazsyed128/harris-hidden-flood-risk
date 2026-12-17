@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237213.svg)](https://doi.org/10.5281/zenodo.25237213)
 
-**A reproducible tract-based flag and open parcel web map for Harris County, Texas**
+**Out-of-time validation, the insurance effect and an open parcel web map for Harris County, Texas**
+
+Paper: *Hidden Flood Risk Outside the Floodplain: Out-of-Time Validation, the Insurance Effect and an Open Parcel Web Map for Harris County, Texas* (in preparation).
 
 This repository holds the research code for a peer-reviewed GIS paper. The paper asks:
 
@@ -146,13 +148,15 @@ so the panel always matches the build. If the file is missing, the panel stays h
 ### Hurricane Harvey validation
 
 `src/06_validation_harvey.py` asks whether the flag would have pointed to the right places before Harvey. It rebuilds
-the claims trigger from NFIP claims with `yearOfLoss` before 2017 only (same P75 rule, threshold recomputed), then
-counts the claims tagged `floodEvent == "Hurricane Harvey"` (48,993 in Harris County) per 1,000 residential parcels.
+the claims trigger from NFIP claims with `yearOfLoss` before 2017 only (same P75 rule, threshold recomputed), on the
+housing stock as of 2017 (residential parcels with HCAD `yr_impr` <= 2017), then counts the claims tagged
+`floodEvent == "Hurricane Harvey"` (48,993 in Harris County) per 1,000 of those residential parcels.
 Claims are grouped by `floodZoneCurrent` (A/V zones: inside the SFHA; B/C/X: outside) and by their 2020 tract.
-Intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825). Main result: 55.8 Harvey claims
-per 1,000 parcels in the pre-Harvey hidden-risk group vs 15.0 outside the SFHA without the flag, a ratio of 3.72
-(95% interval 2.95-4.69); 260.4 inside the SFHA. Robustness variants (rated zone, residential claims only, P66.7 and
-P90 thresholds, NRI added, tracts mapped on pre-Harvey panels) give ratios of 2.97-3.93.
+Intervals come from a cluster bootstrap over tracts (2,000 resamples, seed 20170825). Main result: 58.0 Harvey claims
+per 1,000 parcels in the pre-Harvey hidden-risk group vs 17.6 outside the SFHA without the flag, a ratio of 3.30
+(95% interval 2.63-4.13); 289.6 inside the SFHA. Robustness variants (rated zone, residential claims only, P66.7 and
+P90 thresholds, NRI added, tracts mapped on pre-Harvey panels, today's parcels, older claims only) give ratios of
+2.55-3.72; on today's parcels, including homes improved after 2017, the ratio is 3.72 (2.91-4.72).
 
 A second, claims-independent check uses the observed flood extent of Copernicus EMS activation EMSR229 (radar
 imagery of 28 August 2017). It does not support the flag: hidden-risk parcels were less often inside the mapped
@@ -163,11 +167,11 @@ mostly built on after Harvey. Among parcels improved by 2017 the comparison is i
 
 Two USGS sources give a check based on water levels on the ground, again without claims. The USGS Harvey inundation
 polygon for the San Jacinto basin (doi:10.5066/F7VH5N3N) was built from surveyed high-water marks on a terrain
-model. It covers north Harris only: 257,199 residential parcels in 152 tracts, 16 of them flagged. Inside its mapped
-boundary, 201.9 per 1,000 hidden-risk parcels were inside the flood polygon vs 99.0 per 1,000 other parcels outside
-the SFHA, a ratio of 2.04 (95% interval 1.02-3.82; 2.10 among parcels improved by 2017). County-wide, hidden-risk
-parcels were within 250 m of one of the 586 USGS Harvey high-water marks 3.90 times as often (1.98-6.53; 500 m:
-2.79). High-water marks are not a random sample of flooded places, so this shows nearness to recorded flooding, not
+model. It covers north Harris only: 257,199 residential parcels in 152 tracts, 17 of them flagged. Inside its mapped
+boundary, 190.4 per 1,000 hidden-risk parcels were inside the flood polygon vs 99.3 per 1,000 other parcels outside
+the SFHA, a ratio of 1.92 (95% interval 0.92-3.49, so it includes 1; 2.01 among parcels improved by 2017). County-wide,
+hidden-risk parcels were within 250 m of one of the 586 USGS Harvey high-water marks 3.58 times as often (1.85-6.07;
+500 m: 2.82). High-water marks are not a random sample of flooded places, so this shows nearness to recorded flooding, not
 flooding. Design, all variants and weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and
 [Table 3](outputs/tables/table3_validation.md) show them.
 
@@ -175,9 +179,9 @@ flooding. Design, all variants and weaknesses are in [outputs/notes/validation.m
 
 `make policies` (or `python tasks.py policies`) downloads the OpenFEMA NFIP Redacted Policies v3 file (2.5 GB) and
 runs `src/06_policies.py`. Only insured homes can file claims, so a tract can score high because it floods often or
-because many of its homes are insured. Outside the SFHA, flagged tracts had 270 residential policies in force per
-1,000 parcels at Harvey's landfall, other tracts 137: about twice the take-up. Per insured home, flagged areas still
-filed 1.95 times as many Harvey claims (95% interval 1.56-2.41), against 3.72 per parcel. So about half of the
+because many of its homes are insured. Outside the SFHA, flagged tracts had 282 residential policies in force per
+1,000 parcels at Harvey's landfall, other tracts 160: 1.8 times the take-up. Per insured home, flagged areas still
+filed 1.92 times as many Harvey claims (95% interval 1.53-2.37), against 3.30 per parcel. So about half of the
 per-parcel signal is insurance, and flagged areas also flooded more per insured home. An insurance-adjusted trigger
 (claims per policy-year, 2010-2016) gives 1.79. Details: [outputs/notes/policies.md](outputs/notes/policies.md).
 
@@ -288,13 +292,13 @@ terrain, streams, impervious and FEMA map; 0.677 without the FEMA map; the SFHA 
 [outputs/notes/phase9_ml.md](outputs/notes/phase9_ml.md).
 
 `src/09_ml_harvey.py` gives the model the flag's Harvey test: trained on the pre-2017 claims trigger, its top quarter
-of tracts had 1.71 times as many Harvey claims per home outside the SFHA as the other tracts (95% CI 1.24-2.32),
-against 3.72 for the pre-2017 claims flag. Details: [outputs/notes/phase9_ml_harvey.md](outputs/notes/phase9_ml_harvey.md).
+of tracts had 1.63 times as many Harvey claims per home outside the SFHA as the other tracts (95% CI 1.20-2.24),
+against 3.30 for the pre-2017 claims flag. Details: [outputs/notes/phase9_ml_harvey.md](outputs/notes/phase9_ml_harvey.md).
 
 `src/09_capture_curve.py` compares ranking scores on the same test: tracts are added from the highest score down and
 the cumulative share of Harvey claims outside the SFHA is traced against the share of parcels outside it. At the
-flag's 14.9% of parcels, pre-2017 claims capture 39.7% of those claims (95% CI 34.1-45.5); the 500-year-zone share,
-stream distance, NRI score and model estimate capture 13.7-28.4%. Details:
+flag's 16.1% of parcels, pre-2017 claims capture 39.0% of those claims (95% CI 33.6-44.6); the 500-year-zone share,
+stream distance, NRI score and model estimate capture 13.6-29.8%. Details:
 [outputs/notes/capture_curve.md](outputs/notes/capture_curve.md).
 
 The web map shows the out-of-fold estimate as **Model estimate (experimental)**, off by default and labelled as an

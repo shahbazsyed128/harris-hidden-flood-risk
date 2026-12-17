@@ -10,13 +10,20 @@ shows it next to the build ID (git commit).
 ### Added
 - Harvey capture curves (`src/09_capture_curve.py`): tracts ranked by the flag's own score (pre-2017 claims per
   1,000 parcels) and by four baselines (500-year-zone share, distance to the nearest stream, NRI flood score, the
-  out-of-fold model estimate). At the flag's 14.9% of parcels outside the SFHA the claims score captures 39.7%
-  (34.1-45.5) of outside-SFHA Harvey claims, the best baseline 28.4% (500-year zone); paired intervals of every
+  out-of-fold model estimate). At the flag's 16.1% of parcels outside the SFHA the claims score captures 39.0%
+  (33.6-44.6) of outside-SFHA Harvey claims, the best baseline 29.8% (500-year zone); paired intervals of every
   difference exclude zero. `src/09_ml_harvey.py` now saves its out-of-fold estimates for this.
-- Harvey test robustness rows: housing stock as of 2017 (HCAD `yr_impr` <= 2017; ratio 3.30, 2.63-4.13) and
-  triggers built from claims before 2015 (3.37) or 2010 (3.29). Existing intervals unchanged.
+- Harvey test robustness rows: today's parcels (3.72, 2.91-4.72), today's parcels in the rates only (3.56),
+  parcels of unknown year kept (3.30), and triggers built from claims before 2015 (3.01) or 2010 (3.02).
 
 ### Changed
+- Harvey test rebased on the housing stock as of 2017: the pre-2017 trigger and every rate denominator use the
+  1,043,497 residential parcels with HCAD `yr_impr` <= 2017 (unknown year dropped). Primary ratio 3.30 (2.63-4.13;
+  threshold 146.4, 253 tracts); the earlier primary on today's parcels (3.72) is a robustness row. Dependent
+  analyses rerun on the same stock: insurance per insured home 1.92 (1.53-2.37), model Harvey test 1.63, capture
+  curves, buyouts. The USGS inundation-polygon ratio is now 1.92 (0.92-3.49), an interval that includes 1.
+  Paper title: *Hidden Flood Risk Outside the Floodplain: Out-of-Time Validation, the Insurance Effect and an Open
+  Parcel Web Map for Harris County, Texas* (README, CITATION.cff, .zenodo.json, site About).
 - Main hidden-risk definition is now the claims trigger only (outside the SFHA AND tract claims per 1,000
   residential parcels >= P75 = 203.4). The NRI *Very High* trigger is no longer part of the flag: it barely
   separates high-claims tracts (AUC 0.566), would add 92,717 parcels on that evidence, lowers the Harvey ratio

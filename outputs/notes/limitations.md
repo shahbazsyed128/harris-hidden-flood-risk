@@ -45,7 +45,7 @@ information and tested as a sensitivity variant. The reasons:
   resilience), not observed flooding. In Phase 9 the NRI inland flood score alone separated high-claims tracts
   from the rest only weakly (held-out AUC 0.566 ± 0.058, where 0.5 is chance), and adding it to the model did
   not improve it. Under claims OR *Very High*, 92,717 of 256,820 parcels (36.1%) would be flagged by the NRI
-  alone, on modelled national risk rather than local loss history, and the Harvey ratio would fall from 3.72 to 3.14.
+  alone, on modelled national risk rather than local loss history, and the Harvey ratio would fall from 3.30 to 3.11.
   Leaving the NRI out means the flag cannot point to tracts rated risky by a model but without a claims history;
   the map's optional NRI layer shows them.
 - In NRI v1.20 the former *Riverine Flooding* hazard is called *Inland Flooding*; the brief's "riverine
@@ -55,24 +55,26 @@ information and tested as a sensitivity variant. The reasons:
 
 - The validation (Table 3, Figure 4, `outputs/notes/validation.md`) is **tract-level**: Harvey claims, like all
   claims, can be placed only in a tract. It shows that Harvey claims outside the SFHA were concentrated in tracts the
-  pre-2017 flag would have marked (rate ratio 3.72), not that flagged homes flooded.
+  pre-2017 flag would have marked (rate ratio 3.30), not that flagged homes flooded.
 - **Insurance take-up affects both sides.** Tracts with many NFIP policies produce many claims before and during
   Harvey, which inflates the association. Measured with the NFIP policies file (`outputs/notes/policies.md`):
-  outside the SFHA, flagged tracts had about twice the take-up (270 vs 137 residential policies per 1,000 parcels at
-  landfall), and the Harvey ratio falls from 3.72 per parcel to 1.95 per insured home (95% CI 1.56-2.41). About half
+  outside the SFHA, flagged tracts had 1.8 times the take-up (282 vs 160 residential policies per 1,000 parcels at
+  landfall), and the Harvey ratio falls from 3.30 per parcel to 1.92 per insured home (95% CI 1.53-2.37). About half
   of the signal is insurance; the rest is more flooding per insured home.
-- **Today's maps and parcels.** Parcel classes and `floodZoneCurrent` use the current FIRMs (28.0% of residential
-  parcels are on panels that took effect on or after 25 August 2017), and the parcel inventory is from 2026, so homes
-  built after Harvey are in the denominators. Restricting to tracts on pre-Harvey panels gives a ratio of 3.02.
+- **Today's maps; the 2017 housing stock.** Parcel classes and `floodZoneCurrent` use the current FIRMs (28.0% of
+  residential parcels are on panels that took effect on or after 25 August 2017); restricting to tracts on pre-Harvey
+  panels gives a ratio of 2.81. The test keeps parcels with HCAD `yr_impr` <= 2017 as the 2017 housing stock; that
+  year can record a rebuild or major remodel, so some homes that stood in 2017 drop out, and demolished homes are not
+  in the 2026 inventory at all. With today's parcels, including homes improved after Harvey, the ratio is 3.72.
 - **The only independent flood extent is weak.** The Copernicus EMSR229 radar extent (100 m) misses most flooding
   between buildings and contains only 1.5% of residential parcels, 90.6% of them improved after 2017. On it the flag
   does not hold up (ratio 0.04), and among older homes the result is inconclusive. It does show a real gap: land in
   far west Harris County that flooded in Harvey had little earlier claims history, so a claims-history trigger could
   not flag it, and it has since been built on. A missing flag is not evidence of safety.
 - **The USGS checks are partial.** The USGS inundation polygon, built from high-water marks, supports the flag
-  (ratio 2.04, 95% CI 1.02-3.82) but covers only the San Jacinto basin in north Harris, where 16 tracts are flagged,
-  so the interval is wide and nearly reaches 1. It also uses a terrain model, as FEMA studies do. The high-water-mark
-  check is county-wide (ratio 3.90 within 250 m) but marks are placed where flooding left evidence that could be
+  (ratio 1.92, 95% CI 0.92-3.49) but covers only the San Jacinto basin in north Harris, where 17 tracts are flagged,
+  so the interval is wide and includes 1. It also uses a terrain model, as FEMA studies do. The high-water-mark
+  check is county-wide (ratio 3.58 within 250 m) but marks are placed where flooding left evidence that could be
   surveyed, so it measures nearness to recorded flooding rather than flooding.
 - Modeled Harvey depth grids were not used. The 3 m PRIMo hindcast for Harris County (doi:10.7280/D1NX1W) had its
   forecasts evaluated against FEMA damage claims (Schubert et al. 2022), so it is not fully independent of the claims record.
