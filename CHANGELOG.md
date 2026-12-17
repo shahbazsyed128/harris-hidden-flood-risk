@@ -7,6 +7,15 @@ shows it next to the build ID (git commit).
 
 ## [Unreleased]
 
+### Added
+- Harvey capture curves (`src/09_capture_curve.py`): tracts ranked by the flag's own score (pre-2017 claims per
+  1,000 parcels) and by four baselines (500-year-zone share, distance to the nearest stream, NRI flood score, the
+  out-of-fold model estimate). At the flag's 14.9% of parcels outside the SFHA the claims score captures 39.7%
+  (34.1-45.5) of outside-SFHA Harvey claims, the best baseline 28.4% (500-year zone); paired intervals of every
+  difference exclude zero. `src/09_ml_harvey.py` now saves its out-of-fold estimates for this.
+- Harvey test robustness rows: housing stock as of 2017 (HCAD `yr_impr` <= 2017; ratio 3.30, 2.63-4.13) and
+  triggers built from claims before 2015 (3.37) or 2010 (3.29). Existing intervals unchanged.
+
 ### Changed
 - Main hidden-risk definition is now the claims trigger only (outside the SFHA AND tract claims per 1,000
   residential parcels >= P75 = 203.4). The NRI *Very High* trigger is no longer part of the flag: it barely
@@ -20,6 +29,9 @@ shows it next to the build ID (git commit).
   DATA_SOURCES.md). A few state classes changed: 1,187,472 residential parcels (was 1,187,482), 97,258 in the SFHA,
   164,103 hidden-risk parcels (was 164,104). Everything rerun; tract-level results (claims threshold, 255 tracts,
   renters, Harvey ratios) unchanged. The Esri NFHL development copy (never used for published results) was deleted and removed from the manifest.
+- Web map: the hidden-risk class is labeled "Elevated tract-level flood history (outside FEMA 100-year
+  floodplain)" in the legend, popup and About text.
+- Variant labels no longer carry revision history ("claims OR NRI Very High (alternative definition)").
 - Web map: legend and popup describe the claims history only; the NRI rating is shown "for information, not part
   of the flag", and a new optional layer outlines NRI *Very High* tracts. `meta.json` records `nri_in_definition`.
 
