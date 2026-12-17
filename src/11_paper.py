@@ -20,8 +20,8 @@ TABLES = ROOT / "outputs" / "tables"
 FIGS = ROOT / "outputs" / "figures"
 OUT = ROOT / "outputs" / "paper_draft.md"
 
-TITLE = ("Hidden Flood Risk Outside the Floodplain: A Reproducible Tract-Based Flag and Open Parcel Web Map "
-         "for Harris County, Texas")
+TITLE = ("Hidden Flood Risk Outside the Floodplain: Out-of-Time Validation, the Insurance Effect and an Open "
+         "Parcel Web Map for Harris County, Texas")
 AUTHOR = "Shahbaz Ali Syed (Independent Researcher, Hyderabad, Pakistan; ORCID 0009-0003-4559-691X)"
 
 # Captions for the two model figures (supplement), which have no caption file of their own.
