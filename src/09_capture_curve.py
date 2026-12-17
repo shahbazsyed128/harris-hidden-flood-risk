@@ -1,9 +1,10 @@
 """Capture curves for the Hurricane Harvey test: does ranking tracts by the flag's own score find Harvey claims outside
 the SFHA better than simple alternatives?
 
-Population: residential parcels outside the SFHA (today's NFHL, interior point) and Harvey NFIP claims outside the SFHA
-(floodZoneCurrent B, C or X; the primary placement rule of src/06_validation_harvey.py), in the 2020 tracts with at least
-50 residential parcels (the tracts the claims trigger can flag; all have a model estimate).
+Population: residential parcels outside the SFHA (today's NFHL, interior point; housing stock as of 2017, HCAD yr_impr
+<= 2017, as in the primary Harvey test) and Harvey NFIP claims outside the SFHA (floodZoneCurrent B, C or X; the primary
+placement rule of src/06_validation_harvey.py), in the 2020 tracts with at least 50 such parcels (the tracts the claims
+trigger can flag; all have a model estimate).
 
 Each method ranks the tracts by a score (higher = riskier). Adding tracts from the highest score down traces the
 cumulative share of outside-SFHA residential parcels (x) against the cumulative share of outside-SFHA Harvey claims
@@ -178,14 +179,14 @@ def figure(s: dict, pts: pd.DataFrame) -> None:
     ax.legend([h[i] for i in order], [lab[i] for i in order], loc="lower right", fontsize=7, frameon=False,
               title=f"Captured at {x0:.1f}% of parcels; area under the curve", title_fontsize=7, alignment="left",
               handlelength=3.2)
-    fig.text(0.01, -0.01, f"{s['tracts']:,} tracts with at least 50 residential parcels. Claims placed by floodZoneCurrent "
+    fig.text(0.01, -0.01, f"{s['tracts']:,} tracts with at least 50 residential parcels improved by 2017. Claims placed by floodZoneCurrent "
              "and 2020 tract. Source: src/09_capture_curve.py.", fontsize=7, color=INK2, ha="left", va="top")
     for ext in ("png", "svg"):
         fig.savefig(FIG / f"fig6_capture_curve.{ext}", bbox_inches="tight", facecolor="white",
                     metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     cap = ("**Figure 6.** Capture curves for Hurricane Harvey NFIP claims outside the SFHA. Tracts with at least 50 "
-           "residential parcels are ranked by each score, from the highest; the curve gives the cumulative share of "
+           "residential parcels improved by 2017 are ranked by each score, from the highest; the curve gives the cumulative share of "
            "residential parcels outside the SFHA (x) against the cumulative share of Harvey claims outside the SFHA "
            "(y). The dot marks the pre-2017 hidden-risk flag. Legend: share of claims captured at the flag's share of "
            "parcels, and the area under the curve (0.5 for random order). The model estimate is out-of-fold under "
@@ -212,8 +213,8 @@ def tables(s: dict) -> None:
                          f"{m['diff_a_area']:.3f} ({ci(m['diff_a_area_ci95'], 3)})"})
     df = pd.DataFrame(rows)
     md = ["# Table. Harvey claims outside the SFHA captured by ranking tracts on each score", "",
-          f"{s['tracts']:,} 2020 tracts with at least 50 residential parcels; {s['non_sfha_parcels']:,} residential "
-          f"parcels and {s['harvey_claims_outside_sfha']:,.0f} Harvey NFIP claims outside the SFHA (claims placed by "
+          f"{s['tracts']:,} 2020 tracts with at least 50 residential parcels improved by 2017; {s['non_sfha_parcels']:,} "
+          f"such parcels and {s['harvey_claims_outside_sfha']:,.0f} Harvey NFIP claims outside the SFHA (claims placed by "
           "their current flood zone and tract, as in Table 4). Captured: share of those claims in the top-ranked tracts "
           f"holding {s['flag_pct_parcels']:.1f}% of the parcels, the share flagged by the pre-2017 claims trigger. "
           "Area: area under the capture curve (Figure 6); 0.5 for random order. Differences: the flag's score minus "

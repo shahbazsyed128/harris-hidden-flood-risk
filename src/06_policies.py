@@ -89,6 +89,12 @@ def harris_policies() -> pd.DataFrame:
     return p
 
 
+def per_parcel_ratio() -> float:
+    """Primary per-parcel Harvey ratio from src/06_validation_harvey.py."""
+    v = json.loads((ROOT / "outputs" / "validation_summary.json").read_text(encoding="utf-8"))
+    return next(x for x in v["variants"] if x["variant"].startswith("A: pre-2017"))["ratio_hidden_neither"]
+
+
 def main() -> None:
     j4 = load_module("join_risk", "04_join_risk.py")
     val = load_module("validation", "06_validation_harvey.py")
@@ -129,7 +135,8 @@ def main() -> None:
     pol_placed17 = float(pf17[False].n.sum())
 
     # tract table
-    tr = tracts[["res_parcels", "sfha_parcels"]].copy()
+    # residential parcels as of 2017 (HCAD yr_impr <= 2017), the denominator of the Harvey test
+    tr = val.stock_tracts("2017").reindex(tracts.index).fillna(0).astype(int)
     tr["out_parcels"] = tr.res_parcels - tr.sfha_parcels
     piv = lambda d: d.pivot_table(index="GEOID", columns="zg", values="n", aggfunc="sum").reindex(tr.index).fillna(0.0)
     p17 = piv(pf17[True])
@@ -244,8 +251,8 @@ def main() -> None:
          "bootstrap over tracts.", ""] + md_table(out) + [
          f"With the rule's own trigger (T1), insured homes outside the SFHA in flagged tracts filed **{s1['rate_hidden']:.0f}** "
          f"Harvey claims per 1,000 policies, against **{s1['rate_neither']:.0f}** in other tracts: a ratio of "
-         f"**{s1['ratio']:.2f}** ({s1['ratio_ci95'][0]:.2f}-{s1['ratio_ci95'][1]:.2f}). Per parcel the ratio was 3.72 "
-         "(`outputs/notes/validation.md`), so dividing by policies "
+         f"**{s1['ratio']:.2f}** ({s1['ratio_ci95'][0]:.2f}-{s1['ratio_ci95'][1]:.2f}). Per parcel the ratio was "
+         f"{per_parcel_ratio():.2f} (`outputs/notes/validation.md`), so dividing by policies "
          f"{'keeps part of' if s1['ratio'] > 1 and s1['ratio_ci95'][0] > 1 else 'does not keep'} the signal: "
          f"{'flagged areas had more Harvey claims per insured home, not only more insured homes.' if s1['ratio_ci95'][0] > 1 else 'the difference per insured home is not clear.'}",
          "",

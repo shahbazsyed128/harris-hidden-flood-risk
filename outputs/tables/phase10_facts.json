@@ -19,12 +19,12 @@
     "Hurricane Beryl": 1269
   },
   "harvey_insurance_split": {
-    "per_home_ratio": 3.7179,
-    "per_insured_home_ratio": 1.9457,
-    "ln_per_home": 1.313,
-    "ln_per_insured_home": 0.666,
-    "share_per_insured_home_of_log_ratio": 0.507,
-    "policies_per_home_ratio": 1.97,
-    "ln_policies_per_home": 0.678
+    "per_home_ratio": 3.3019,
+    "per_insured_home_ratio": 1.9198,
+    "ln_per_home": 1.194,
+    "ln_per_insured_home": 0.652,
+    "share_per_insured_home_of_log_ratio": 0.546,
+    "policies_per_home_ratio": 1.768,
+    "ln_policies_per_home": 0.57
   }
 }

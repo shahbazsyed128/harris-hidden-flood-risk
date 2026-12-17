@@ -19,16 +19,15 @@ Design (out-of-time; avoids using Harvey to predict Harvey)
        hidden risk floodZoneCurrent is B, C or X and the claim's tract meets the trigger
        neither     floodZoneCurrent is B, C or X and the tract does not meet the trigger
        zone unknown / no tract   reported separately
-     Rates use residential parcels as the denominator, with the parcel's FEMA class from today's NFHL
-     (interior point): SFHA claims per 1,000 SFHA parcels; hidden-risk claims per 1,000 hidden-risk parcels;
+     Rates use residential parcels as the denominator, limited to the housing stock as of 2017 (HCAD yr_impr
+     <= 2017; the trigger uses the same parcels), with the parcel's FEMA class from today's NFHL (interior point): SFHA claims per 1,000 SFHA parcels; hidden-risk claims per 1,000 hidden-risk parcels;
      neither claims per 1,000 parcels that are outside the SFHA and not hidden risk.
   5. Uncertainty: 95% intervals from a cluster bootstrap over tracts (2,000 resamples, fixed seed).
 
 Robustness rows: ratedFloodZone instead of floodZoneCurrent; residential-occupancy claims only; claims thresholds
 P66.7 and P90; only tracts where >= 95% of residential parcels lie on FIRM panels that took effect before Harvey
 (EFF_DATE < 2017-08-25, from S_FIRM_PAN in the NFHL); housing stock as of 2017 (trigger and rate denominators from
-residential parcels whose HCAD yr_impr is 2017 or earlier, with parcels of unknown year dropped or kept, and a row
-that changes the rate denominators only); the trigger built from claims before 2015 (no 2015 Memorial Day or 2016
+today's parcels, trigger and rates or rates only, and parcels of unknown year kept); the trigger built from claims before 2015 (no 2015 Memorial Day or 2016
 Tax Day floods) or before 2010, with its Jaccard agreement with the pre-2017 trigger; a tract-level check that needs no claim flood zone (all
 Harvey claims per 1,000 residential parcels in triggered vs other tracts, among tracts where most parcels are
 outside the SFHA).
@@ -77,9 +76,10 @@ USGS_ZIP = ROOT / "data" / "raw" / "usgs_harvey" / "San_Jacinto.zip"
 HWM_JSON = ROOT / "data" / "raw" / "usgs_harvey" / "stn_hwms_harvey_harris.json"
 HWM_RADII_M = (250, 500)  # parcel "near a Harvey high-water mark": 250 m primary, 500 m sensitivity
 RESIDENTIAL_OCCUPANCY = [1, 2, 3, 11, 12, 13, 14, 15, 16]  # as in src/04_join_risk.py
-STOCK_LABELS = {"excl_missing": "A, parcels improved by 2017 (trigger and rates; year unknown dropped)",
-                "incl_missing": "A, parcels improved by 2017 or year unknown (trigger and rates)",
-                "rates_only": "A, parcels improved by 2017 (rates only; trigger as primary)"}
+PRIMARY = "A: pre-2017 claims trigger (primary)"
+STOCK_LABELS = {"today": "A, today's parcels (trigger and rates include homes improved after 2017)",
+                "today_rates": "A, today's parcels in the rates only (trigger as primary)",
+                "unknown": "A, parcels of unknown year kept"}
 EARLY_LABELS = {2015: "A, trigger from claims before 2015", 2010: "A, trigger from claims before 2010"}
 CAPTURE_TRACTS = PROCESSED / "harvey_capture_tracts.parquet"   # per-tract inputs for src/09_capture_curve.py
 t0 = time.time()
@@ -87,6 +87,36 @@ t0 = time.time()
 
 def say(m: str) -> None:
     print(f"[{time.time() - t0:5.0f}s] {m}", flush=True)
+
+
+def stock_info(pr: pd.DataFrame, index: pd.Index) -> tuple[dict, dict[str, pd.DataFrame]]:
+    """Residential parcels per 2020 tract (res_parcels, sfha_parcels by interior point) for three housing stocks:
+    "2017" (HCAD yr_impr <= 2017; the primary denominator of the Harvey test), "2017_or_unknown" (also parcels with
+    no yr_impr) and "today" (all parcels). pr: parcels_risk with LOWPARCELID, GEOID, class_point (file order)."""
+    yr = pd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "yr_impr"])
+    assert (yr.LOWPARCELID.values == pr.LOWPARCELID.values).all(), "parcel order mismatch (yr_impr)"
+    yv = yr.yr_impr.astype(float).to_numpy()
+    sf = (pr.class_point == "SFHA_100YR").to_numpy()
+
+    def count(keep: np.ndarray) -> pd.DataFrame:
+        d = pd.DataFrame({"GEOID": pr.GEOID.values, "sf": sf})[keep].groupby("GEOID")
+        return pd.DataFrame({"res_parcels": d.size(), "sfha_parcels": d.sf.sum()}).reindex(index).fillna(0).astype(int)
+
+    keep17 = yv <= BASE_YEAR
+    stocks = {"2017": count(keep17), "2017_or_unknown": count(keep17 | np.isnan(yv)), "today": count(np.ones(len(yv), bool))}
+    info = {"parcels": int(len(yv)), "parcels_2017": int(keep17.sum()), "missing_yr_impr": int(np.isnan(yv).sum()),
+            "improved_after_2017": int((yv > BASE_YEAR).sum()),
+            "pct_improved_after_2017": float(100 * (yv > BASE_YEAR).mean()),
+            "improved_after_2017_outside_sfha": int(((yv > BASE_YEAR) & ~sf).sum()),
+            "pct_outside_sfha_improved_after_2017": float(100 * ((yv > BASE_YEAR) & ~sf).sum() / (~sf).sum())}
+    return info, stocks
+
+
+def stock_tracts(which: str = "2017") -> pd.DataFrame:
+    """Tract table (index GEOID; res_parcels, sfha_parcels) for a housing stock, for other scripts (policies, model)."""
+    pr = pd.read_parquet(PROCESSED / "parcels_risk.parquet", columns=["LOWPARCELID", "GEOID", "class_point"])
+    idx = pd.read_parquet(PROCESSED / "tracts_risk.parquet", columns=["GEOID"]).GEOID
+    return stock_info(pr, pd.Index(idx, name="GEOID"))[1][which]
 
 
 def load_phase4():
@@ -303,73 +333,58 @@ def main() -> None:
     say(f"Harvey claims: {n_harvey_all:,} (allocated weight {hv.w.sum():,.1f}); pre-{BASE_YEAR} claims weight "
         f"{pre.w.sum():,.1f}; Harvey claims with yearOfLoss < {BASE_YEAR}: {int((hv.yearOfLoss < BASE_YEAR).sum())}")
 
-    # tract table: parcels by today's FEMA class
-    tr = tracts[["res_parcels", "sfha_parcels", "nri_flood_rating", "claims_all_per1k"]].copy()
-    tr["pre_per1k"] = np.where(tr.res_parcels > 0, 1000 * pre.groupby("GEOID").w.sum().reindex(tr.index).fillna(0)
-                               / tr.res_parcels.replace(0, np.nan), np.nan)
-    elig = tr.res_parcels >= MIN_PARCELS
-    nri = tr.nri_flood_rating.map({r: i for i, r in enumerate(NRI_ORDER)}) >= NRI_ORDER.index(NRI_MIN)
+    # tract tables. Primary: the housing stock as of 2017, i.e. residential parcels whose HCAD yr_impr (year improved)
+    # is 2017 or earlier (unknown year dropped), by today's FEMA class. Today's parcels are a robustness row.
+    tr_today = tracts[["res_parcels", "sfha_parcels", "nri_flood_rating", "claims_all_per1k"]].copy()
+    yr_info, stocks = stock_info(pr, tr_today.index)
+    tr = tr_today.copy()
+    tr[["res_parcels", "sfha_parcels"]] = stocks["2017"]
+    tr_unknown = tr_today.copy()
+    tr_unknown[["res_parcels", "sfha_parcels"]] = stocks["2017_or_unknown"]
+    assert (stocks["today"].res_parcels == tr_today.res_parcels).all(), "parcel counts by tract differ from tracts_risk"
+    pre_w = pre.groupby("GEOID").w.sum()
 
-    def trig_claims(col: str, q: float) -> tuple[pd.Series, float]:
-        thr = float(tr.loc[elig, col].quantile(q))
-        return elig & (tr[col] >= thr), thr
+    def per1k(t: pd.DataFrame, w_: pd.Series) -> pd.Series:
+        return pd.Series(np.where(t.res_parcels > 0, 1000 * w_.reindex(t.index).fillna(0)
+                                  / t.res_parcels.replace(0, np.nan), np.nan), index=t.index)
 
-    trig_pre, thr_pre = trig_claims("pre_per1k", Q_MAIN)
-    trig_all, thr_all = trig_claims("claims_all_per1k", Q_MAIN)
-    agree = int((trig_pre & trig_all).sum()), int((trig_pre | trig_all).sum())
+    def trig_on(t: pd.DataFrame, rate: pd.Series, q: float = Q_MAIN) -> tuple[pd.Series, float]:
+        el = t.res_parcels >= MIN_PARCELS
+        thr = float(rate[el].quantile(q))
+        return el & (rate >= thr), thr
 
     def jaccard(a: pd.Series, b: pd.Series) -> float:
         return float((a & b).sum() / max(1, (a | b).sum()))
+
+    tr["pre_per1k"] = per1k(tr, pre_w)
+    elig = tr.res_parcels >= MIN_PARCELS
+    nri = tr.nri_flood_rating.map({r: i for i, r in enumerate(NRI_ORDER)}) >= NRI_ORDER.index(NRI_MIN)
+    trig_pre, thr_pre = trig_on(tr, tr.pre_per1k)
+    # the map's all-years trigger, exactly as published (today's parcels)
+    trig_all, thr_all = trig_on(tr_today, tr_today.claims_all_per1k)
+    agree = int((trig_pre & trig_all).sum()), int((trig_pre | trig_all).sum())
+    # today's parcels (trigger and rates), and parcels of unknown year kept
+    trig_today, thr_today = trig_on(tr_today, per1k(tr_today, pre_w))
+    trig_unknown, thr_unknown = trig_on(tr_unknown, per1k(tr_unknown, pre_w))
+    alt_stock = {"today": {"threshold_per1k": thr_today, "tracts": int(trig_today.sum()),
+                           "jaccard_with_primary": jaccard(trig_today, trig_pre)},
+                 "2017_or_unknown": {"threshold_per1k": thr_unknown, "tracts": int(trig_unknown.sum()),
+                                     "jaccard_with_primary": jaccard(trig_unknown, trig_pre)}}
+    say(f"primary stock (yr_impr <= {BASE_YEAR}): {yr_info['parcels_2017']:,} parcels; threshold {thr_pre:.1f}, "
+        f"{int(trig_pre.sum())} tracts; today's parcels: threshold {thr_today:.1f}, {int(trig_today.sum())} tracts, "
+        f"Jaccard {alt_stock['today']['jaccard_with_primary']:.3f}")
 
     # Persistence: trigger from older claims only (before 2015 leaves out the 2015 Memorial Day and 2016 Tax Day
     # floods; before 2010 also leaves out 2010-2014), same rule otherwise.
     early = {}
     for yr_end in (2015, 2010):
         e = cl[cl.yearOfLoss < yr_end]
-        tr[f"pre{yr_end}_per1k"] = np.where(tr.res_parcels > 0, 1000 * e.groupby("GEOID").w.sum().reindex(tr.index)
-                                            .fillna(0) / tr.res_parcels.replace(0, np.nan), np.nan)
-        t_e, thr_e = trig_claims(f"pre{yr_end}_per1k", Q_MAIN)
+        t_e, thr_e = trig_on(tr, per1k(tr, e.groupby("GEOID").w.sum()))
         early[yr_end] = {"trig": t_e, "threshold_per1k": thr_e, "claims": int((claims.yearOfLoss < yr_end).sum()),
                          "claims_allocated": float(e.w.sum()), "tracts": int(t_e.sum()),
                          "jaccard_with_pre2017": jaccard(t_e, trig_pre)}
         say(f"trigger from claims before {yr_end}: {early[yr_end]['claims']:,} claims, threshold {thr_e:.1f}, "
             f"{int(t_e.sum())} tracts, Jaccard with pre-2017 trigger {early[yr_end]['jaccard_with_pre2017']:.3f}")
-
-    # Housing stock as of 2017. Residential parcels whose HCAD yr_impr (year improved) is 2017 or earlier;
-    # parcels with no yr_impr either dropped or kept. Trigger and rates rebuilt on that stock.
-    yr = pd.read_parquet(INTERIM / "parcels_res.parquet", columns=["LOWPARCELID", "yr_impr"])
-    assert (yr.LOWPARCELID.values == pr.LOWPARCELID.values).all(), "parcel order mismatch (yr_impr)"
-    yv = yr.yr_impr.astype(float).to_numpy()
-    sf = (pr.class_point == "SFHA_100YR").to_numpy()
-
-    def stock(keep: np.ndarray) -> pd.DataFrame:
-        d = pd.DataFrame({"GEOID": pr.GEOID.values, "sf": sf})[keep].groupby("GEOID")
-        return pd.DataFrame({"res_parcels": d.size(), "sfha_parcels": d.sf.sum()}).reindex(tr.index).fillna(0).astype(int)
-
-    full = stock(np.ones(len(pr), bool))
-    assert (full.res_parcels == tr.res_parcels).all() and (full.sfha_parcels == tr.sfha_parcels).all(), \
-        "parcel counts by tract differ from tracts_risk"
-    stock2017 = {}
-    for key, keep in [("excl_missing", yv <= BASE_YEAR), ("incl_missing", (yv <= BASE_YEAR) | np.isnan(yv))]:
-        st = stock(keep)
-        t2 = tr.copy()
-        t2[["res_parcels", "sfha_parcels"]] = st
-        t2["pre_per1k"] = np.where(t2.res_parcels > 0, 1000 * pre.groupby("GEOID").w.sum().reindex(t2.index).fillna(0)
-                                   / t2.res_parcels.replace(0, np.nan), np.nan)
-        el2 = t2.res_parcels >= MIN_PARCELS
-        thr2 = float(t2.loc[el2, "pre_per1k"].quantile(Q_MAIN))
-        trig2 = el2 & (t2.pre_per1k >= thr2)
-        stock2017[key] = {"tr": t2, "trig": trig2, "threshold_per1k": thr2, "parcels": int(keep.sum()),
-                          "tracts": int(trig2.sum()), "jaccard_with_pre2017": jaccard(trig2, trig_pre)}
-    yr_info = {"parcels": int(len(yv)), "missing_yr_impr": int(np.isnan(yv).sum()),
-               "improved_after_2017": int((yv > BASE_YEAR).sum()),
-               "pct_improved_after_2017": float(100 * (yv > BASE_YEAR).mean()),
-               "improved_after_2017_outside_sfha": int(((yv > BASE_YEAR) & ~sf).sum()),
-               "pct_outside_sfha_improved_after_2017": float(100 * ((yv > BASE_YEAR) & ~sf).sum() / (~sf).sum())}
-    say(f"yr_impr: {yr_info['missing_yr_impr']} parcels missing; {yr_info['improved_after_2017']:,} improved after "
-        f"{BASE_YEAR} ({yr_info['pct_improved_after_2017']:.1f}%); stock-2017 trigger: "
-        f"{stock2017['excl_missing']['tracts']} tracts, threshold {stock2017['excl_missing']['threshold_per1k']:.1f}, "
-        f"Jaccard {stock2017['excl_missing']['jaccard_with_pre2017']:.3f}")
 
     # FIRM panels in effect before Harvey: share of each tract's residential parcels on such panels
     z = ROOT / "data" / "raw" / "nfhl" / "NFHL_48201C.zip"
@@ -386,43 +401,30 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     hv_res = hv[hv.occupancyType.isin(RESIDENTIAL_OCCUPANCY)]
     rows, summ = [], []
+    # (label, trigger, claims, zone column, tract mask, tract table)
     specs = [
-        ("A: pre-2017 claims trigger (primary)", trig_pre, hv, "floodZoneCurrent", None),
-        (f"B: pre-2017 claims OR NRI {NRI_MIN}", trig_pre | nri, hv, "floodZoneCurrent", None),
-        ("A, zone = ratedFloodZone", trig_pre, hv, "ratedFloodZone", None),
-        ("A, residential-occupancy claims only", trig_pre, hv_res, "floodZoneCurrent", None),
-        ("A, threshold P66.7", trig_claims("pre_per1k", 2 / 3)[0], hv, "floodZoneCurrent", None),
-        ("A, threshold P90", trig_claims("pre_per1k", 0.90)[0], hv, "floodZoneCurrent", None),
+        (PRIMARY, trig_pre, hv, "floodZoneCurrent", None, tr),
+        (f"B: pre-2017 claims OR NRI {NRI_MIN}", trig_pre | nri, hv, "floodZoneCurrent", None, tr),
+        ("A, zone = ratedFloodZone", trig_pre, hv, "ratedFloodZone", None, tr),
+        ("A, residential-occupancy claims only", trig_pre, hv_res, "floodZoneCurrent", None, tr),
+        ("A, threshold P66.7", trig_on(tr, tr.pre_per1k, 2 / 3)[0], hv, "floodZoneCurrent", None, tr),
+        ("A, threshold P90", trig_on(tr, tr.pre_per1k, 0.90)[0], hv, "floodZoneCurrent", None, tr),
         (f"A, tracts with >= {PRE_PANEL_MIN:.0%} of parcels on pre-Harvey FIRM panels", trig_pre, hv,
-         "floodZoneCurrent", pre_panel_tract),
-        ("Reference (circular): all-years claims trigger, as on the map", trig_all, hv, "floodZoneCurrent", None),
+         "floodZoneCurrent", pre_panel_tract, tr),
+        (STOCK_LABELS["today"], trig_today, hv, "floodZoneCurrent", None, tr_today),
+        (STOCK_LABELS["today_rates"], trig_pre, hv, "floodZoneCurrent", None, tr_today),
+        (STOCK_LABELS["unknown"], trig_unknown, hv, "floodZoneCurrent", None, tr_unknown),
+        (EARLY_LABELS[2015], early[2015]["trig"], hv, "floodZoneCurrent", None, tr),
+        (EARLY_LABELS[2010], early[2010]["trig"], hv, "floodZoneCurrent", None, tr),
+        ("Reference (circular): all-years claims trigger, as on the map", trig_all, hv, "floodZoneCurrent", None, tr),
     ]
-    # Added rows (housing stock as of 2017; older claims only). Each draws from a fresh generator with the same seed,
-    # after the rows above, so it resamples the same tracts as the primary row and leaves every earlier interval
-    # (and the parcel-level checks below, which share `rng`) unchanged. Listed before the reference row.
-    added = [(STOCK_LABELS["excl_missing"], stock2017["excl_missing"]["trig"], stock2017["excl_missing"]["tr"]),
-             (STOCK_LABELS["incl_missing"], stock2017["incl_missing"]["trig"], stock2017["incl_missing"]["tr"]),
-             (STOCK_LABELS["rates_only"], trig_pre, stock2017["excl_missing"]["tr"]),
-             (EARLY_LABELS[2015], early[2015]["trig"], tr), (EARLY_LABELS[2010], early[2010]["trig"], tr)]
-    for label, trig, c, zc, mask in specs:
-        r, s = evaluate(label, tr, trig, c, zc, rng, mask)
+    for label, trig, c, zc, mask, t_use in specs:
+        r, s = evaluate(label, t_use, trig, c, zc, rng, mask)
         s["jaccard_with_pre2017"] = jaccard(trig.reindex(tr.index).fillna(False).astype(bool), trig_pre)
         rows += r
         summ.append(s)
         say(f"{label}: hidden {s['rate_hidden']:.1f} vs neither {s['rate_neither']:.1f} per 1,000 "
             f"(ratio {s['ratio_hidden_neither']:.2f}, 95% CI {s['ratio_ci95'][0]:.2f}-{s['ratio_ci95'][1]:.2f})")
-
-    add_rows, add_summ = [], []
-    for label, trig, t_use in added:
-        r, s = evaluate(label, t_use, trig, hv, "floodZoneCurrent", np.random.default_rng(SEED))
-        s["jaccard_with_pre2017"] = jaccard(trig.reindex(tr.index).fillna(False).astype(bool), trig_pre)
-        add_rows += r
-        add_summ.append(s)
-        say(f"{label}: hidden {s['rate_hidden']:.1f} vs neither {s['rate_neither']:.1f} per 1,000 "
-            f"(ratio {s['ratio_hidden_neither']:.2f}, 95% CI {s['ratio_ci95'][0]:.2f}-{s['ratio_ci95'][1]:.2f})")
-    ref_at = next(i for i, r in enumerate(rows) if r["variant"].startswith("Reference"))
-    rows[ref_at:ref_at] = add_rows
-    summ[-1:-1] = add_summ
 
     # tract-level check without claim flood zones: tracts where most parcels are outside the SFHA
     dom = tr.res_parcels.gt(0) & ((tr.res_parcels - tr.sfha_parcels) / tr.res_parcels > 0.5)
@@ -465,7 +467,8 @@ def main() -> None:
         "extent_check": ext,
         "usgs_check": usgs,
         "yr_impr": yr_info,
-        "stock_2017": {k: {kk: vv for kk, vv in v.items() if kk not in ("tr", "trig")} for k, v in stock2017.items()},
+        "primary_stock": f"residential parcels with HCAD yr_impr <= {BASE_YEAR} (unknown year dropped)",
+        "alternative_stock": alt_stock,
         "early_trigger": {str(k): {kk: vv for kk, vv in v.items() if kk != "trig"} for k, v in early.items()},
     }
     # per-tract inputs for the capture curves (src/09_capture_curve.py): outside-SFHA parcels and Harvey claims
@@ -500,7 +503,10 @@ def main() -> None:
          f"- **Baseline (no Harvey information):** NFIP claims with `yearOfLoss` < {BASE_YEAR}, allocated to 2020 tracts "
          "with the Phase 4 functions. Claims trigger: tract with at least "
          f"{MIN_PARCELS} residential parcels and pre-{BASE_YEAR} claims per 1,000 residential parcels at or above the "
-         f"75th percentile of such tracts (**{thr_pre:.1f}**; the all-years threshold used on the map is {thr_all:.1f}).",
+         f"75th percentile of such tracts (**{thr_pre:.1f}**; the all-years threshold used on the map is {thr_all:.1f}). "
+         f"**Housing stock as of {BASE_YEAR}:** the residential parcels in the trigger and in every rate are those whose "
+         f"HCAD `yr_impr` (year improved) is {BASE_YEAR} or earlier ({yr_info['parcels_2017']:,} of "
+         f"{yr_info['parcels']:,}; parcels with no `yr_impr` dropped); today's parcels are a robustness row.",
          "- **Classification A (primary):** hidden risk = outside the SFHA and the pre-2017 claims trigger. "
          f"**Classification B:** A or NRI flood rating '{NRI_MIN}' (the alternative definition; NRI v1.20 may include Harvey in its loss history, "
          "so B is not fully out-of-time).",
@@ -594,12 +600,11 @@ def main() -> None:
          f"HCAD `yr_impr` (year improved) is missing for {yr_info['missing_yr_impr']:,} of {yr_info['parcels']:,} "
          f"residential parcels; {yr_info['improved_after_2017']:,} ({yr_info['pct_improved_after_2017']:.1f}%) were "
          f"improved after {BASE_YEAR} ({yr_info['pct_outside_sfha_improved_after_2017']:.1f}% of parcels outside the "
-         "SFHA). The stock-2017 rows rebuild the trigger (pre-2017 claims per 1,000 parcels improved by 2017, same "
-         "P75 rule among tracts with at least 50 such parcels) and the rate denominators on those parcels: "
-         f"threshold {stock2017['excl_missing']['threshold_per1k']:.1f}, {stock2017['excl_missing']['tracts']} tracts, "
-         f"Jaccard agreement with the primary pre-2017 trigger {stock2017['excl_missing']['jaccard_with_pre2017']:.3f} "
-         f"(keeping parcels of unknown year: {stock2017['incl_missing']['tracts']} tracts, Jaccard "
-         f"{stock2017['incl_missing']['jaccard_with_pre2017']:.3f}). `yr_impr` may record a rebuild or major "
+         "SFHA). The primary test uses the parcels improved by 2017. With today's parcels instead (trigger and rates) "
+         f"the threshold is {alt_stock['today']['threshold_per1k']:.1f} and {alt_stock['today']['tracts']} tracts meet "
+         f"it (Jaccard agreement with the primary trigger {alt_stock['today']['jaccard_with_primary']:.3f}); keeping "
+         f"parcels of unknown year: {alt_stock['2017_or_unknown']['tracts']} tracts, Jaccard "
+         f"{alt_stock['2017_or_unknown']['jaccard_with_primary']:.3f}. `yr_impr` may record a rebuild or major "
          "remodel rather than the original construction, so a home that stood during Harvey can be dropped; "
          "demolished homes are not in today's parcels at all.", "",
          f"Older claims only: {early[2015]['claims']:,} claims before 2015 (threshold "
@@ -623,8 +628,8 @@ def main() -> None:
          f"{100 - pct_parcels_on_pre(summary):.1f}% of residential parcels lie on panels that took effect on or after "
          f"{LANDFALL.date()}. The pre-Harvey-panel variant restricts to tracts where at least {PRE_PANEL_MIN:.0%} of "
          "parcels are on older panels.",
-         "- **Today's parcels.** Residential parcels are the 2026 HCAD inventory, so homes built after 2017 are in the "
-         "denominators.",
+         "- **Housing stock.** The 2026 HCAD inventory, limited to parcels whose `yr_impr` is 2017 or earlier; `yr_impr` "
+         "may record a later rebuild, and demolished homes are missing.",
          f"- **Repeat flooding.** The baseline contains earlier events (largest by claims: {top_pre_txt}); "
          "part of the signal is that the same places flood repeatedly, which is the premise of the method but means "
          "this is not a test on new territory.",

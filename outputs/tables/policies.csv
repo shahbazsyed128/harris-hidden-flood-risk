@@ -1,17 +1,17 @@
 analysis,group,harvey_claims,policies_in_force,claims_per_1000_policies,ci95_low,ci95_high
 T1 pre-2017 claims per parcel; residential claims / residential policies,SFHA,23614.0000,66711.0000,353.9746,310.4508,400.7020
-T1 pre-2017 claims per parcel; residential claims / residential policies,hidden risk,8740.2142,44035.5702,198.4808,163.9724,235.2842
-T1 pre-2017 claims per parcel; residential claims / residential policies,neither,12992.7858,127370.4298,102.0079,90.2081,114.7883
-T1 pre-2017 claims per parcel; residential claims / residential policies,ratio hidden / neither,,,1.9457,1.5637,2.4075
+T1 pre-2017 claims per parcel; residential claims / residential policies,hidden risk,8583.3395,43492.1893,197.3536,163.0486,234.9411
+T1 pre-2017 claims per parcel; residential claims / residential policies,neither,13149.6605,127913.8107,102.8009,91.4769,116.0003
+T1 pre-2017 claims per parcel; residential claims / residential policies,ratio hidden / neither,,,1.9198,1.5296,2.3716
 T1 pre-2017 claims per parcel; all claims / all policies,SFHA,25328.0000,71439.0000,354.5402,314.7494,398.3784
-T1 pre-2017 claims per parcel; all claims / all policies,hidden risk,9090.1936,45730.6397,198.7769,164.4298,235.3103
-T1 pre-2017 claims per parcel; all claims / all policies,neither,13927.8064,131303.3603,106.0735,94.3567,119.6679
-T1 pre-2017 claims per parcel; all claims / all policies,ratio hidden / neither,,,1.8740,1.4917,2.3168
+T1 pre-2017 claims per parcel; all claims / all policies,hidden risk,8940.4727,45174.0446,197.9117,163.1942,234.7042
+T1 pre-2017 claims per parcel; all claims / all policies,neither,14077.5273,131859.9554,106.7612,95.1372,120.1953
+T1 pre-2017 claims per parcel; all claims / all policies,ratio hidden / neither,,,1.8538,1.4810,2.2915
 T2 2010-2016 claims per parcel; residential claims / residential policies,SFHA,23614.0000,66711.0000,353.9746,313.0705,401.9931
-T2 2010-2016 claims per parcel; residential claims / residential policies,hidden risk,8858.6796,43863.5896,201.9598,166.6482,241.4763
-T2 2010-2016 claims per parcel; residential claims / residential policies,neither,12874.3204,127542.4104,100.9415,89.9660,113.4692
-T2 2010-2016 claims per parcel; residential claims / residential policies,ratio hidden / neither,,,2.0008,1.5878,2.4728
+T2 2010-2016 claims per parcel; residential claims / residential policies,hidden risk,8644.7053,44131.0622,195.8871,158.9400,234.7496
+T2 2010-2016 claims per parcel; residential claims / residential policies,neither,13088.2947,127274.9378,102.8348,91.7334,115.8210
+T2 2010-2016 claims per parcel; residential claims / residential policies,ratio hidden / neither,,,1.9049,1.5194,2.3780
 T3 2010-2016 claims per policy-year; residential claims / residential policies,SFHA,23614.0000,66711.0000,353.9746,310.1943,400.1930
-T3 2010-2016 claims per policy-year; residential claims / residential policies,hidden risk,6955.8967,35622.3485,195.2678,161.7433,233.1147
-T3 2010-2016 claims per policy-year; residential claims / residential policies,neither,14777.1033,135783.6515,108.8283,95.9439,124.4323
-T3 2010-2016 claims per policy-year; residential claims / residential policies,ratio hidden / neither,,,1.7943,1.4363,2.2406
+T3 2010-2016 claims per policy-year; residential claims / residential policies,hidden risk,6979.8082,35763.7258,195.1645,161.7433,232.8957
+T3 2010-2016 claims per policy-year; residential claims / residential policies,neither,14753.1918,135642.2742,108.7654,95.8721,124.3647
+T3 2010-2016 claims per policy-year; residential claims / residential policies,ratio hidden / neither,,,1.7944,1.4387,2.2404

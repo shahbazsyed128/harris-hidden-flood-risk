@@ -43,15 +43,15 @@ main rule,tracts_claims_trigger: published,255.0000
 main rule,tracts_claims_trigger: without buyout parcels,255.0000
 main rule,"claims-trigger tracts, Jaccard published vs without",1.0000
 "Harvey, post-Harvey buyout lots added",SFHA: lots added,1182.0000
-"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, published",260.4207
-"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, with lots",257.2938
-"Harvey, post-Harvey buyout lots added",hidden risk: lots added,43.0000
-"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, published",55.8355
-"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, with lots",55.8208
-"Harvey, post-Harvey buyout lots added",neither: lots added,13.0000
-"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, published",15.0179
-"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, with lots",15.0177
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, published",289.5688
+"Harvey, post-Harvey buyout lots added","SFHA: claims per 1,000, with lots",285.7078
+"Harvey, post-Harvey buyout lots added",hidden risk: lots added,44.0000
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, published",57.9722
+"Harvey, post-Harvey buyout lots added","hidden risk: claims per 1,000, with lots",57.9557
+"Harvey, post-Harvey buyout lots added",neither: lots added,12.0000
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, published",17.5572
+"Harvey, post-Harvey buyout lots added","neither: claims per 1,000, with lots",17.5569
 "Harvey, post-Harvey buyout lots added",post-Harvey lots without a 2020 tract,0.0000
 "Harvey, post-Harvey buyout lots added",post-Harvey lots still residential parcels (not added),17.0000
-"Harvey, post-Harvey buyout lots added","ratio hidden / neither, published",3.7179
-"Harvey, post-Harvey buyout lots added","ratio hidden / neither, with lots",3.7170
+"Harvey, post-Harvey buyout lots added","ratio hidden / neither, published",3.3019
+"Harvey, post-Harvey buyout lots added","ratio hidden / neither, with lots",3.3010

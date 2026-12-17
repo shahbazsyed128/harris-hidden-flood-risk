@@ -274,10 +274,10 @@ def fig4(src: dict) -> dict:
         ax2.plot(row.claims_per_1000_parcels, yy, "o", color=col, markersize=5, markeredgecolor="white",
                  markeredgewidth=0.8)
         ax2.text(row.ci95_high + 0.12, yy, f"{row.claims_per_1000_parcels:.2f}", va="center", fontsize=7, color=INK)
-    short = {prim: "A: pre-2017 claims (primary)",
-             "A, parcels improved by 2017 (trigger and rates; year unknown dropped)": "A, homes improved by 2017",
-             "A, parcels improved by 2017 or year unknown (trigger and rates)": "A, homes improved by 2017 or year unknown",
-             "A, parcels improved by 2017 (rates only; trigger as primary)": "A, homes improved by 2017 (rates only)",
+    short = {prim: "A: pre-2017 claims, homes as of 2017 (primary)",
+             "A, today's parcels (trigger and rates include homes improved after 2017)": "A, today's parcels",
+             "A, today's parcels in the rates only (trigger as primary)": "A, today's parcels (rates only)",
+             "A, parcels of unknown year kept": "A, homes of unknown year kept",
              "A, trigger from claims before 2015": "A, claims before 2015 only",
              "A, trigger from claims before 2010": "A, claims before 2010 only"}
     labels = [short.get(t, t.replace("A, ", "A, ").replace("Reference (circular): all-years claims trigger, as on the map",
@@ -391,10 +391,12 @@ def tables(src: dict) -> None:
     tc = t3_panel(v[usgs], "flooded_per_1000_parcels", "C")
     pd.concat([ta, tb, tc]).to_csv(TABLES / "table3_validation.csv", index=False)
     md = ["# Table 3. Hurricane Harvey validation", "",
-          "Hidden-risk flag built from claims before 2017 only (except the reference row). Source: "
+          "Hidden-risk flag built from claims before 2017 only (except the reference row), on the housing stock as of 2017. "
+          "Source: "
           "`outputs/tables/validation.csv` (src/06_validation_harvey.py); design and weaknesses: "
           "`outputs/notes/validation.md`.", "",
-          "**Panel A.** Harvey NFIP claims per 1,000 residential parcels.", ""]
+          "**Panel A.** Harvey NFIP claims per 1,000 residential parcels improved by 2017 (HCAD year improved), except the "
+           "today's-parcels rows.", ""]
     md += md_table(ta.drop(columns="Panel"))
     md += ["**Panel B.** Residential parcels inside the Copernicus EMSR229 radar flood extent (2017-08-28) per 1,000 "
            "parcels; no claims used. 100 m radar misses most urban flooding, and most parcels inside the extent were "
@@ -450,8 +452,8 @@ def captions(src: dict, f1: dict, tab: pd.DataFrame, f4: dict) -> None:
          "Flood Hazard Layer; NFIP, National Flood Insurance Program; NRI, National Risk Index; ACS, American "
          "Community Survey; TIGER, Topologically Integrated Geographic Encoding and Referencing.", "",
          "**Figure 4.** Hurricane Harvey validation. The hidden-risk flag was rebuilt from NFIP claims before 2017 "
-         "only and compared with the claims tagged \"Hurricane Harvey\". (a) Harvey claims per 1,000 residential "
-         "parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by "
+         "only and compared with the claims tagged \"Hurricane Harvey\"; residential parcels are those improved by 2017 "
+         "(HCAD year improved). (a) Harvey claims per 1,000 residential parcels inside the SFHA, in the hidden-risk group and outside the SFHA without the flag (claims placed by "
          "their current flood zone and 2020 tract). (b) Rate ratio, hidden-risk vs not flagged, for the primary "
          f"classification ({f4['ratio']:.2f}) and robustness variants; gray: the all-years trigger used on the map, "
          "which includes Harvey (circular, for reference). Whiskers: 95% intervals from a cluster bootstrap over "

@@ -4,8 +4,8 @@ The flag's Harvey test (src/06_validation_harvey.py) rebuilds the claims trigger
 compares Harvey claims per 1,000 residential parcels outside the SFHA in flagged and other tracts. This script
 puts the model estimate (src/09_ml_optional.py) on the same footing:
 
-1. target: the pre-2017 claims trigger (claims with yearOfLoss < 2017 per 1,000 residential parcels in the top
-   quarter of tracts with at least 50 residential parcels), the same tracts as the flag's primary Harvey test;
+1. target: the pre-2017 claims trigger (claims with yearOfLoss < 2017 per 1,000 residential parcels improved by 2017,
+   top quarter of tracts with at least 50 such parcels), the same tracts as the flag's primary Harvey test;
 2. a random forest on the saved tract features (data/processed/ml_tracts.parquet) with the same spatial
    cross-validation as Phase 9 (10 k-means clusters, 5 folds, 5 repeats); out-of-fold probabilities averaged
    over the repeats, so no tract is scored by a model that saw its own label;
@@ -87,7 +87,7 @@ def main() -> None:
     pre = cl[cl.yearOfLoss < V.BASE_YEAR]
 
     tracts = pd.read_parquet(PROCESSED / "tracts_risk.parquet").drop(columns="geometry").set_index("GEOID")
-    tr = tracts[["res_parcels", "sfha_parcels"]].copy()
+    tr = V.stock_tracts("2017").reindex(tracts.index).fillna(0).astype(int)  # housing stock as of 2017, as the flag's test
     tr["pre_per1k"] = np.where(tr.res_parcels > 0, 1000 * pre.groupby("GEOID").w.sum().reindex(tr.index).fillna(0)
                                / tr.res_parcels.replace(0, np.nan), np.nan)
     elig = tr.res_parcels >= V.MIN_PARCELS

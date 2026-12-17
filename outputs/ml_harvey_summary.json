@@ -1,30 +1,30 @@
 {
- "commit": "9f5085c",
- "pre2017_threshold_per1k": 135.87786259541986,
+ "commit": "6ba8c99",
+ "pre2017_threshold_per1k": 146.38852496301092,
  "modelled_tracts": 1017,
- "pre2017_trigger_tracts_modelled": 255,
+ "pre2017_trigger_tracts_modelled": 253,
  "harvey_claims_total": 48977.0,
  "oof_auc_vs_pre2017_target": {
-  "model, physical predictors (set P)": 0.6332664299315526,
-  "model, physical predictors + FEMA zone shares (set A)": 0.7212958674283362,
-  "SFHA share alone (no model)": 0.712541814626113
+  "model, physical predictors (set P)": 0.6249301574819445,
+  "model, physical predictors + FEMA zone shares (set A)": 0.7177068890590401,
+  "SFHA share alone (no model)": 0.718061275169174
  },
  "variants": [
   {
    "variant": "pre-2017 claims flag (the paper's primary test)",
    "tracts": 1115,
-   "tracts_triggered": 255,
+   "tracts_triggered": 253,
    "harvey_claims": 48977.0,
-   "rate_sfha": 260.42073659750355,
-   "rate_hidden": 55.83554120145561,
-   "rate_neither": 15.017943916752575,
-   "ratio_hidden_neither": 3.717921808135856,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 57.97219981221643,
+   "rate_neither": 17.557207944734945,
+   "ratio_hidden_neither": 3.301903126892174,
    "ratio_ci95": [
-    2.9535240482956135,
-    4.690315331660813
+    2.6282291645009805,
+    4.128115923185487
    ],
-   "pct_outside_claims_in_hidden": 39.491674403599696,
-   "pct_outside_parcels_in_hidden": 14.933123221679413,
+   "pct_outside_claims_in_hidden": 38.8412227606222,
+   "pct_outside_parcels_in_hidden": 16.131309824283573,
    "jaccard_with_claims_flag": 1.0
   },
   {
@@ -32,84 +32,84 @@
    "tracts": 1115,
    "tracts_triggered": 255,
    "harvey_claims": 48977.0,
-   "rate_sfha": 260.42073659750355,
-   "rate_hidden": 28.455056636125672,
-   "rate_neither": 19.387257322096353,
-   "ratio_hidden_neither": 1.4677195522491169,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 32.567936579267496,
+   "rate_neither": 21.872046422515513,
+   "ratio_hidden_neither": 1.489021006545662,
    "ratio_ci95": [
-    1.0502342925536283,
-    1.9939149194554844
+    1.0693230749855545,
+    1.9681677963985764
    ],
-   "pct_outside_claims_in_hidden": 25.653683630515957,
-   "pct_outside_parcels_in_hidden": 19.03470327843891,
-   "jaccard_with_claims_flag": 0.2028301886792453
+   "pct_outside_claims_in_hidden": 27.881255150595774,
+   "pct_outside_parcels_in_hidden": 20.611927044054102,
+   "jaccard_with_claims_flag": 0.2037914691943128
   },
   {
    "variant": "top quarter by model, physical predictors + FEMA zone shares (set A)",
    "tracts": 1115,
    "tracts_triggered": 255,
    "harvey_claims": 48977.0,
-   "rate_sfha": 260.42073659750355,
-   "rate_hidden": 32.81430742297844,
-   "rate_neither": 19.19126454297522,
-   "ratio_hidden_neither": 1.7098564479426033,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 35.84968344993067,
+   "rate_neither": 21.98288082701661,
+   "ratio_hidden_neither": 1.6308000635600035,
    "ratio_ci95": [
-    1.2387571807048254,
-    2.3225332822614435
+    1.198384479836191,
+    2.2399700550020407
    ],
-   "pct_outside_claims_in_hidden": 21.927621348327413,
-   "pct_outside_parcels_in_hidden": 14.108606200250593,
-   "jaccard_with_claims_flag": 0.35638297872340424
+   "pct_outside_claims_in_hidden": 22.482601462904213,
+   "pct_outside_parcels_in_hidden": 15.099332760826293,
+   "jaccard_with_claims_flag": 0.3655913978494624
   },
   {
    "variant": "top quarter by SFHA share alone (no model)",
    "tracts": 1115,
    "tracts_triggered": 255,
    "harvey_claims": 48977.0,
-   "rate_sfha": 260.42073659750355,
-   "rate_hidden": 29.987012779283994,
-   "rate_neither": 19.299028372057457,
-   "ratio_hidden_neither": 1.5538094561641964,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 34.78108573293561,
+   "rate_neither": 21.932328692958638,
+   "ratio_hidden_neither": 1.5858364252995194,
    "ratio_ci95": [
-    1.0962781577044545,
-    2.1409148221703163
+    1.1421635861996506,
+    2.152773583978639
    ],
    "pct_outside_claims_in_hidden": 24.10907364648134,
-   "pct_outside_parcels_in_hidden": 16.974740738974184,
-   "jaccard_with_claims_flag": 0.36
+   "pct_outside_parcels_in_hidden": 16.689138090999332,
+   "jaccard_with_claims_flag": 0.3582887700534759
   },
   {
    "variant": "top quarter by model, physical predictors + FEMA zone shares (set A), among tracts without the pre-2017 claims flag",
-   "tracts": 762,
-   "tracts_triggered": 121,
-   "harvey_claims": 21454.187777292864,
-   "rate_sfha": 173.55598666421693,
-   "rate_hidden": 22.365524101125203,
-   "rate_neither": 14.115848688634243,
-   "ratio_hidden_neither": 1.584426455288757,
+   "tracts": 764,
+   "tracts_triggered": 119,
+   "harvey_claims": 21523.912019215364,
+   "rate_sfha": 202.94342845132385,
+   "rate_hidden": 22.46549943052146,
+   "rate_neither": 16.874889685681854,
+   "ratio_hidden_neither": 1.3312975580268933,
    "ratio_ci95": [
-    0.9944092921979536,
-    2.44308159322704
+    0.8179112745059313,
+    2.03383247182642
    ],
-   "pct_outside_claims_in_hidden": 14.60554560948605,
-   "pct_outside_parcels_in_hidden": 9.743085520876729,
+   "pct_outside_claims_in_hidden": 13.137886644505372,
+   "pct_outside_parcels_in_hidden": 10.20202802074464,
    "jaccard_with_claims_flag": null
   },
   {
    "variant": "top quarter by model, physical predictors (set P), among tracts without the pre-2017 claims flag",
-   "tracts": 762,
+   "tracts": 764,
    "tracts_triggered": 169,
-   "harvey_claims": 21454.187777292864,
-   "rate_sfha": 173.55598666421693,
-   "rate_hidden": 16.417864764695473,
-   "rate_neither": 14.613383222569048,
-   "ratio_hidden_neither": 1.1234814357937022,
+   "harvey_claims": 21523.912019215364,
+   "rate_sfha": 202.94342845132385,
+   "rate_hidden": 19.90463542423341,
+   "rate_neither": 16.883484307795765,
+   "ratio_hidden_neither": 1.1789412103189305,
    "ratio_ci95": [
-    0.8163502257934621,
-    1.5765855704222882
+    0.8215949461782035,
+    1.6478143875762157
    ],
-   "pct_outside_claims_in_hidden": 18.675234477572303,
-   "pct_outside_parcels_in_hidden": 16.970990810914657,
+   "pct_outside_claims_in_hidden": 21.215645301940828,
+   "pct_outside_parcels_in_hidden": 18.5942685067505,
    "jaccard_with_claims_flag": null
   }
  ],
