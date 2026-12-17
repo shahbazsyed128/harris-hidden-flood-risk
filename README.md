@@ -169,7 +169,7 @@ Two USGS sources give a check based on water levels on the ground, again without
 polygon for the San Jacinto basin (doi:10.5066/F7VH5N3N) was built from surveyed high-water marks on a terrain
 model. It covers north Harris only: 257,199 residential parcels in 152 tracts, 17 of them flagged. Inside its mapped
 boundary, 190.4 per 1,000 hidden-risk parcels were inside the flood polygon vs 99.3 per 1,000 other parcels outside
-the SFHA, a ratio of 1.92 (95% interval 0.92-3.49, so it includes 1; 2.01 among parcels improved by 2017). County-wide,
+the SFHA, a ratio of 1.92 (95% interval 0.92-3.49: consistent in direction but inconclusive; 2.01 among parcels improved by 2017). County-wide,
 hidden-risk parcels were within 250 m of one of the 586 USGS Harvey high-water marks 3.58 times as often (1.85-6.07;
 500 m: 2.82). High-water marks are not a random sample of flooded places, so this shows nearness to recorded flooding, not
 flooding. Design, all variants and weaknesses are in [outputs/notes/validation.md](outputs/notes/validation.md); Figure 4 and

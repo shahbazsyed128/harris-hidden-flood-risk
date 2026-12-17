@@ -73,7 +73,7 @@ information and tested as a sensitivity variant. The reasons:
   not flag it, and it has since been built on. A missing flag is not evidence of safety.
 - **The USGS checks are partial.** The USGS inundation polygon, built from high-water marks, supports the flag
   (ratio 1.92, 95% CI 0.92-3.49) but covers only the San Jacinto basin in north Harris, where 17 tracts are flagged,
-  so the interval is wide and includes 1. It also uses a terrain model, as FEMA studies do. The high-water-mark
+  so the interval is wide and includes 1: consistent in direction but inconclusive. It also uses a terrain model, as FEMA studies do. The high-water-mark
   check is county-wide (ratio 3.58 within 250 m) but marks are placed where flooding left evidence that could be
   surveyed, so it measures nearness to recorded flooding rather than flooding.
 - Modeled Harvey depth grids were not used. The 3 m PRIMo hindcast for Harris County (doi:10.7280/D1NX1W) had its

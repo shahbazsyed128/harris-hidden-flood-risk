@@ -79,7 +79,8 @@ def model_auc() -> None:
     df = pd.DataFrame(rows)
     df.to_csv(TABLES / "table_model_auc.csv", index=False)
     md = ["# Table. Held-out performance of the model estimate", "",
-          "1,017 tracts with at least 50 residential parcels; target: the tract meets the claims trigger (255 tracts). "
+          "1,017 tracts with at least 50 residential parcels; target: the tract meets the all-years claims trigger used "
+          "on the map (255 tracts). The model's Harvey test, trained on the pre-2017 trigger, is reported separately. "
           "Spatial cross-validation (CV): 10 k-means clusters of tract centroids held out in 5 folds, repeated with 5 "
           "seeds (25 folds). Random stratified CV is shown only for comparison. AUC: area under the receiver operating "
           "characteristic curve. SD: standard deviation over folds.", ""]

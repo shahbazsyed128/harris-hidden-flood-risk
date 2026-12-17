@@ -229,7 +229,12 @@ def checks() -> list[tuple[str, str]]:
             (f"captured {_r(cm['stream']['captured_pct'], 1)}%, no better", "capture: stream distance"),
             (f"{_r(cm['z500']['diff_a_captured_pts'], 1)}", "capture: smallest paired difference"),
             (f"({_r(cm['z500']['diff_a_captured_ci95'][0], 1)}-{_r(cm['z500']['diff_a_captured_ci95'][1], 1)})",
-             "capture: smallest paired difference CI")]
+             "capture: smallest paired difference CI"),
+            (f"{_r(c['captured_pct'], 0)}% of those claims in {_r(cs['flag_pct_parcels'], 0)}% of homes, against "
+             f"{_r(cm['z500']['captured_pct'], 0)}% for the 500-year zone and {_r(cm['nri']['captured_pct'], 0)}%",
+             "abstract: capture clause"),
+            (f"inconclusive (1.92, 95% CI {_r(u['inside']['ratio_ci95'][0], 2)}-{_r(u['inside']['ratio_ci95'][1], 2)}"
+             .replace("1.92", _r(u["inside"]["ratio_hidden_neither"], 2)), "USGS polygon called inconclusive")]
     rx = _j("data", "derived", "renter_exposure.json")
     rf = rx["finding"]
     out.append((f"{_r(rf['value'], 1)}% (±{_r(rf['moe'], 1)})", "renter_exposure renter share (Results 3.6)"))
@@ -258,7 +263,7 @@ STALE = ["26.4% to 12.9%", "(56.2%)", "1.80-4.17", "far west Harris",  # values 
          "or risk rating (outside", "across the six variants", "across seven variants", "Heavy tract-level",
          # headline rebase to the 2017 housing stock (17 Dec 2026)
          "2.95-4.69", "1.56-2.41", "3.7 times", "14.9%", "39.5%", "39.7%", "1.02-3.82", "1.24-2.32",
-         "nearly reaches 1", "16 tracts are flagged"]
+         "nearly reaches 1", "16 tracts are flagged", "point the same way, one of them clearly"]
 
 
 def main() -> int:
