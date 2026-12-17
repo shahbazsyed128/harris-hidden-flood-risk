@@ -1,6 +1,6 @@
 {
  "version": "1.1.0",
- "commit": "8716ec2",
+ "commit": "9f5085c",
  "harvey_claims_total": 48993,
  "harvey_claims_allocated": 48977.0,
  "harvey_claims_unassigned": 16.0,
@@ -283,7 +283,8 @@
     4.690315331660813
    ],
    "pct_outside_claims_in_hidden": 39.491674403599696,
-   "pct_outside_parcels_in_hidden": 14.933123221679413
+   "pct_outside_parcels_in_hidden": 14.933123221679413,
+   "jaccard_with_pre2017": 1.0
   },
   {
    "variant": "B: pre-2017 claims OR NRI Very High",
@@ -299,7 +300,8 @@
     4.057480566190199
    ],
    "pct_outside_claims_in_hidden": 49.370209917644274,
-   "pct_outside_parcels_in_hidden": 23.693696833832625
+   "pct_outside_parcels_in_hidden": 23.693696833832625,
+   "jaccard_with_pre2017": 0.8557046979865772
   },
   {
    "variant": "A, zone = ratedFloodZone",
@@ -315,7 +317,8 @@
     4.897990290935094
    ],
    "pct_outside_claims_in_hidden": 40.8464053941696,
-   "pct_outside_parcels_in_hidden": 14.933123221679413
+   "pct_outside_parcels_in_hidden": 14.933123221679413,
+   "jaccard_with_pre2017": 1.0
   },
   {
    "variant": "A, residential-occupancy claims only",
@@ -331,7 +334,8 @@
     4.885979266357201
    ],
    "pct_outside_claims_in_hidden": 40.216326142312475,
-   "pct_outside_parcels_in_hidden": 14.933123221679413
+   "pct_outside_parcels_in_hidden": 14.933123221679413,
+   "jaccard_with_pre2017": 1.0
   },
   {
    "variant": "A, threshold P66.7",
@@ -347,7 +351,8 @@
     4.493174050083185
    ],
    "pct_outside_claims_in_hidden": 49.49447701643363,
-   "pct_outside_parcels_in_hidden": 21.137409719559646
+   "pct_outside_parcels_in_hidden": 21.137409719559646,
+   "jaccard_with_pre2017": 0.7522123893805309
   },
   {
    "variant": "A, threshold P90",
@@ -363,7 +368,8 @@
     4.111925035744942
    ],
    "pct_outside_claims_in_hidden": 13.389898379255413,
-   "pct_outside_parcels_in_hidden": 4.9546235876626055
+   "pct_outside_parcels_in_hidden": 4.9546235876626055,
+   "jaccard_with_pre2017": 0.4
   },
   {
    "variant": "A, tracts with >= 95% of parcels on pre-Harvey FIRM panels",
@@ -379,7 +385,93 @@
     3.789427607215409
    ],
    "pct_outside_claims_in_hidden": 37.33583763433078,
-   "pct_outside_parcels_in_hidden": 16.461770256078623
+   "pct_outside_parcels_in_hidden": 16.461770256078623,
+   "jaccard_with_pre2017": 1.0
+  },
+  {
+   "variant": "A, parcels improved by 2017 (trigger and rates; year unknown dropped)",
+   "tracts": 1115,
+   "tracts_triggered": 253,
+   "harvey_claims": 48977.0,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 57.97219981221643,
+   "rate_neither": 17.557207944734945,
+   "ratio_hidden_neither": 3.301903126892174,
+   "ratio_ci95": [
+    2.6282291645009805,
+    4.128115923185487
+   ],
+   "pct_outside_claims_in_hidden": 38.8412227606222,
+   "pct_outside_parcels_in_hidden": 16.131309824283573,
+   "jaccard_with_pre2017": 0.9242424242424242
+  },
+  {
+   "variant": "A, parcels improved by 2017 or year unknown (trigger and rates)",
+   "tracts": 1115,
+   "tracts_triggered": 253,
+   "harvey_claims": 48977.0,
+   "rate_sfha": 289.4727819239517,
+   "rate_hidden": 57.97107211661048,
+   "rate_neither": 17.552610779744597,
+   "ratio_hidden_neither": 3.3027036743450195,
+   "ratio_ci95": [
+    2.628962860378606,
+    4.128683035289524
+   ],
+   "pct_outside_claims_in_hidden": 38.8412227606222,
+   "pct_outside_parcels_in_hidden": 16.128030352149352,
+   "jaccard_with_pre2017": 0.9242424242424242
+  },
+  {
+   "variant": "A, parcels improved by 2017 (rates only; trigger as primary)",
+   "tracts": 1115,
+   "tracts_triggered": 255,
+   "harvey_claims": 48977.0,
+   "rate_sfha": 289.56875657383273,
+   "rate_hidden": 58.749886020026096,
+   "rate_neither": 17.38146964038455,
+   "ratio_hidden_neither": 3.380029838416258,
+   "ratio_ci95": [
+    2.689018022904603,
+    4.249942691099629
+   ],
+   "pct_outside_claims_in_hidden": 39.491674403599696,
+   "pct_outside_parcels_in_hidden": 16.184341688379746,
+   "jaccard_with_pre2017": 1.0
+  },
+  {
+   "variant": "A, trigger from claims before 2015",
+   "tracts": 1115,
+   "tracts_triggered": 255,
+   "harvey_claims": 48977.0,
+   "rate_sfha": 260.42073659750355,
+   "rate_hidden": 51.90548818135248,
+   "rate_neither": 15.388038399896363,
+   "ratio_hidden_neither": 3.3731062291670693,
+   "ratio_ci95": [
+    2.6610730519686085,
+    4.303036831968002
+   ],
+   "pct_outside_claims_in_hidden": 38.543511892421904,
+   "pct_outside_parcels_in_hidden": 15.67811457200146,
+   "jaccard_with_pre2017": 0.8279569892473119
+  },
+  {
+   "variant": "A, trigger from claims before 2010",
+   "tracts": 1115,
+   "tracts_triggered": 255,
+   "harvey_claims": 48977.0,
+   "rate_sfha": 260.42073659750355,
+   "rate_hidden": 50.792066489207734,
+   "rate_neither": 15.450777915667075,
+   "ratio_hidden_neither": 3.287346874470613,
+   "ratio_ci95": [
+    2.588678253211613,
+    4.195428825943277
+   ],
+   "pct_outside_claims_in_hidden": 38.54486310801038,
+   "pct_outside_parcels_in_hidden": 16.022358913020746,
+   "jaccard_with_pre2017": 0.8214285714285714
   },
   {
    "variant": "Reference (circular): all-years claims trigger, as on the map",
@@ -395,7 +487,8 @@
     6.128505093025806
    ],
    "pct_outside_claims_in_hidden": 46.846980505804844,
-   "pct_outside_parcels_in_hidden": 15.052365865784148
+   "pct_outside_parcels_in_hidden": 15.052365865784148,
+   "jaccard_with_pre2017": 0.7708333333333334
   }
  ],
  "extent_check": {
@@ -636,6 +729,44 @@
    "pct_all_parcels": 5.394265627979764,
    "parcels": 1043497,
    "parcels_flagged": 56289
+  }
+ },
+ "yr_impr": {
+  "parcels": 1187472,
+  "missing_yr_impr": 242,
+  "improved_after_2017": 143733,
+  "pct_improved_after_2017": 12.104116981284612,
+  "improved_after_2017_outside_sfha": 133972,
+  "pct_outside_sfha_improved_after_2017": 12.288596550768931
+ },
+ "stock_2017": {
+  "excl_missing": {
+   "threshold_per1k": 146.38852496301092,
+   "parcels": 1043497,
+   "tracts": 253,
+   "jaccard_with_pre2017": 0.9242424242424242
+  },
+  "incl_missing": {
+   "threshold_per1k": 146.38852496301092,
+   "parcels": 1043739,
+   "tracts": 253,
+   "jaccard_with_pre2017": 0.9242424242424242
+  }
+ },
+ "early_trigger": {
+  "2015": {
+   "threshold_per1k": 114.75409836065573,
+   "claims": 97691,
+   "claims_allocated": 96800.0,
+   "tracts": 255,
+   "jaccard_with_pre2017": 0.8279569892473119
+  },
+  "2010": {
+   "threshold_per1k": 110.1523614944902,
+   "claims": 95536,
+   "claims_allocated": 94647.0,
+   "tracts": 255,
+   "jaccard_with_pre2017": 0.8214285714285714
   }
  }
 }
