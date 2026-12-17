@@ -195,8 +195,37 @@ def checks() -> list[tuple[str, str]]:
                 "sensitivity grid range, claims trigger alone (main definition, B11)"))
     out.append((f"{_r(ss['with_nri_min_pct'], 1)}% to {_r(ss['with_nri_max_pct'], 1)}%",
                 "sensitivity grid range with the NRI Very High trigger added (Table 3 minimum incl. area-overlap rows)"))
-    out.append((_r(kf["hidden_risk_parcels"]["pct"], 1) + "% of homes",
+    out.append((_r(kf["hidden_risk_parcels"]["pct"], 1) + "% of those outside it",
                 "key_findings hidden_risk_parcels pct of non-SFHA (abstract)"))
+    # revision 2: housing stock as of 2017, older claims only (validation_summary.json)
+    def ci(v):
+        return f"{_r(v['ratio_hidden_neither'], 2)} ({_r(v['ratio_ci95'][0], 2)}-{_r(v['ratio_ci95'][1], 2)})"
+    st = next(v for k, v in var.items() if k.startswith("A, parcels improved by 2017 (trigger and rates"))
+    so = next(v for k, v in var.items() if k.startswith("A, parcels improved by 2017 (rates only"))
+    e15 = var["A, trigger from claims before 2015"]
+    e10 = var["A, trigger from claims before 2010"]
+    out += [(ci(st), "validation housing stock 2017 (trigger and rates)"),
+            (ci(so), "validation housing stock 2017 (rates only)"),
+            (ci(e15), "validation trigger from claims before 2015"), (ci(e10), "validation trigger from claims before 2010"),
+            (f"Jaccard {_r(vs['stock_2017']['excl_missing']['jaccard_with_pre2017'], 3)}", "stock-2017 trigger agreement"),
+            (f"Jaccard {_r(vs['early_trigger']['2015']['jaccard_with_pre2017'], 3)}", "pre-2015 trigger agreement"),
+            (f"{vs['yr_impr']['improved_after_2017']:,} homes", "parcels improved after 2017"),
+            (_r(st["pct_outside_parcels_in_hidden"], 1) + "% of parcels outside", "stock-2017 flagged share")]
+    # revision 2: capture curves (capture_summary.json)
+    cs = _j("outputs", "capture_summary.json")
+    cm = {m["key"]: m for m in cs["methods"]}
+    c = cm["claims"]
+    out += [(f"{_r(c['captured_pct'], 1)}% ({_r(c['captured_ci95'][0], 1)}-{_r(c['captured_ci95'][1], 1)})",
+             "capture: claims score captured at the flag's share"),
+            (f"flag's {_r(cs['flag_pct_parcels'], 1)}%", "capture: flag's share of outside-SFHA parcels"),
+            (f"{_r(c['area'], 3)}, against {_r(cm['z500']['area'], 3)}", "capture: areas, claims vs 500-year zone"),
+            (f"captured {_r(cm['z500']['captured_pct'], 1)}%", "capture: 500-year zone"),
+            (f"estimate {_r(cm['model']['captured_pct'], 1)}%", "capture: model"),
+            (f"score {_r(cm['nri']['captured_pct'], 1)}%", "capture: NRI"),
+            (f"captured {_r(cm['stream']['captured_pct'], 1)}%, no better", "capture: stream distance"),
+            (f"{_r(cm['z500']['diff_a_captured_pts'], 1)}", "capture: smallest paired difference"),
+            (f"({_r(cm['z500']['diff_a_captured_ci95'][0], 1)}-{_r(cm['z500']['diff_a_captured_ci95'][1], 1)})",
+             "capture: smallest paired difference CI")]
     rx = _j("data", "derived", "renter_exposure.json")
     rf = rx["finding"]
     out.append((f"{_r(rf['value'], 1)}% (±{_r(rf['moe'], 1)})", "renter_exposure renter share (Results 3.6)"))
@@ -219,7 +248,10 @@ def checks() -> list[tuple[str, str]]:
 STALE = ["26.4% to 12.9%", "(56.2%)", "1.80-4.17", "far west Harris",  # values corrected in the December 2026 revision
          # B11: definition before the switch to the claims trigger alone
          "256,821 residential parcels lie", "256,821 lie outside", "23.6% of homes", "2.6 such homes",
-         "2.6 homes for every", "ratio of 0.96 (±0.02)", "or a *Very High* NRI"]
+         "2.6 homes for every", "ratio of 0.96 (±0.02)", "or a *Very High* NRI",
+         # revision 2: revision-history wording and the old map label
+         "before December 2026", "definition first planned", "initial threshold", "study plan also used",
+         "or risk rating (outside", "across the six variants", "across seven variants", "Heavy tract-level"]
 
 
 def main() -> int:
