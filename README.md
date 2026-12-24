@@ -119,8 +119,9 @@ Hosting:
 
 ### If parcel outlines cannot be redistributed (fallback, not enabled)
 
-The parcel outlines come from the Harris Central Appraisal District (HCAD). If HCAD does not allow its parcel
-geometry to be redistributed in the web map, rebuild the map without it. The analysis, tables and figures do not
+The parcel outlines come from the Harris Central Appraisal District (HCAD). HCAD has confirmed that this use of its
+parcel data is permissible, so this fallback is not needed; it is kept for anyone reusing the code with other parcel
+data. If parcel geometry could not be redistributed in the web map, the map can be rebuilt without it. The analysis, tables and figures do not
 change; only the web layer does. Set `PARCEL_GEOMETRY` for the export step:
 
 | Value | Web map shows |
