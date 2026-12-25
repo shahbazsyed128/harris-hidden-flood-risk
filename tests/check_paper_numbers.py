@@ -66,6 +66,9 @@ KNOWN = {
     "0.75": "AUC reported by Collins et al. 2022 (literature)",
     "30,523": "study area reported by Mobley et al. 2021 (literature)",
     "1976": "start of claims used by Mobley et al. 2021 (literature)",
+    "56": "share of at-risk structures outside SFHAs, Yu et al. 2025 abstract (literature)",
+    "100,000": "over 100,000 flood-prone buildings, Yu et al. 2025 abstract (literature)",
+    "63.7": "share of vulnerability variance within census tracts, Yu et al. 2027 abstract (literature)",
 }
 
 NUM = re.compile(r"(?<![\w.])[-−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.])[-−]?\d+(?:\.\d+)?(?![\w])")
