@@ -17,6 +17,7 @@ shows it next to the build ID (git commit).
   parcels of unknown year kept (3.30), and triggers built from claims before 2015 (3.01) or 2010 (3.02).
 
 ### Changed
+- Web map page title now matches the paper title.
 - Harvey test rebased on the housing stock as of 2017: the pre-2017 trigger and every rate denominator use the
   1,043,497 residential parcels with HCAD `yr_impr` <= 2017 (unknown year dropped). Primary ratio 3.30 (2.63-4.13;
   threshold 146.4, 253 tracts); the earlier primary on today's parcels (3.72) is a robustness row. Dependent
